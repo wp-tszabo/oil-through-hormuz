@@ -1151,3 +1151,133 @@ question, not a Phase 2 question.
 no outward contact, no monetization work (no owner-approved Phase 2
 decision exists in `decisions-log.md` as of this cycle, re-checked this
 cycle) — measurement, re-verification and sequencing judgment only.
+
+## 15. 82nd cycle (2026-11-29): hold continues — day 6 of the in-progress week has closed, but today (day 7, the week's own close date) is still partial, and the FAQ/rollup marks are still 1-2 days out
+
+**Decision: ship nothing new for growth this cycle.** Same call as 78th
+through 81st. GoatCounter read directly this cycle with the configured
+token (`stats/total`, `stats/hits`, `stats/toprefs`, `stats/locations` all
+returned real data).
+
+**Fresh numbers this cycle:**
+
+- **Cumulative total: 182 hits** over 2026-09-28 through 2026-11-29
+  (`total`/`total_utc` both 182). Up from 178 last cycle — the +4 is
+  exactly Saturday 2026-11-28's closed daily figure (4); today
+  (2026-11-29) reads 0 so far, see below.
+  - **Cumulative page breakdown: `/` 168, `/history.html` 8,
+    `/sources.html` 5, `/strait.html` 1 — sums to 182.** `/faq.html` is
+    absent from the full path list entirely, confirming it remains a
+    genuine zero, not a reporting artefact.
+- **Trailing 4-week total: still 113 (28+23+33+29).** No new complete week
+  yet — the week of 2026-11-23 is this cycle's subject, below.
+- **The in-progress week (2026-11-23 through 2026-11-29) — today is the
+  week's own stated close date, but today's data is still accumulating,
+  not final.** Daily series this cycle: 16, 8, 1, 1, 1, 4, 0 (Mon through
+  Sun). Day 6 (Saturday 2026-11-28), partial at 0 last cycle, has now
+  closed at **4**. Day 7 (Sunday 2026-11-29, today) reads **0 so far**,
+  the same mid-day partial-read pattern flagged every cycle this read
+  falls on a day still in progress (the read was taken 2026-11-29 02:06
+  UTC, with ~22 hours of the day still to come) — **this is not a closed
+  week yet**, even though today is nominally the day the week "closes".
+  The confirmed, final total for the week of 2026-11-23 will only be
+  readable next cycle (2026-11-30 or later), once 2026-11-29 itself has
+  fully elapsed.
+  - **Running total through the 6 closed days: 31** (16+8+1+1+1+4),
+    independently confirmed via `stats/hits` for the window (`/` 26,
+    `/history.html` 4, `/sources.html` 1, sum 31) — matches the
+    `stats/total` series exactly.
+  - **Day-6 addition (4) against the four prior weeks' own day-6
+    figures** (4, 5, 3, 3 for weeks of 10-26, 11-02, 11-09, 11-16
+    respectively, per last cycle's recomputation): squarely in range, not
+    a spike.
+  - **What today (day 7) would need to add to land in last cycle's
+    forecast 32-36 eventual range: 1 to 5 more hits.** The four prior
+    weeks' own day-7 additions were 1, 2, 6, 4 — so a day-7 figure
+    anywhere in that historical range would put this week at 32-37,
+    at or above the top of the existing 23-33 plateau band either way.
+    This is bounding arithmetic on a still-partial day, not a prediction
+    of today's final number.
+  - **Referrers, in-progress week (2026-11-23 through 2026-11-29, whole
+    week to date):** no-referrer 12, `www.bing.com` 7 (up from 5 last
+    cycle, +2), `duckduckgo.com` 5 (up from 3, +2), `chatgpt.com` 4
+    (unchanged — still exactly the same 2026-11-24 hits, re-confirmed no
+    new `chatgpt.com` referrals since), `html.duckduckgo.com` 1. The two
+    new referred hits (bing +2, duckduckgo +2 against last cycle's window)
+    account for most of Saturday's +4 day, consistent with ordinary search
+    traffic, not a new channel.
+- **FAQ page (`faq.html`): still 0 hits, re-checked fresh, now ~6 days
+  live.** Absent from both the full-cumulative path list (182 hits across
+  only 4 paths, above) and the in-progress-week path list (above — `/`,
+  `/history.html`, `/sources.html` only, no `/faq.html` row). **Full
+  one-week mark is 2026-11-30, 1 day from now — still not reached.**
+- **Weekly rollup on `history.html`: still flat, re-checked fresh, now ~5
+  days live.** `/history.html` shows 6 hits in the 2026-11-09 through
+  2026-11-29 (20-day) window (`/` 81, `/history.html` 6, `/sources.html`
+  5, `/strait.html` 1, sum 93) — identical to the last four cycles' reads
+  of the same page (6, 6, 6, 6) despite the window growing by a day each
+  time; this cycle's one new closed-day hit (Saturday's bing/duckduckgo
+  pair) went to `/`, not `/history.html` (confirmed by the window's page
+  breakdown). **Full one-week mark is 2026-12-01, 2 days from now — still
+  not reached.**
+- **Top countries, 20-day window (2026-11-09 through 2026-11-29):** United
+  States 41 (+3 vs last cycle's 38), Hungary 12, United Kingdom 9, Canada
+  7, South Korea 4, Vietnam 3, Australia 2, Switzerland 2, Italy 2, then 11
+  single-hit countries — 20 countries total (up from 18 last cycle; the
+  window's +4 hits added two new single-hit country entries alongside the
+  US's +3). Sums to 93, matching the window's page-breakdown total exactly.
+
+**Whether all three pre-committed unlock conditions have landed: no — at
+least one (in fact, arguably all three in the strict sense) has not.**
+Stating this plainly per this cycle's brief rather than pre-empting it:
+
+1. **In-progress week close (2026-11-29):** today is the date this plan
+   named, but the day itself is not yet over as of this read — 0 hits
+   recorded for today so far, the same partial-day pattern this plan has
+   flagged on every mid-day read of an in-progress day. The week's running
+   total through 6 closed days is 31, which already ties the top of the
+   existing 23-33 band before today's contribution is even counted, and
+   the bounding arithmetic above (1-5 more hits needed, 1-6 is the
+   historical day-7 range) says the eventual figure plausibly lands at
+   32-37 — but that is still a bound on a partial day, not a confirmed
+   result. **Not actually closed yet; closes for real sometime in the
+   next ~22 hours, confirmable next cycle.**
+2. **FAQ full first week (2026-11-30):** 1 day away, not reached.
+3. **Rollup full first week (2026-12-01):** 2 days away, not reached.
+
+**So: the hold continues for (at least) one more cycle.** Shipping a third
+homepage-layout-neutral change today, with the week's own total still
+unconfirmed and both content marks still days out, would repeat exactly
+the attribution-blurring problem this plan has now declined five cycles
+running (§11-§14) — and would do so on the very cycle before the data
+that resolves all three conditions actually arrives. The decision point
+(ship one of the two remaining §4 ideas — the `sources.html` "ask it a
+question" cross-link, or the repeated "what the range means" callout — or
+record a flat FAQ/rollup result as a real finding about the ceiling of
+pure findability content at this site's current reach) is not pre-empted
+here; it is the CEO's and owner's to make together with Monetization once
+all three marks are genuinely in hand.
+
+**What would change the call next cycle:** the confirmed, final total for
+the week of 2026-11-23 (readable once today fully elapses) — at or above
+33 would break the plateau's top end on a closed figure, not a bound;
+markedly below the 23-33 band would also be new information. The FAQ's
+full-week mark lands tomorrow (2026-11-30); if the next cycle runs on or
+after that date and the rollup's 2026-12-01 mark has also landed by then
+(or in the cycle after), and both FAQ and rollup still show no measurable
+effect at their genuine full-week marks, that is the point to either ship
+one of the two remaining §4 ideas or treat "pure findability content has
+a visible ceiling at this site's current reach" as a real finding for the
+Phase 2 threshold conversation, per §12's framing (unchanged this cycle).
+
+**Phase 2 evaluation threshold: no change.** The trailing 4-week average is
+still ~28/week (113/4) against the proposed ~1,000/week threshold —
+nowhere close. Even the upper bound of this cycle's 32-37 bounding
+arithmetic for the in-progress week is still two orders of magnitude below
+the threshold. This cycle's reads remain a growth-plateau/content-
+attribution question, not a Phase 2 question.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (no owner-approved Phase 2
+decision exists in `decisions-log.md` as of this cycle, re-checked this
+cycle) — measurement, re-verification and sequencing judgment only.
