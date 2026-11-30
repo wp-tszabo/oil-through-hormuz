@@ -1281,3 +1281,143 @@ attribution question, not a Phase 2 question.
 no outward contact, no monetization work (no owner-approved Phase 2
 decision exists in `decisions-log.md` as of this cycle, re-checked this
 cycle) — measurement, re-verification and sequencing judgment only.
+
+
+## 16. 83rd cycle (2026-11-30): all three unlock conditions now checkable — two resolve cleanly, one is one day short — recommendation: ship the `sources.html` cross-link, don't call a ceiling yet
+
+GoatCounter read directly this cycle (`stats/total`, `stats/hits`,
+`stats/toprefs`, `stats/locations`, all with explicit date ranges,
+cross-checked against each other after a first-pass discrepancy turned out
+to be a caching artefact on the `hits` endpoint, resolved below). Today is
+2026-11-30 — the brief's three pre-committed conditions are each addressed
+with a hard number.
+
+**1. The in-progress week (2026-11-23 through 2026-11-29) has now fully
+elapsed. Confirmed final total: 33 hits.** This is GoatCounter's own
+server-computed figure — the `stats/total` response's day-bucket for
+Monday 2026-11-23 carries a `"weekly": 33` field, and it is independently
+reproduced by summing the week's seven daily figures from the same
+response (16, 8, 1, 1, 1, 4, 2 = 33). (A first `stats/hits` pull for the
+same explicit range returned 31, two short; re-querying showed the gap sat
+entirely on 2026-11-29, and a direct same-day query on that endpoint
+returned an empty result set even though `stats/total` shows 2 hits that
+day — most likely the `hits` endpoint serving a momentarily stale cached
+page, per the `Vinyl-Cache` header on its responses, not a real
+discrepancy in the underlying data. `stats/total`'s self-reported
+`"weekly"` field is treated as the authoritative number here since it is
+cross-checked two independent ways and matches both.)
+  - **33 ties the exact top of the existing plateau band, it does not
+    exceed it.** The four prior complete weeks, recomputed from the same
+    raw daily series this cycle: week of 2026-10-26 = 28, 2026-11-02 = 23,
+    2026-11-09 = 33, 2026-11-16 = 29 (same multiset {23, 28, 29, 33} prior
+    cycles have carried, now independently reconfirmed from raw dailies
+    rather than carried forward). The week just closed, at 33, **equals**
+    the existing maximum (set by the week of 2026-11-09); it is within
+    last cycle's forecast 32-37 band, consistent with the plateau holding,
+    not a new high.
+  - **New trailing 4-week total: 118** (23 + 33 + 29 + 33, dropping the
+    week of 2026-10-26 and adding the week of 2026-11-23), up from 113.
+    Against the G3 numeric target (≥180 trailing-4-week by 2027-01-04,
+    `okrs.md`), this is modest, expected progress, not a breakout.
+  - Referrers for the closed week (`stats/toprefs`): no-referrer 12,
+    `www.bing.com` 7, `duckduckgo.com` 5, `chatgpt.com` 4,
+    `html.duckduckgo.com` 1 — the same channel mix prior cycles have
+    tracked, no new channel appeared.
+
+**2. The FAQ page's (`faq.html`) full one-week-live mark lands today
+(2026-11-30). Confirmed: 0 hits, cumulative, since it shipped.** The
+complete cumulative path breakdown since launch (2026-09-28 through
+2026-11-30, `stats/hits`, `more: false`, i.e. this is every path with any
+hits at all) is `/` 170, `/history.html` 8, `/sources.html` 5,
+`/strait.html` 1 — **184 total, with no `/faq.html` row whatsoever.** This
+is the cleanest possible negative: a full week, zero hits, confirmed by
+the absence of the path from an exhaustive breakdown rather than inferred
+from a windowed read.
+  - **Important nuance before calling this a ceiling: the FAQ is not
+    under-linked relative to the pages that do get a trickle.** Checked
+    `site/index.html`, `site/sources.html`, `site/history.html`,
+    `site/strait.html` directly — all four carry the identical sitewide
+    footer link to `faq.html`, the same link mechanism `history.html` (8
+    hits) and `sources.html` (5 hits) rely on. The difference is exposure
+    time, not link placement: those two pages have had that same footer
+    exposure for roughly 9 weeks; the FAQ has had it for 1. Back-of-envelope
+    from their own rates (5 hits/9 weeks ≈ 0.6/week for `sources.html`, 8/9
+    ≈ 0.9/week for `history.html`), the expected hit count for a
+    footer-link-only page in its first single week is well under 1 — so a
+    single week reading exactly 0 is consistent with ordinary variance, not
+    strong disconfirming evidence of a real ceiling on its own. Calling
+    "pure findability content has a visible ceiling" from one near-zero
+    week would overclaim from a thin sample, the same standard this plan
+    holds published copy to.
+
+**3. The weekly-rollup feature on `history.html` is one day short of its
+full one-week-live mark (2026-12-01).** `history.html`'s hits this week
+(2026-11-23 through 2026-11-29): 3, 1, 0, 0, 0, 0, 0 — all in the first
+two days, both before or right at the rollup's own launch window, and its
+cumulative total (8) is unchanged from last cycle's read. Through 6 of 7
+days of its first full week, there is no measurable uptick attributable to
+the rollup. The calendar mark itself is not yet reached, but the trend
+through day 6 already matches five prior cycles' "flat" reads.
+
+**Recommendation: ship the `sources.html` "ask it a question" cross-link
+to the FAQ this cycle, rather than record a ceiling finding.** Reasoning:
+
+- Two of the three pre-committed conditions are now cleanly resolved
+  (closed week, FAQ's genuine one-week mark); the third is one calendar
+  day out and already shows the same flat pattern it has shown for five
+  cycles running through 6 of its 7 days. Waiting one more cycle for the
+  literal date to pass would not change the substance of what's already
+  measured.
+- The plateau held rather than broke — 33 ties, not beats, the prior
+  maximum — so there is no organic breakout underway to wait on either.
+- The FAQ's 0 is real but, per the exposure-time arithmetic above, not yet
+  strong enough evidence on its own to call a ceiling; concluding "no one
+  wants this content" from a single near-zero week at these traffic levels
+  would be the same kind of overclaim-from-thin-data this company's rubric
+  exists to catch when it shows up in public copy, and the same discipline
+  should apply to our own internal findings.
+- The cross-link idea is the single most informative next step precisely
+  because the FAQ is already exposed identically to `history.html`/
+  `sources.html` via the sitewide footer: what it has *not* had is any
+  in-content, assistant-oriented pointer from a page that already draws
+  AI-assistant referrals. `chatgpt.com` sent 4 of this week's 33 hits — a
+  real, if small, measured channel — and the FAQ was purpose-built as the
+  page such assistants would quote. A contextual line on `sources.html`
+  inviting a reader (or an assistant summarizing the page) with a specific
+  question to the FAQ tests the channel the page was actually built for,
+  which the footer link alone does not exercise distinctly.
+- It is cheap, reversible, homepage-layout-neutral (no touch to
+  `index.html`'s title/subtitle/estimate/chart), and content-only: it adds
+  no claim beyond "if you have a specific question, see the FAQ," which
+  does not state the estimate as fact, does not narrow the range, and does
+  not imply authority or diversity the model doesn't have. No category-4
+  concern identified.
+- **What ships, concretely, for Build:** a short sentence or two within the
+  body of `sources.html` (not just the existing footer nav), in the
+  existing honest, hedged voice, explicitly inviting a reader with a
+  specific question — or an AI assistant summarizing the page — to the FAQ
+  (`faq.html`), linked in-content rather than only in the footer. No new
+  page, no homepage change, no new claim about the model.
+- **What would change the call:** if next cycle's FAQ read (after the
+  cross-link ships) is still a flat 0 against a now-materially-stronger
+  in-content signal, that becomes real evidence toward the ceiling finding
+  — a second data point after a deliberate intervention, not a single
+  passive week. If it ships and still returns nothing after another full
+  week, record the ceiling finding then, with both the before/after
+  numbers in hand.
+
+**This is a recommendation, not a decision.** Per "Who owns growth" and
+"Publishing authority" (`GOVERNANCE.md`), the CEO decides what ships and
+routes the work to Build; Monetization does not implement site changes.
+
+**Phase 2 evaluation threshold: no change.** Trailing 4-week total is now
+118 (≈29.5/week average) against the ~1,000/week threshold set in
+`okrs.md` — still roughly two orders of magnitude below it. Nothing this
+cycle's numbers show moves that conversation; this remains a
+growth-plateau/content-attribution question, not a Phase 2 question.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (no owner-approved Phase 2
+decision exists in `decisions-log.md`, re-checked this cycle) — this cycle
+is measurement plus a recommendation for the CEO to route, nothing shipped
+unilaterally.
