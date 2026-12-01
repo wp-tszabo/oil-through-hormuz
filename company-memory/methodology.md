@@ -9130,3 +9130,248 @@ issue found this cycle.
 7. **Keep maintaining `signal-state.json` every cycle.**
 8. **4Q26 (~February 2027)** remains the next real test of H1/H2/H3 and of
    the band-gate's actual (non-proxy) performance.
+
+## 96. 84th-cycle KR6 brief (2026-12-01): EIA/OPEC directly re-confirmed unchanged; scheduled UKMTO/MARAD deep retry fired and found both still blocked (unchanged from 79th cycle); IMF PortWatch tier-3 hit a new, more severe failure mode (not the prior "stall"); new reachable tier-2 source found and read directly (MSCIO's weekly "Atalanta" report); no new numeric transit reading found; no methodology change recommended
+
+### 96.1 EIA Global Energy Security Data: re-fetched directly, unchanged
+
+Fetched `https://www.eia.gov/outlooks/steo/report/energysecurity/article.php`
+directly and grepped the raw HTML: `4Q26` occurs **0** times, `3Q26` occurs
+**21** times, and the supplement's own `releasedate` span reads "**November
+16, 2026**" verbatim — unchanged from every prior cycle. No 4Q26 release yet;
+next expected ~February 2027.
+
+### 96.2 OPEC MOMR: re-confirmed still blocked, 39th consecutive cycle
+
+Direct `curl` on `https://www.opec.org/opec_web/en/publications/338.htm`:
+`HTTP/2 403`, `server: cloudflare`, `cf-ray` header present. Unchanged. This
+is the 39th consecutive cycle blocked.
+
+### 96.3 UKMTO/MARAD deeper reachability retry: fired this cycle as scheduled — both still blocked, unchanged from the 79th cycle
+
+Per the ~every-5th-cycle cadence (last fired 79th cycle), this cycle (84th)
+was explicitly the one due. Re-ran directly:
+
+- `https://www.ukmto.org/`: `HTTP/2 403`, `server: cloudflare`, a fresh
+  `__cf_bm` challenge cookie scoped to the `ukmto.org` domain, `cf-ray`
+  present.
+- `https://www.ukmto.org/indian-ocean/ukmto-warnings`: same signature,
+  `HTTP/2 403`.
+- `https://www.maritime.dot.gov/`: `HTTP/2 403`, `server: AkamaiGHost`.
+- `https://www.maritime.dot.gov/content/msci-advisories`: same signature,
+  `HTTP/2 403`.
+
+**Result: both origins remain blocked, with exactly the same two vendor
+signatures (Cloudflare bot-management on `ukmto.org`; Akamai WAF on
+`maritime.dot.gov`) found at the 79th cycle.** This is a real, reproducible
+origin-level block on both sites, confirmed directly via `curl` (not a
+shared proxy artifact — two different edge-security vendors behaving the
+same way independently). No change. Next scheduled deep retry due **~89th
+cycle**.
+
+### 96.4 Tier-2 signal-reading: one new reachable source found and read directly (MSCIO's weekly "Atalanta" report); no new numeric UKMTO/MARAD transit reading found
+
+1. **New source found, fetched, and read directly this cycle: MSCIO's own
+   weekly "Atalanta" report**, hosted on `mscio.eu` (already known reachable,
+   `HTTP 200`, from the 83rd cycle's JMIC-dashboard investigation, but this
+   is a *different* MSCIO product — not the still-unlocated JMIC dashboard).
+   The folder `mscio.eu/folder/documents/WEEKLY%20THREAT%20ASSESSMENT%202026/`
+   rendered its file listing through `WebFetch` (unlike the JS-rendered view
+   that blocked direct discovery last cycle) and listed 46 dated PDFs
+   through **27 November 2026** — the newest, `MSCIO_ATALANTA_WEEKLY_REPORT_
+   20_NOV-27_NOV.pdf`, was downloaded directly (`HTTP 200`, 2.3 MB, 16-page
+   PDF) and read in full. It gives incident-level detail for the "Strait of
+   Hormuz and Arabian Gulf" zone specifically: 6 numbered ATTACK alerts (189/26
+   through 195/26, excluding one SUSPICIOUS ACTIVITY alert) over 20-27
+   November, each with a date and approximate position; a standing threat-
+   level assessment of **SEVERE** for the Strait of Hormuz ("deliberate
+   hostile action considered highly likely"); and the qualitative statement:
+   "Commercial traffic through the Strait of Hormuz remained at reduced
+   levels, with vessels transiting via both the southern Omani corridor and
+   the northern Iranian-controlled route. Operator caution persisted
+   following previous attacks, and several companies continued to delay or
+   reschedule passages." **No numeric vessel/transit count** — this is an
+   incident-based maritime-security product, not a transit-count product. The
+   prior edition (13-20 Nov, also fetched directly) reports the same SEVERE
+   threat level and 6 ATTACK alerts (180/26-187/26) in the same zone — attack
+   frequency flat week-on-week, neither escalating nor de-escalating by this
+   measure. **Logged as a new standing source** (check its weekly folder each
+   cycle; next edition expected ~4 December) — useful context and corroboration
+   of the "severe, reduced-but-not-collapsed" picture, but it cannot move the
+   band-gate's numeric trigger since it carries no transit count.
+2. **No newer UKMTO weekly transit count found by any other route tried.**
+   Direct `WebSearch` queries (general UKMTO/Hormuz, a specific "November
+   25-30" query) surfaced two Gulf News articles with UKMTO-derived figures,
+   both checked directly and both resolving to already-known or non-competing
+   data (below), not a new post-18-November reading.
+3. **Gulf News, "Hormuz shipping 'below normal, but not stalled'" (last
+   updated 10 Nov), checked and resolved as corroboration, not a new reading.**
+   Reports "170 outbound and 155 inbound transits" (=325) "as of Nov. 10" —
+   this is the same 325 figure already in the model's 325→308→263 sequence
+   (its first point), not a new or conflicting figure. Read as an
+   outbound/inbound breakdown of an already-known reading.
+4. **Gulf News, "Hormuz attacks rise..." (last updated 6 Nov), checked —
+   no UKMTO weekly count, a different metric instead.** Cites JMIC Update 111
+   (5 Nov) and NCAGS (US-facilitated) transit data (~31/day, down from ~34/day
+   24-30 Oct) — a narrower, US-escorted-only metric, not directly comparable
+   to UKMTO's own total weekly count.
+5. **USNI: both the already-tracked 19 November article and a newly-found
+   article ("October Sees Near Daily Strikes on Ships in Hormuz") retried
+   directly — both still `HTTP 403`**, same Cloudflare-challenge signature as
+   every prior cycle. Both remain unread.
+6. **Lloyd's List Intelligence's blog checked directly: no Strait of Hormuz
+   Brief newer than 19 November exists yet** (next due ~3 December,
+   fortnightly, unchanged). A newer "Red Sea Brief — 26 November, 2026" exists
+   on the same index but covers a different chokepoint and was not pursued.
+
+**Net:** no new numeric tier-2 transit signal entered the model this cycle.
+The 263/week (through 18 November) UKMTO reading driving the band-gate is now
+**13 days stale**. The scheduled direct retry on UKMTO/MARAD's own origin
+(96.3) found both still blocked, so the most direct route to a newer figure
+remains closed; the next scheduled deep retry is the 89th cycle.
+
+### 96.5 IMF PortWatch tier-3: a new, more severe failure mode this cycle — not a continuation of the prior "stall"
+
+Every prior cycle from the 78th through 83rd returned the *same* rows (max
+date 2026-11-22, byte-identical values) — a stall, but a successful read.
+**This cycle, the documented query itself failed outright.** Reproduced with
+several variants, all identical in outcome:
+
+- `where=portname='Strait of Hormuz'`, `outFields=date,portname,n_total`,
+  `orderByFields=date DESC` (the exact form that succeeded every cycle
+  78th-83rd) — properly URL-encoded via `curl --data-urlencode` and via
+  `WebFetch` — returns `{"error":{"code":400,"message":"Invalid URL",
+  "details":["Invalid URL"]}}`.
+- `where=1=1` with no other parameters: same error.
+- `f=json` alone, no `where`: same error.
+- The same query via `POST` instead of `GET`: same error.
+
+**This is confirmed as a genuine server-side response, not a client or proxy
+artifact.** The HTTP wrapper is a normal `200`/`HTTP 2` response carrying
+real Esri headers (`x-arcgis-trace-id`, `x-arcgis-correlation-id`,
+`x-arcgis-instance`), and a sanity-check query against an unrelated public
+ArcGIS FeatureServer (Esri's own public sample server, `sampleserver6.
+arcgisonline.com`) with an equivalent `where=1=1`/`outFields=*` query
+**succeeded normally**, ruling out a general tool-level or proxy-level
+problem with ArcGIS query syntax in this session.
+
+**The layer's own metadata endpoint still works and shows something worth
+flagging**: `FeatureServer/0?f=json` (no `/query`) resolves normally, reports
+`"capabilities":"Query"` (i.e. the service believes query is supported), and
+`editingInfo.lastEditDate` of `1795519091603` ms = **2026-11-24 11:18:11
+UTC** — a date *newer* than the max row date (2026-11-22) every prior cycle
+has returned. This hints the underlying dataset may have been edited since
+the stall was first observed, but **this cannot be confirmed**, because the
+one operation that would read the actual rows (`/query`) is the one that is
+now broken. Logged as an open, unresolved technical finding — not a licence
+question, not actionable for the band-gate (tier-3, cannot move it either
+way), and not pursued further this cycle beyond isolating that it is a real,
+reproducible server response rather than a session-side problem. **Flag for
+next cycle: retry the identical query; if it succeeds, compare whether the
+returned max date has moved past 2026-11-22 (consistent with the newer
+`lastEditDate`), which would end the stall; if it still fails, this is now a
+multi-cycle outage on Esri's side, not a one-off.**
+
+### 96.6 "Always show a current estimate" check
+
+Live `site/data/hormuz.json`, fetched directly from `oilthroughhormuz.com`:
+`model.estimate.for_date` **2026-11-29**, `point` **10.6**, `band_low`
+**5.7**, `band_high` **19.8** — current, non-blank. (The top-level JSON
+schema nests the estimate under `model.estimate`, not a top-level `model`
+object with flat fields — noted here only because a naive query for
+top-level `model.for_date` etc. returns nothing; use `model.estimate.*`.) No
+action needed.
+
+### 96.7 Band-gate v2 state review
+
+Still the best-supported state. The confirmed primary trigger — UKMTO's own
+weekly transit count declining on two successive readings (325→308→263
+through 18 November) against the model's GPCI-implied rising phase — is
+unchanged and, per §96.4, now 13 days stale with no newer primary count found
+by any route tried this cycle, including the scheduled deep UKMTO/MARAD
+retry (§96.3). The newly-read MSCIO weekly report (§96.4.1) corroborates a
+continuing severe-but-not-collapsed picture (threat level and attack
+frequency flat week-on-week) without providing a number that could tighten or
+loosen the gate. No evidence this cycle argues for changing the gate in
+either direction.
+
+### 96.8 Recommended model action this cycle: no change (type (c)) — specific evidence-based reason
+
+**No methodology change recommended this cycle.** The band-gate stays exactly
+as designed: no new confirmed tier-2 primary *numeric* reading has superseded
+the 263/week (through 18 November) UKMTO figure, now 13 days stale; the
+scheduled deeper UKMTO/MARAD origin retry fired this cycle and found both
+still blocked, unchanged from the 79th cycle. The one new, directly-read
+source (MSCIO's weekly Atalanta report) supplies incident counts and a
+threat-level rating, not a transit count, so by the gate's own count-only
+trigger design it cannot move it — logged as a new standing corroboration
+channel, not a result. IMF PortWatch's tier-3 feed hit a new, more severe
+failure mode (an outright query error rather than a stall) that is itself
+inconclusive about the underlying data (the service's own metadata suggests
+a possible edit since 2026-11-22 that cannot currently be verified). **What
+would change this conclusion:** a directly-read UKMTO/MARAD page or readable
+mirror with a transit count newer than 18 November (next scheduled deep retry
+~89th cycle, but any cycle's ordinary search could also find one); a current
+`mscio.eu`/JMIC transit dashboard (still unresolved, separate from the
+Atalanta report read this cycle); Lloyd's List Intelligence's next Hormuz
+Brief (~3 December); USNI's Cloudflare challenge clearing on either tracked
+article; a working PortWatch query confirming whether its data moved past
+2026-11-22; EIA's 4Q26 release (~February 2027). None of these occurred this
+cycle.
+
+### 96.9 Required summary for this cycle's KR6 brief
+
+- **Current prediction and band:** point **10.6**, band **[5.7, 19.8]**
+  (two-sided, band-gate v2 active), `for_date` 2026-11-29, horizon 60/92
+  days, not extrapolated. Re-verified live this cycle (96.6).
+- **New signals logged this cycle:** `signal-log.md`'s 2026-12-01 section —
+  one new reachable tier-2 source found and read directly (MSCIO's weekly
+  Atalanta report, two editions read for trend); two Gulf News articles
+  checked and resolved as corroboration/non-competing, not new readings;
+  USNI and the UKMTO/MARAD deep retry re-confirmed blocked; no new tier-2
+  numeric fact cleared the 2-source/1-primary bar this cycle beyond what was
+  already in the model.
+- **Latest validation error against official figures:** unchanged — no new
+  EIA release this cycle (96.1); last scored error remains the 3Q26
+  re-anchor reading carried since the 81st cycle (`okrs.md` G1).
+- **Latest tier-3 validation result:** PortWatch — a new, more severe
+  failure mode this cycle (genuine server-side query error, isolated from
+  client/proxy causes by a sanity-check control), distinct from the prior
+  6-cycle "stall." Cannot currently confirm whether the underlying data has
+  moved past 2026-11-22, despite the service's own metadata suggesting a
+  possible edit on 2026-11-24.
+
+### 96.10 Net effect and carry-forward
+
+**Delivery type: (c) — no model change, with a specific evidence-based
+reason.** EIA and OPEC independently reconfirmed unchanged by direct fetch
+(96.1, 96.2); the scheduled UKMTO/MARAD deeper retry fired exactly on
+schedule and found both origins still blocked, unchanged from the 79th cycle
+(96.3); tier-2 search found and read a genuinely new, reachable weekly source
+(MSCIO's Atalanta report) and closed several other leads to "corroboration,
+not new" or "still blocked" (96.4); PortWatch's tier-3 feed hit a new,
+more severe failure mode this cycle, isolated and documented rather than
+worked around (96.5); "always show a current estimate" checked clean (96.6);
+band-gate v2 state reviewed and found still best-supported (96.7); no
+methodology change recommended, with the specific evidence gap stated
+(96.8). No category-3 or category-4 issue found this cycle.
+
+**Carry-forward priority order for the next cycle:**
+
+1. **Check MSCIO's Atalanta weekly report folder for its next edition**
+   (~4 December) — a new standing source as of this cycle.
+2. **Retry the IMF PortWatch query** with the identical form that worked
+   through the 83rd cycle; if it now succeeds, check whether the max date has
+   moved past 2026-11-22 (the service's own `lastEditDate` suggests it might
+   have); if it still fails, this is now a confirmed multi-cycle outage.
+3. **Try to resolve the `mscio.eu`/JMIC transit-dashboard lead** (separate
+   from the Atalanta report resolved this cycle) — still unresolved as of the
+   83rd cycle's investigation.
+4. **Check Lloyd's List Intelligence's blog for its next Hormuz Brief**
+   (~3 December, fortnightly).
+5. **Keep re-probing EIA/OPEC directly every cycle.**
+6. **Retry USNI's two tracked articles occasionally** (not every cycle).
+7. **Keep maintaining `signal-state.json` every cycle.**
+8. **Next scheduled UKMTO/MARAD deep retry: ~89th cycle.**
+9. **4Q26 (~February 2027)** remains the next real test of H1/H2/H3 and of
+   the band-gate's actual (non-proxy) performance.
