@@ -1421,3 +1421,103 @@ no outward contact, no monetization work (no owner-approved Phase 2
 decision exists in `decisions-log.md`, re-checked this cycle) — this cycle
 is measurement plus a recommendation for the CEO to route, nothing shipped
 unilaterally.
+
+## 17. 84th cycle (2026-12-01): cross-link live ~1.3 days — far too early to read, holding pattern continues
+
+GoatCounter read directly this cycle (`stats/total` for the full history,
+`stats/hits` for the comparable 2026-11-09–2026-12-01 window and for the
+narrow 2026-11-29–2026-12-02 window, `stats/toprefs` for the narrow
+window), cross-checked against each other.
+
+**Headline numbers:**
+
+- **Cumulative total: 186 hits**, 2026-09-28 through 2026-12-01 (today is
+  a partial day, 0 hits so far as of this read). Up from 182 at the
+  82nd-cycle reading / 184 at the 83rd-cycle (2026-11-30) exhaustive
+  breakdown — the +2 since then landed entirely on 2026-11-30 (confirmed
+  below), nothing yet today.
+- **Full exhaustive cumulative page breakdown (every path with ≥1 hit,
+  since 2026-09-28):** `/` 172, `/history.html` 8, `/sources.html` 5,
+  `/strait.html` 1 — **sums to 186, no `/faq.html` row.** `/faq.html`
+  remains at a genuine, confirmed **zero cumulative hits** in the 9 days
+  since it launched (2026-11-23), unchanged from every prior cycle's
+  reading.
+- **The last complete week (2026-11-23 through 2026-11-29) is confirmed
+  final at 33 hits** (GoatCounter's own `"weekly": 33` field on the
+  2026-11-23 bucket, cross-checked against the daily series
+  16+8+1+1+1+4+2=33) — unchanged from last cycle's reading, this is now a
+  settled number, not a forecast.
+- **Trailing 4-week total: still 118** (23+33+29+33, weeks of 2026-11-02,
+  11-09, 11-16, 11-23). **No change from last cycle** — the next week
+  (starting 2026-11-30) is only 2 days in (day 1 = Monday 2026-11-30, day
+  2 = today, partial), nowhere near closed. Against the G3 target (≥180
+  trailing-4-week by 2027-01-04), progress is flat this cycle simply
+  because no new week has closed yet to move the number — expected, not a
+  concern.
+
+**The specific test this cycle was asked to run: has the `sources.html`
+FAQ cross-link (PR #53, merged 2026-11-30) shown any effect yet?**
+
+- **The cross-link has been live for only ~1.3 days** (merged and deployed
+  2026-11-30; today, 2026-12-01, is still a partial day as of this read).
+- **Total site traffic in the window since merge (2026-11-29 through
+  2026-12-02, queried to bracket the merge date): 4 hits total, all to
+  `/`** — 2 on 2026-11-29 (before merge), 2 on 2026-11-30 (the merge day
+  itself), 0 so far today. **Zero hits to `/sources.html` and zero to
+  `/faq.html` in this entire window** — confirmed directly from the
+  per-path breakdown (only `/` appears in the returned path list for this
+  range) and from `toprefs` for the same window (3 referred hits: Bing 2,
+  duckduckgo 1, plus 1 no-referrer — all landing on `/`, not `/sources.html`
+  or `/faq.html`).
+- **This is not just "too early for the FAQ to show an effect" — the
+  referring page itself (`sources.html`) has had zero visits at all since
+  the cross-link went live.** The mechanism this intervention depends on
+  (a reader or assistant *on* `sources.html` seeing the new in-content
+  sentence and clicking through) cannot have fired even once yet, because
+  nobody has loaded `sources.html` since the merge. A flat 0 on both pages
+  in this window is not weak evidence against the intervention — it is no
+  evidence at all, in either direction, because the precondition for the
+  mechanism to activate hasn't occurred yet.
+
+**Recommendation: it is unambiguously too early to call this — do not
+treat the continued 0 as a ceiling finding.** This is explicitly the
+holding pattern the brief warned against prematurely breaking:
+
+- Reading a null result after 1.3 days, when the referring page itself
+  has had zero traffic in that window, would be a thinner basis for a
+  conclusion than any of this plan's prior "too early" calls (the FAQ
+  launch and the weekly rollup were each given a full 1-2 weeks before
+  any verdict was read, and even then the FAQ's clean zero at the
+  one-week mark was explicitly treated as suggestive, not yet
+  ceiling-grade evidence, given the exposure-time arithmetic in §16).
+  Calling a finding here, at under a day and a half with the triggering
+  page unvisited, would be a strictly worse version of the exact
+  thin-data overclaim the rubric exists to catch — this is flagged
+  explicitly per this cycle's brief, not just avoided silently.
+- **No new growth action is proposed this cycle.** Shipping a third
+  homepage-layout-neutral change now, one cycle after the cross-link and
+  before it has had any chance to be exercised, would repeat the
+  attribution-blurring problem this plan has declined on every cycle
+  since the 78th (§11-§16) — now doubly true, since the intervention
+  hasn't even had a visit to the page it modifies yet, let alone a
+  full-week read.
+- **Next genuine check point: a full week from the merge date, i.e.
+  readable from 2026-12-07 onward** (2026-11-30 + 7 days = 2026-12-06
+  closes, confirmable 2026-12-07 or the next cycle on/after that date).
+  That is the earliest point at which "still flat after a real
+  intervention" would be an honest basis for the ceiling finding floated
+  in §16. Until then: continue reading `/faq.html` and `/sources.html`
+  hits each cycle, but expect nothing informative before that date purely
+  from elapsed-time arithmetic (even `sources.html`'s own long-run rate,
+  ~5 hits/9 weeks ≈ 0.6/week, makes a multi-day silence unremarkable on
+  its own).
+
+**Phase 2 evaluation threshold: no change.** Trailing 4-week average is
+still ~29.5/week (118/4) against the ~1,000/week threshold set in
+`okrs.md` — unchanged this cycle and still roughly two orders of magnitude
+below it. Nothing this cycle's numbers show moves that conversation.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (no owner-approved Phase 2
+decision exists in `decisions-log.md`, re-checked this cycle) —
+measurement and a wait recommendation only, nothing shipped.
