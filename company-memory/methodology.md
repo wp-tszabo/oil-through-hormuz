@@ -9375,3 +9375,221 @@ methodology change recommended, with the specific evidence gap stated
 8. **Next scheduled UKMTO/MARAD deep retry: ~89th cycle.**
 9. **4Q26 (~February 2027)** remains the next real test of H1/H2/H3 and of
    the band-gate's actual (non-proxy) performance.
+
+## 97. 85th-cycle KR6 brief (2026-12-02): EIA/OPEC directly re-confirmed unchanged (OPEC now 40th consecutive cycle blocked); IMF PortWatch tier-3 query FIXED, returning new real data through 2026-11-29 that resolves last cycle's "Invalid URL" failure and directionally corroborates the band-gate's downward adjustment; MSCIO Atalanta weekly report checked, no new edition yet; ordinary UKMTO/MARAD check still blocked; no new tier-2 numeric transit reading found despite several new leads checked and rejected; no methodology change recommended
+
+### 97.1 EIA Global Energy Security Data: re-fetched directly, unchanged
+
+Fetched `https://www.eia.gov/outlooks/steo/report/energysecurity/article.php`
+directly and grepped the raw HTML: `4Q26` occurs **0** times, `3Q26` occurs
+**21** times, the supplement's own `releasedate` span reads "**November 16,
+2026**" verbatim — unchanged from every prior cycle. The parent STEO masthead
+separately shows "Release Date: November 10, 2026 ... Next Release Date:
+December 8, 2026" — that next-release date is the parent STEO's own schedule,
+not the Global Energy Security Data supplement's (which has no announced next
+date; distinguishing these two dates on the same page matters, per §95.1). No
+4Q26 release yet; next expected ~February 2027.
+
+### 97.2 OPEC MOMR: re-confirmed still blocked, 40th consecutive cycle
+
+Direct `curl` on `https://www.opec.org/opec_web/en/publications/338.htm`:
+`HTTP/2 403`, `server: cloudflare`, `cf-ray` header present. Unchanged. This
+is the 40th consecutive cycle blocked.
+
+### 97.3 IMF PortWatch tier-3: FIXED this cycle — query succeeds again, new real data through 2026-11-29
+
+Last cycle's genuine server-side `{"error":{"code":400,"message":"Invalid
+URL"}}` failure (§96.5) is resolved this cycle. Re-ran the identical query
+that worked through the 83rd cycle —
+`.../Daily_Chokepoints_Data/FeatureServer/0/query` with
+`where=portname='Strait of Hormuz'`, `outFields=date,portname,n_total`,
+`orderByFields=date DESC`, `f=json`, properly URL-encoded via
+`curl --data-urlencode` — and it returned a normal `200` with real rows.
+
+**Historical rows re-verified byte-identical to every prior successful
+cycle (78th-83rd), confirming no retroactive revision:** 2026-11-18=3,
+11-19=3, 11-20=4, 11-21=4, 11-22=1 — exactly as recorded at the 81st/82nd/
+83rd cycles.
+
+**New rows now present past the prior 2026-11-22 cap, confirming the
+41st-cycle service metadata's `lastEditDate` hint (2026-11-24) was real:**
+the max date is now **2026-11-29**, 7 calendar days past the prior cap and
+11 days newer than the UKMTO tier-2 reading (through 18 November) that
+drives the band-gate. The new daily values: 11-23=1, 11-24=0, 11-25=1,
+11-26=2, 11-27=3, 11-28=2, 11-29=3.
+
+**This is a real data update, not just an unblock: PortWatch's own
+day-count metric continued declining over the new window.** Prior week
+(2026-11-16 through 11-22): sum=19, average 2.71/day. New week (2026-11-23
+through 11-29): sum=12, average 1.71/day — a further ~37% week-on-week
+decline in this metric. **Caveat on comparability:** PortWatch's `n_total`
+(0-6/day through November 2026) is a structurally different metric from
+UKMTO's own weekly total (155-325/week, i.e. roughly 22-46/day) — different
+counting methodology, inclusion criteria, and (per EIA's own
+`publisher_caveat` on AIS reliability since February 2026) likely different
+underlying signal quality. This is **directional corroboration only, not a
+quantitative crosswalk or a substitute reading** — it cannot and does not
+move the band-gate (tier-3; the gate's documented trigger is specifically a
+UKMTO/MARAD primary reading, not PortWatch). Logged here per the tier-3
+validation-logging requirement: source
+`https://services9.arcgis.com/weJ1QsnbMYJlCHdG/ArcGIS/rest/services/
+Daily_Chokepoints_Data/FeatureServer/0/query`, fetched directly 2026-12-02,
+compared against the band-gate's declining-direction hypothesis, result:
+**corroborates the direction (continued decline), does not change the
+gate's parameters, never republished, never the anchor.** Flag for next
+cycle: keep re-querying every cycle now that it is confirmed working again,
+and watch for any reversion to the stall or the "Invalid URL" failure mode
+— both have now occurred once each, so this feed should not be assumed
+stable.
+
+### 97.4 MSCIO Atalanta weekly report: checked, no new edition yet
+
+Fetched the folder listing directly
+(`mscio.eu/folder/documents/WEEKLY%20THREAT%20ASSESSMENT%202026/`): 45 dated
+PDFs, newest still `MSCIO_ATALANTA_WEEKLY_REPORT_20_NOV-27_NOV.pdf` (created
+27 November). No edition for the ~4 December window has posted yet —
+expected, since today (2026-12-02) is still two days before that date; this
+was simply confirming it had not posted early. Will check again next cycle.
+
+### 97.5 UKMTO/MARAD ordinary reachability check (not the scheduled deep retry): both still blocked
+
+This cycle's check is the routine one, not the ~every-5th-cycle deep retry
+(last fired 84th cycle; next due ~89th). Direct `curl`:
+
+- `https://www.ukmto.org/`: `HTTP/2 403`, `server: cloudflare`, a fresh
+  `__cf_bm` challenge cookie scoped to `ukmto.org`, `cf-ray` present.
+- `https://www.maritime.dot.gov/`: `HTTP/2 403`, `server: AkamaiGHost`.
+
+Same two vendor signatures as every prior cycle. No change; nothing new to
+report beyond reconfirmation.
+
+### 97.6 Tier-2 search: several new leads checked, none newer than the 18 November UKMTO reading
+
+1. **Hellenic Shipping News, "Six months of US-Iran war leaves Hormuz
+   traffic severely depressed"** — fetched directly; publication date
+   confirmed **3 September 2026** (both the page header "03/09/2026" and
+   footer "2026-09-03"), not November. Cites Windward (not UKMTO): "a meagre
+   seven vessels attempted to transit the strait – five inbound, two
+   outbound" as of an unspecified Saturday. **Old and a different source
+   from UKMTO's own count. Not used.**
+2. **S&P Global Platts, "VLCC transits climb at Hormuz, steady at Bab
+   al-Mandab for second day"** — attempted directly via `WebFetch`:
+   `HTTP 403`. Blocked/paywalled, not read, not used.
+3. **Gulf News, "Hormuz tanker traffic shows 'signs of recovery' — but Gulf
+   oil flows remain far below normal"** — fetched directly; last updated
+   **15 September 2026**, not November. Cites Reuters (14 September): "only
+   four such vessels exited the Gulf and 10 entered over the weekend,
+   compared with a 10-day average of about 14 vessels a day," a pre-war
+   baseline of "roughly 125 vessel transits occurred daily." **Old, a
+   different metric from UKMTO's weekly count. Not used.**
+4. General `WebSearch` queries for a December 2026 or late-November UKMTO
+   figure surfaced no new reading — the most recent UKMTO-sourced figures
+   found remain the already-logged 18 November (263/week) and 10 November
+   (325, outbound/inbound breakdown) readings. USNI and UANI leads
+   (previously logged as blocked) were not retried this cycle, per the
+   standing "occasionally, not every cycle" guidance (§96.10 item 6).
+5. **Lloyd's List Intelligence's blog index**, fetched directly: no Strait
+   of Hormuz Brief newer than 19 November exists yet; the next is due ~3
+   December (fortnightly, unchanged) and has **not posted early** as of
+   today. Two new, unrelated posts found on the same index ("Beyond
+   sanctions screening...", 1 December; "Red Sea Brief — 26 November") —
+   neither is a Hormuz transit figure, not pursued further.
+
+**Net: no new tier-2 numeric transit signal entered the model this cycle.**
+The UKMTO 263/week (through 18 November) reading driving the band-gate is
+now **14 days stale**.
+
+### 97.7 "Always show a current estimate" check
+
+Live `site/data/hormuz.json`, fetched directly from `oilthroughhormuz.com`:
+`model.estimate.for_date` **2026-11-30**, `point` **10.6**, `band_low`
+**5.7**, `band_high` **19.8**, `horizon_days` **61**, `max_horizon_days`
+**92**, `suppressed` **false**, `extrapolated` **null/falsy** — current,
+non-blank, comfortably inside the tested 92-day horizon, not extrapolated.
+No action needed.
+
+### 97.8 Band-gate v2 state review
+
+Still the best-supported state. No new tier-2 numeric reading this cycle to
+tighten or loosen it (§97.6). The newly-fixed PortWatch tier-3 feed (§97.3)
+supplies a positive internal-validation result — its own (methodologically
+distinct, non-comparable-units) daily count continued declining over a
+window 11 days more recent than UKMTO's frozen 18 November reading,
+corroborating rather than contradicting the gate's current downward
+adjustment. By design this cannot move the gate's parameters (tier-3; the
+gate's trigger is specifically a UKMTO/MARAD primary reading), but it is
+evidence the gate is pointed the right direction, not evidence to remove or
+widen it further. No evidence this cycle argues for changing the gate in
+either direction.
+
+### 97.9 Recommended model action this cycle: no change (type (c)) — specific evidence-based reason
+
+**No methodology change recommended this cycle.** The band-gate stays
+exactly as designed: no new confirmed tier-2 primary numeric reading has
+superseded the 263/week (through 18 November) UKMTO figure, now 14 days
+stale; the newly-restored PortWatch tier-3 feed corroborates the existing
+gate direction rather than calling for a different one; EIA and OPEC are
+unchanged. **What would change this conclusion:** a directly-read
+UKMTO/MARAD page or readable mirror with a transit count newer than 18
+November; the next Lloyd's List Intelligence Hormuz Brief (~3 December); the
+next MSCIO Atalanta edition (~4 December); resolution of the still-unlocated
+`mscio.eu`/JMIC transit-dashboard lead; EIA's 4Q26 release (~February 2027);
+OPEC MOMR unblocking. None of these occurred this cycle.
+
+### 97.10 Required summary for this cycle's KR6 brief
+
+- **Current prediction and band:** point **10.6**, band **[5.7, 19.8]**
+  (two-sided, band-gate v2 active), `for_date` 2026-11-30, horizon 61/92
+  days (today is 2026-12-02; the published `for_date` is 2 calendar days
+  behind today but well within the tested horizon), not extrapolated.
+  Re-verified live this cycle (§97.7).
+- **New signals logged this cycle:** `signal-log.md`'s 2026-12-02 section —
+  PortWatch's query fixed with new rows through 2026-11-29 (§97.3); three
+  new tier-2 leads checked and rejected as old or blocked (Hellenic Shipping
+  News, S&P Global Platts, Gulf News "signs of recovery"); MSCIO Atalanta
+  checked, no new edition; ordinary UKMTO/MARAD check reconfirmed blocked;
+  Lloyd's List Intelligence reconfirmed no new Hormuz Brief.
+- **Latest validation error against official figures:** unchanged — no new
+  EIA release this cycle (§97.1); last scored error remains the 3Q26
+  re-anchor reading carried since the 81st cycle (`okrs.md` G1).
+- **Latest tier-3 validation result:** PortWatch — query fixed this cycle
+  after one cycle's outage; new data through 2026-11-29 shows a further
+  ~37% week-on-week decline in its own daily count metric (2.71/day for
+  16-22 Nov to 1.71/day for 23-29 Nov), directionally corroborating (not
+  quantitatively confirming — units are not comparable) the band-gate's
+  downward adjustment over a period more recent than the tier-2 trigger.
+
+### 97.11 Net effect and carry-forward
+
+**Delivery type: (c) — no model change, with a specific evidence-based
+reason.** EIA and OPEC independently reconfirmed unchanged by direct fetch
+(§97.1-97.2); IMF PortWatch's tier-3 query is fixed and now returns real new
+data through 2026-11-29, resolving last cycle's outright failure and adding
+a positive (if unit-incomparable) corroboration of the gate's direction
+(§97.3); MSCIO's Atalanta report checked with no new edition yet (§97.4);
+an ordinary UKMTO/MARAD reachability check reconfirmed both blocked (§97.5);
+tier-2 search closed several new leads to "old," "blocked," or "no new
+edition" without finding a newer numeric transit reading (§97.6); "always
+show a current estimate" checked clean (§97.7); band-gate v2 state reviewed
+and found still best-supported, now with additional tier-3 corroboration
+(§97.8); no methodology change recommended, with the specific evidence gap
+stated (§97.9). **No category-3 or category-4 issue found this cycle.**
+
+**Carry-forward priority order for the next cycle:**
+
+1. **Check MSCIO's Atalanta weekly report folder for its next edition**
+   (~4 December).
+2. **Check Lloyd's List Intelligence's blog for its next Hormuz Brief**
+   (~3 December, fortnightly).
+3. **Keep re-querying IMF PortWatch every cycle now that it is confirmed
+   working again** — watch for any reversion to the stall or the "Invalid
+   URL" failure, both of which have now occurred once each.
+4. **Try to resolve the `mscio.eu`/JMIC transit-dashboard lead** — still
+   unresolved.
+5. **Keep re-probing EIA/OPEC directly every cycle.**
+6. **Retry USNI's two tracked articles occasionally** (not every cycle; not
+   retried this cycle).
+7. **Keep maintaining `signal-state.json` every cycle.**
+8. **Next scheduled UKMTO/MARAD deep retry: ~89th cycle.**
+9. **4Q26 (~February 2027)** remains the next real test of the estimator,
+   the regime detector, and the back-test horizon.
