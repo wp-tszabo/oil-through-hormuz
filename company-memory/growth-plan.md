@@ -1613,3 +1613,108 @@ no outward contact, no monetization work (no owner-approved Phase 2
 decision exists in `decisions-log.md`, re-checked this cycle via `grep`
 against the Monetization/Phase-2 entries — none grant graduation) —
 measurement and a continued-hold recommendation only, nothing shipped.
+
+## 19. 86th cycle (2026-12-03): cross-link now ~3.x days live, `sources.html`/`faq.html` both still an unbroken zero in the merge window — hold continues, 2026-12-07 check point unchanged
+
+GoatCounter read directly this cycle: `stats/total` for the full history
+(2026-09-28 through 2026-12-03, today partial), `stats/hits` for the same
+range to get the exhaustive per-path breakdown and the day-by-day series
+per path, `stats/toprefs` for the 2026-11-29–2026-12-03 window bracketing
+the merge. Cross-checked the per-path daily series against `toprefs` for
+internal consistency before accepting either.
+
+**Headline numbers:**
+
+- **Cumulative total: 194 hits**, 2026-09-28 through 2026-12-03 (today
+  partial, 0 hits so far as of this read). Up from 188 at the 85th-cycle
+  reading (2026-12-02, itself partial) — **+6**, which resolves cleanly
+  against the daily series: 2026-11-30 = 2 (unchanged from last cycle's
+  read), 2026-12-01 = 2 (unchanged), **2026-12-02 = 6** (last cycle read
+  this day as "0 so far" because it was still in progress; it has now
+  closed at 6), 2026-12-03 = 0 so far. No surprise here — this is the
+  85th cycle's own partial day finishing, not a new signal.
+- **Full exhaustive cumulative page breakdown (every path with ≥1 hit):**
+  `/` 180, `/history.html` 8, `/sources.html` 5, `/strait.html` 1 — **sums
+  to 194, no `/faq.html` row.** Against the 85th cycle's breakdown (`/`
+  174, `/history.html` 8, `/sources.html` 5, `/strait.html` 1 = 188), the
+  entire +6 since then went to `/`. **`/sources.html` is unchanged at 5
+  (same exact count as the 83rd through 85th cycles) and `/faq.html`
+  remains a genuine, confirmed zero cumulative hits**, 14 days since it
+  launched (2026-11-23) and now ~3.3 days since the cross-link went live
+  (2026-11-30, PR #53).
+- **Trailing 4-week total: still 118** (23+33+29+33, weeks of 2026-11-02,
+  -09, -16, -23) — **no change from the last two cycles**. The in-progress
+  week (started 2026-11-30) is 4 days in: 2+2+6+0 = 10 so far (matches
+  GoatCounter's own `"weekly": 10` field on the 2026-11-30 bucket), still
+  3 days from closing (2026-12-06). Phase 2 evaluation threshold
+  conversation: trailing 4-week average still ~29.5/week (118/4) against
+  the ~1,000/week threshold in `okrs.md` — unchanged, ~34x below it.
+
+**The specific test this cycle was asked to run: has the `sources.html`
+FAQ cross-link (PR #53, merged 2026-11-30) shown any effect yet, now ~3
+days post-merge?**
+
+- **Window bracketing the merge (2026-11-29 through 2026-12-03, per-path
+  daily series): `/` got 2, 2, 2, 6, 0 = 12 total; `/history.html`,
+  `/sources.html` and `/strait.html` each got 0, 0, 0, 0, 0 — a flat zero
+  across all five days on every page except the homepage.** Cross-checked
+  against `toprefs` for the identical window: duckduckgo.com 7,
+  www.bing.com 4, no-referrer 1 = 12, matching the `/`-only total exactly.
+  Both reads agree: everything in this window landed on `/`; nothing
+  landed on `/sources.html` or `/faq.html`.
+- **`sources.html` — the page the cross-link actually lives on — has had
+  zero visits in every single day of this window, the fourth consecutive
+  cycle this has been true (83rd through 86th).** The mechanism the
+  intervention depends on (a reader or assistant on `sources.html` seeing
+  the new in-content sentence and clicking through) still cannot have
+  fired, because nobody has loaded `sources.html` at all since the merge,
+  now spanning 2026-11-30 through 2026-12-03 inclusive — 4 full days of
+  silence on the trigger page itself, not just on the destination.
+- **This is still not disconfirming evidence, for the same reason as the
+  last two cycles: a precondition that has not occurred cannot yet show
+  whether its consequence would follow.** `sources.html`'s own long-run
+  cumulative rate (5 hits since the site's 9/28 launch, over roughly 9-10
+  weeks, ~0.5/week) makes 4 days of silence on that one page unremarkable
+  in isolation — this is elapsed-time arithmetic, not a new finding, and
+  it is the same bound the 84th and 85th cycles already stated.
+
+**Recommendation: hold, unchanged from the 84th and 85th cycles. No new
+growth action ships this cycle, and no verdict (positive or negative) is
+called on the cross-link.** Nothing in this cycle's fresh numbers moves
+that call:
+
+- No referrer spike, no new channel, no unusual geography, no page-level
+  anomaly appeared in any of this cycle's reads. The one day with an
+  elevated count (2026-12-02, 6 hits) is still ordinary search traffic to
+  the homepage (duckduckgo/bing dominate the window's `toprefs`,
+  consistent with the baseline mix), not a sign of anything new, and it
+  predates/is unrelated to the cross-link (it landed on `/`, not
+  `/sources.html`).
+- Calling a verdict now (under 3.5 days post-merge, with the referring
+  page itself still completely unvisited across the whole window) would
+  be exactly as thin a basis as the 84th and 85th cycles already declined,
+  one or two days further along — still weaker than the FAQ's own
+  one-week mark (§16), which was itself treated as merely suggestive, not
+  ceiling-grade. This plan has now declined the same thin-data overclaim
+  for eight cycles running (§11-§18); this cycle adds a ninth data point
+  (the full window series above) rather than a reason to break early.
+- **Next genuine check point is unchanged: ~2026-12-07** (2026-11-30 + 7
+  days = 2026-12-06 closes, confirmable 2026-12-07 or the next cycle on or
+  after that date). Nothing in this cycle's numbers moves that date
+  earlier or later. The next 1-2 cycles (before 2026-12-07) are expected
+  to keep reading the same flat zero on `sources.html`/`faq.html` purely
+  from elapsed-time arithmetic — that is not itself evidence against the
+  cross-link, and should not be read as building disconfirming weight
+  cycle over cycle before the window actually closes.
+
+**Phase 2 evaluation threshold: no change.** Trailing 4-week average is
+still ~29.5/week (118/4) against the ~1,000/week threshold set in
+`okrs.md` (76th cycle, §7) — unchanged this cycle, still ~34x below it.
+Nothing this cycle's numbers show moves that conversation; this remains a
+growth-plateau/content-attribution question, not a Phase 2 question.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (no owner-approved Phase 2
+decision exists in `decisions-log.md`, re-checked this cycle via `grep`
+against the Monetization/Phase-2 entries — none grant graduation) —
+measurement and a continued-hold recommendation only, nothing shipped.
