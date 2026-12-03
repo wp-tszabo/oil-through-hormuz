@@ -529,3 +529,35 @@ band-gate's existing downward adjustment over a period more recent than the
 tier-2 trigger. No tier-2 signal this cycle moves a numeric input or the
 regime classification (still `disrupted`/`local`). See `methodology.md`
 section 97 for the full KR6 brief, including the recommended model action.
+
+## 2026-12-03 (86th cycle) entries
+
+| Date of fact | Fact | Source (read directly) | Reliability | Status | Entered model? |
+|---|---|---|---|---|---|
+| n/a (new lead tested, rejected as not a bypass) | A previously unlogged UKMTO-hosted URL pattern surfaced by search — `https://www.ukmto.org/-/media/ukmto/products/20260828-ukmto_vra_overview_u.pdf`, a dated "VRA overview" PDF under a different (media-asset) subpath than the already-blocked `/indian-ocean/ukmto-warnings` page — was tested directly via `curl` on the theory that a static-asset path might sit outside the page-level Cloudflare challenge. Result: still `HTTP/2 403`, `server: cloudflare`, fresh `__cf_bm` cookie scoped to the whole domain, `cf-ray` present — identical block signature to every other `ukmto.org` path checked in prior cycles. The file itself is also dated 28 August 2026 (three months stale). Not a bypass; not pursued further. | `https://www.ukmto.org/-/media/ukmto/products/20260828-ukmto_vra_overview_u.pdf` (attempted directly via `curl`, `403`) | High (direct origin fetch, reproducible headers) | Confirmed blocked, same signature as prior cycles. | No — reachability finding, not a content fact. |
+| n/a (checked, confirmed no new edition, not yet posted) | Lloyd's List Intelligence's blog index checked directly: most recent Hormuz-specific entry still "Strait of Hormuz Brief: 19 November, 2026." The next edition was projected ~3 December (today) on the observed ~14-day fortnightly cadence but has not posted as of this fetch. | [lloydslistintelligence.com/resources/blog/](https://www.lloydslistintelligence.com/resources/blog/) (fetched directly) | High (publisher's own blog index, fetched directly). | Confirmed, no new edition yet (not overdue by more than same-day). | No. |
+| n/a (checked, confirmed no new edition, not yet due) | MSCIO's weekly "Atalanta" report folder checked directly: newest file still `MSCIO_ATALANTA_WEEKLY_REPORT_20_NOV-27_NOV.pdf` (created 27 November, 11:40am). Next edition projected ~4 December, one day after this check; not posted early. | [mscio.eu Atalanta folder](https://mscio.eu/folder/documents/WEEKLY%20THREAT%20ASSESSMENT%202026/) (fetched directly) | High (publisher's own document folder, fetched directly). | Confirmed, no new edition yet. | No. |
+| n/a (two general searches, no new numeric reading found) | Two `WebSearch` queries ("UKMTO Strait of Hormuz weekly transit count December 2026"; "Hormuz tanker attack shipping December 2 2026") surfaced only already-logged figures (325 on 10 Nov, 308 on 11 Nov breakdown, 15 Nov Qeshm-area attack, 17 Nov Qeshm/Bahrain/Kuwait escalation) and older USNI/gCaptain/Lloyd's List pieces from July-September 2026, already out of scope or pre-dating the current reading. Both search summaries independently noted December data is "not yet indexed." No December UKMTO figure exists in indexed search results as of this cycle. | WebSearch results (queries logged in `methodology.md` §98.7) | Medium (absence-of-evidence from search indexing, not a direct fetch of a negative) | Confirmed no new numeric reading found this cycle. | No. |
+| n/a (checked, both confirmed unchanged) | EIA Global Energy Security Data re-fetched directly: `4Q26` occurs 0 times, `3Q26` occurs 21 times, release-date span reads "November 16, 2026" verbatim — matches CEO's independent pre-cycle check exactly. OPEC MOMR re-checked via `curl`: still `HTTP/2 403`/Cloudflare (`cf-ray` present), now the **41st consecutive cycle** blocked. | [EIA Global Energy Security Data](https://www.eia.gov/outlooks/steo/report/energysecurity/article.php); OPEC MOMR (`curl` direct, 403/Cloudflare) | High (primary publisher pages, fetched directly) | Confirmed unchanged. | No — reconfirmation only. |
+| n/a (tier-3, re-queried, 2nd cycle at this cap) | IMF PortWatch tier-3 `/query` endpoint re-queried with the documented filter: 10 most recent rows byte-identical to the 85th cycle's — max date still **2026-11-29** (`n_total` 3), no new rows, no historical revision. This is only the 2nd consecutive cycle at this cap; per the company's own stall-confirmation threshold (4+ cycles/6+ days, §93), not yet distinguishable from normal ArcGIS ingestion lag. Matches CEO's independent pre-cycle check exactly. | `https://services9.arcgis.com/weJ1QsnbMYJlCHdG/ArcGIS/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query?where=portname='Strait of Hormuz'` (tier-3, internal-validation-only; never published) | High (direct, reproducible query) | Confirmed unchanged from last cycle; not yet a confirmed stall. | No — tier-3 validation use only. |
+
+## Net reading from this cycle's signals (2026-12-03)
+
+No new tier-2 *numeric transit* signal entered the model this cycle — the
+UKMTO 263/week (through 18 November) reading is now **15 days stale**. A
+newly-surfaced UKMTO media-subpath URL was tested as a possible Cloudflare
+bypass and found still blocked with the identical signature as every other
+checked path (and was itself three months stale regardless). Lloyd's List
+Intelligence's Hormuz Brief and MSCIO's Atalanta report were both checked
+directly and confirmed not yet posted for their next expected editions (~3
+and ~4 December respectively — today is 3 December, so Lloyd's List is at
+most same-day, not yet overdue). Two general tier-2 searches found no
+numeric reading newer than already-logged figures. EIA and OPEC were
+independently reconfirmed unchanged by direct fetch (OPEC now 41st
+consecutive cycle blocked), exactly matching the CEO's own pre-cycle checks.
+IMF PortWatch's tier-3 feed sits at the same 2026-11-29 cap as last cycle —
+only the 2nd cycle at this level, not yet a confirmed stall under the
+company's own threshold. No tier-2 signal this cycle moves a numeric input
+or the regime classification (still `disrupted`/`local`). See
+`methodology.md` section 98 for the full KR6 brief, including the
+recommended model action.
