@@ -1,6 +1,6 @@
 {
   "_comment": "Our own past daily model estimates for oil flow through the Strait of Hormuz -- OUR model's outputs, not a republished third-party series. See site/data/hormuz.json for the EIA figures the model is calibrated against, and sources.html/methodology.md for how the estimate and its range are built. Every entry is an estimate, never a measurement. 'suppressed': true means no daily figure was published that day because the estimate fell past our back-tested horizon -- this was retired 2026-10-08 (methodology.md section 39) in favour of always publishing a widened-band extrapolation, so it should only appear on rows dated before that change; point/band_low/band_high are null on those rows by design, not a missing-data accident. 'extrapolated': 'B' or 'C' means the row is a real published figure but past our back-tested horizon, with a correspondingly wider band (methodology.md section 39); null means a normal backtested estimate. Appended and idempotently updated in place by scripts/refresh_estimate.py via scripts/generate_history.py.",
-  "generated_utc": "2026-12-01T23:45:32Z",
+  "generated_utc": "2026-12-03T04:53:35Z",
   "entries": [
     {
       "for_date": "2026-09-16",
@@ -1294,6 +1294,25 @@
       "suppressed": false,
       "extrapolated": null,
       "horizon_days": 61,
+      "transit_share": 0.593,
+      "gpci_latest_month": "202610",
+      "gpci_latest": 17.85,
+      "band_gate_active": true
+    },
+    {
+      "for_date": "2026-12-02",
+      "retrieved_utc": "2026-12-03T04:53:35Z",
+      "point": 10.6,
+      "band_low": 5.7,
+      "band_high": 19.8,
+      "band_basis": "Re-derived each run from the estimator's own one-quarter-ahead back-test (model.estimator.backtest). Disrupted regime, Gulf production rising since 3Q26: from persistence (9.1, the anchor volume unchanged) to the estimator's worst measured miss, factor k=1.873, applied in the direction production moved. Band-gate active (methodology.md section 88): a confirmed primary signal -- UKMTO weekly transit count declined on 2 successive readings (325->308->263 through 18 Nov), confirmed primary source, opposite the model's current GPCI-implied rising phase. Re-confirmed directly every cycle from 2026-11-24 (77th) through 2026-12-02 (85th): no newer UKMTO weekly reading found despite direct searches each cycle (candidates checked and rejected each time -- see signal-log.md). Now 14 days stale as of the 85th cycle. 79th and 84th cycles: the scheduled ~every-5th-cycle deeper UKMTO/MARAD reachability retry fired and both remained blocked at the origin each time; 85th cycle's ordinary (non-deep) check also found both still blocked, same two vendor signatures (Cloudflare on ukmto.org, Akamai on maritime.dot.gov). Next deep retry due ~89th cycle. UANI's 'Iran Shipping Update' daily series remains blocked at the origin. IMF PortWatch's tier-3 feed: stalled at max date 2026-11-22 for 6 consecutive cycles (78th-83rd), then failed outright with a genuine server-side 'Invalid URL' error at the 84th cycle, and is now FIXED as of the 85th cycle (2026-12-02) -- the documented query succeeds again, historical rows (11-18 through 11-22) are byte-identical to every prior successful cycle (no revision), and new rows now extend the max date to 2026-11-29 (7 days past the prior cap), confirming the 84th cycle's lastEditDate hint (2026-11-24) was real. The new week (11-23 to 11-29, avg 1.71/day) continues the decline seen in the prior week (11-16 to 11-22, avg 2.71/day) -- a further ~37% drop in this metric. This is tier-3 (never republished, never the anchor, cannot move this gate directly -- its trigger is specifically a UKMTO/MARAD primary reading, and PortWatch's day-count units are not comparable to UKMTO's weekly total), but it is a positive internal-validation result: an independent, newly-restored series covering 11 days more recent than UKMTO's frozen 18 November reading points the same direction (continued decline), not the opposite. MSCIO's weekly 'Atalanta' report (found 84th cycle) checked again this cycle: no new edition yet (still 20-27 Nov; next due ~4 Dec, confirmed not posted early). Three further tier-2 leads checked this cycle and resolved to 'old' (Hellenic Shipping News, 3 Sept; Gulf News 'signs of recovery', 15 Sept) or 'blocked' (S&P Global Platts, 403) -- none competing with the existing reading. Lloyd's List Intelligence's blog reconfirmed no new Hormuz Brief (next due ~3 Dec, not posted early). Trend and gate state unchanged since 2026-11-23; corroborating evidence for the direction strengthened this cycle via the restored PortWatch feed. -- points the opposite way, so the range widens to the two-sided [point/k, point*k] = [5.7, 19.8] (same k) rather than the usual one-sided construction; this never narrows the range, only ever widens it.",
+      "anchor_period": "3Q26",
+      "method": "gpci-transit-share",
+      "regime": "disrupted",
+      "regime_kind": "local",
+      "suppressed": false,
+      "extrapolated": null,
+      "horizon_days": 63,
       "transit_share": 0.593,
       "gpci_latest_month": "202610",
       "gpci_latest": 17.85,
