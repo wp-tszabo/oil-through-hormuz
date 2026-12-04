@@ -1718,3 +1718,113 @@ no outward contact, no monetization work (no owner-approved Phase 2
 decision exists in `decisions-log.md`, re-checked this cycle via `grep`
 against the Monetization/Phase-2 entries — none grant graduation) —
 measurement and a continued-hold recommendation only, nothing shipped.
+
+## 20. 87th cycle (2026-12-04): cross-link now ~4.x days live, `sources.html` still an unbroken zero — hold continues, 2026-12-07 check point 3 days out
+
+GoatCounter read directly this cycle: `stats/total` for the full history
+(2026-09-28 through 2026-12-04, today partial), `stats/hits` with
+`limit=20` for the exhaustive cumulative per-path breakdown and the
+per-path daily series, `stats/toprefs` for the 2026-11-29–2026-12-04
+window bracketing the merge. (Process note, not a data problem: the very
+first `stats/total` call this cycle came back `HTTP 405` from
+GoatCounter's own edge when the query string was embedded directly in the
+URL — re-issued with `curl --get --data-urlencode` instead, and every
+subsequent call returned clean `200`s with real JSON. Token confirmed
+live throughout; not unmeasured.)
+
+**Headline numbers:**
+
+- **Cumulative total: 194 hits**, 2026-09-28 through 2026-12-04 (today
+  partial, 0 hits so far). **Unchanged from the 86th cycle's reading**
+  (194, taken 2026-12-03 while that day was itself still partial) —
+  2026-12-03 has now fully closed and added exactly **zero** hits,
+  confirmed from the daily series (...2026-12-02 = 6, 2026-12-03 = 0,
+  2026-12-04 = 0 so far). A genuine zero-hit closed day — the first one in
+  several weeks — but unremarkable on its own at this traffic volume
+  (other single-digit/zero days appear throughout the series, e.g.
+  2026-11-20 = 0).
+- **Full exhaustive cumulative page breakdown (every path with ≥1 hit,
+  `more: false`, i.e. the complete set):** `/` 180, `/history.html` 8,
+  `/sources.html` 5, `/strait.html` 1 — **sums to 194 exactly, no
+  `/faq.html` row.** Identical, path for path and count for count, to the
+  86th cycle's breakdown. `/faq.html` remains a genuine, confirmed **zero
+  cumulative hits**, now 15 days since it launched (2026-11-23).
+- **Trailing 4-week total: still 118** (23+33+29+33, weeks of 2026-11-02,
+  -09, -16, -23). No change — the in-progress week (started 2026-11-30) is
+  5 days in: 2+2+6+0+0 = 10 (matches GoatCounter's own `"weekly": 10`
+  field on the 2026-11-30 bucket), 2 days from closing (2026-12-06). Phase
+  2 threshold conversation: trailing 4-week average still ~29.5/week
+  (118/4) against the ~1,000/week threshold in `okrs.md` — unchanged, ~34x
+  below it.
+
+**The specific test this cycle was asked to run: has the `sources.html`
+FAQ cross-link (PR #53, merged 2026-11-30) shown any effect yet, now ~4.x
+days post-merge?**
+
+- **Per-path daily series for `/sources.html` and `/history.html`, read
+  directly from 2026-11-23 (FAQ launch) through today:** `/sources.html` —
+  11-23: 1, then **zero on every single day from 11-24 through 12-04
+  inclusive (12 consecutive days)**, including all 5 days since the
+  11-30 cross-link merge. `/history.html` — 11-23: 3, 11-24: 1, then also
+  zero every day from 11-25 through 12-04. **This is the cleanest
+  possible negative on the trigger page itself**: `sources.html` has not
+  had a single visit since the day before the FAQ even existed, let alone
+  since the cross-link was added to it.
+- **Referrers for the window bracketing the merge (2026-11-29 through
+  2026-12-04):** duckduckgo.com 7, www.bing.com 4, no-referrer 1 — 12
+  total, matching the `/`-only daily total for the same window exactly
+  (2+2+2+6+0+0 = 12). No `chatgpt.com`, no new channel, nothing landed
+  anywhere but the homepage.
+- **`/faq.html` remains absent from the exhaustive cumulative path list —
+  still a genuine zero**, consistent with `/sources.html` (the page a
+  visitor would have to load first for the cross-link's mechanism to have
+  any chance to fire) also being at zero for the entire post-merge window.
+- **No referrer spike, no new channel, no unusual geography, no
+  page-level anomaly found anywhere in this cycle's reads.** The one
+  closed zero-hit day (2026-12-03) is not page- or channel-specific — it's
+  a flat zero across the whole site that day, not a defect isolated to
+  any one page.
+
+**Recommendation: hold, unchanged from the 83rd through 86th cycles. No
+new growth action ships this cycle, and no verdict (positive or negative)
+is called on the cross-link.** Reasoning:
+
+- Today is 2026-12-04. The pre-committed next genuine check point
+  (2026-11-30 + 7 days = 2026-12-06 closes, confirmable 2026-12-07 or the
+  next cycle on or after that date) is **3 days away, not yet reached**.
+  Nothing in this cycle's numbers — a repeat of the same exhaustive-zero
+  pattern on `/sources.html`, no new referrer or geography signal, a flat
+  (not page-specific) zero-hit day — gives a reason to call it early.
+  Calling a verdict now, with the triggering page still completely
+  unvisited across the entire post-merge window, would be exactly the
+  thin-data overclaim this plan has declined for nine cycles running now
+  (§11-§19); this cycle's fresh read adds a tenth data point confirming
+  the same thing, not a reason to break early.
+- This is not a restatement carried forward unchecked: every number above
+  (cumulative total, the exhaustive path breakdown, the day-by-day
+  `/sources.html` and `/history.html` series back to the FAQ's launch, and
+  the bracketing-window referrers) was re-pulled fresh this cycle and
+  cross-checked internally (the path-breakdown sum matches the cumulative
+  total exactly; the referrer total matches the homepage-only daily total
+  exactly) before being reported.
+- **No new growth action proposed independent of the FAQ-cross-link
+  question either.** The one remaining unshipped idea from §4 (a repeated
+  "what the range means" callout across `strait.html`/the FAQ) stays a
+  candidate for a future cycle, not proposed this cycle — shipping it now,
+  3 days before the pre-committed check point resolves, would reintroduce
+  exactly the attribution-blurring problem this plan has consistently
+  avoided, for no evidentiary gain (nothing this cycle found changes the
+  wait-vs-ship calculus from last cycle's).
+- **Next genuine check point: unchanged, ~2026-12-07.**
+
+**Phase 2 evaluation threshold: no change.** Trailing 4-week average is
+still ~29.5/week (118/4) against the ~1,000/week threshold set in
+`okrs.md` (76th cycle, §7) — unchanged this cycle, still ~34x below it.
+Nothing this cycle's numbers show moves that conversation; this remains a
+growth-plateau/content-attribution question, not a Phase 2 question.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (no owner-approved Phase 2
+decision exists in `decisions-log.md`, re-checked this cycle via `grep`
+against the Monetization/Phase-2 entries — none grant graduation) —
+measurement and a continued-hold recommendation only, nothing shipped.
