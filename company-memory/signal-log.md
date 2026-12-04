@@ -561,3 +561,36 @@ company's own threshold. No tier-2 signal this cycle moves a numeric input
 or the regime classification (still `disrupted`/`local`). See
 `methodology.md` section 98 for the full KR6 brief, including the
 recommended model action.
+
+## 2026-12-04 (87th cycle) entries
+
+| Date of fact | Fact | Source (read directly) | Reliability | Status | Entered model? |
+|---|---|---|---|---|---|
+| 16-22 November 2026 (publisher-labelled "preliminary") | Lloyd's List Intelligence's "Strait of Hormuz Brief" (3 December 2026 edition, on-schedule fortnightly), citing its own "Strait of Hormuz Transit Monitor": non-Iranian-linked Hormuz transits 16-22 November = 113 total (up from 100 the week of 9-15 Nov); eastbound 61 (up from 50); westbound 52 (up from 50); tanker/gas-carrier 75 (up from 69). This is the first count-series reading found to extend past UKMTO's own frozen 18 November reading, and it moves in the opposite direction from the gate's trigger (rising, not falling). Metric caveat: a different provider's "non-Iranian-linked" subset, not UKMTO's full weekly total, and explicitly labelled preliminary by the publisher. | [Lloyd's List Intelligence blog](https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026) (fetched directly) | Medium-High (named primary-ish commercial source, used at this tier since the 72nd cycle, consistent cadence; single source for this specific week, publisher-labelled preliminary, different metric from UKMTO's) | New signal, not independently cross-confirmed on this exact metric; corroborates (does not equal) a direction reversal. | No — does not move the point or the gate's trigger logic (scoped to UKMTO's own series per §88.5); informs a proposed reversion-rule recommendation in `methodology.md` §99.8 for CEO review. |
+| n/a (lead actively resolved this cycle) | The long-open JMIC weekly-dashboard lead (`mscio.eu`-hosted) checked against the site's own current product menu: only four products listed (IRTA, IRTB, Emergency Contact Map, Weekly Threat Assessment/Atalanta) — no JMIC dashboard. Folder-guess URLs for a JMIC document category all return `HTTP 500` (non-existent folder, not a block). Closed as "not locatable on its only known host," not pursued further. | `https://mscio.eu/mscio-products/` (fetched directly) | High (publisher's own current navigation, fetched directly) | Resolved — lead closed. | No. |
+| n/a (checked, both confirmed unchanged) | EIA Global Energy Security Data re-fetched directly: `4Q26` occurs 0 times, `3Q26` occurs 21 times, release-date span reads "November 16, 2026" verbatim. OPEC MOMR re-checked via `curl`: still `HTTP/2 403`/Cloudflare, now the **42nd consecutive cycle** blocked. | [EIA Global Energy Security Data](https://www.eia.gov/outlooks/steo/report/energysecurity/article.php); OPEC MOMR (`curl` direct, 403/Cloudflare) | High (primary publisher pages, fetched directly) | Confirmed unchanged. | No — reconfirmation only. |
+| n/a (tier-3, re-queried, 3rd cycle at this cap) | IMF PortWatch tier-3 `/query` endpoint re-queried: 12 most recent rows byte-identical to the 85th/86th cycles' — max date still **2026-11-29**, no new rows, no historical revision. 3rd consecutive cycle at this cap; one more identical reading would meet the company's own 4-cycle/6-day stall-confirmation threshold. | `https://services9.arcgis.com/weJ1QsnbMYJlCHdG/ArcGIS/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query?where=portname='Strait of Hormuz'` (tier-3, internal-validation-only; never published) | High (direct, reproducible query) | Confirmed unchanged from last 2 cycles; not yet a confirmed stall. | No — tier-3 validation use only. |
+| n/a (ordinary reachability check, not the scheduled deep retry) | UKMTO/MARAD ordinary check: both still blocked. `ukmto.org` (root and `/indian-ocean/ukmto-warnings`): `HTTP/2 403`, Cloudflare. `maritime.dot.gov`: `HTTP/2 403`, Akamai. Same signatures as every prior cycle. Next scheduled deep retry still due ~89th cycle. | `https://www.ukmto.org/`, `https://www.ukmto.org/indian-ocean/ukmto-warnings`, `https://www.maritime.dot.gov/content/maritime-advisories` (all attempted directly via `curl`, all `403`) | High (direct origin fetch, reproducible headers) | Confirmed unchanged. | No — reachability finding, not a content fact. |
+| n/a (two general searches, no new UKMTO figure found) | Two `WebSearch` queries ("UKMTO weekly transit figure Strait of Hormuz December 2026"; "Hormuz tanker shipping news December 3 2026") surfaced no December UKMTO figure; a cluster of "fewer than 20 vessels"/weekend-traffic headlines (Deccan Herald, Marine Insight, Oilprice) all traced to incidents from May-September 2026 on closer checking, already out of scope. | WebSearch results (queries logged in `methodology.md` §99.6-99.7) | Medium (absence-of-evidence from search indexing) | Confirmed no new UKMTO reading found this cycle. | No. |
+| n/a (checked, confirmed no new edition) | MSCIO's weekly "Atalanta" report folder checked directly: newest file still `MSCIO_ATALANTA_WEEKLY_REPORT_20_NOV-27_NOV.pdf` (unchanged). No December edition yet; within its own observed cadence. | [mscio.eu Atalanta folder](https://mscio.eu/folder/documents/WEEKLY%20THREAT%20ASSESSMENT%202026/) (fetched directly) | High (publisher's own document folder, fetched directly). | Confirmed, no new edition yet. | No. |
+
+## Net reading from this cycle's signals (2026-12-04)
+
+The headline finding this cycle is **not absence of new data but the first
+post-trigger-window reading found at all**: Lloyd's List Intelligence's own
+Transit Monitor, for the week immediately following UKMTO's frozen 18
+November reading, shows a rise (100 -> 113), the opposite direction from
+the gate's trigger. This does not move the published point and, per the
+gate's own deliberate design (scoped to UKMTO's own successive readings
+only, to avoid unvalidated cross-provider mixing), does not mechanically
+flip the gate either. `signal-state.json`'s `gate_active`/`direction`
+fields are unchanged this cycle. It does motivate a specific, written-up
+structural recommendation (`methodology.md` §99.8: a time- and
+corroboration-bounded reversion rule for band-gate v2) for the CEO's
+review — not executed this cycle. EIA, OPEC, and PortWatch were
+independently reconfirmed unchanged by direct fetch (OPEC now 42nd
+consecutive cycle blocked; PortWatch at its cap for a 3rd consecutive
+cycle). UKMTO/MARAD ordinary check reconfirmed both still blocked. The
+long-open JMIC dashboard lead was resolved (closed, not locatable) rather
+than carried forward unchanged. See `methodology.md` section 99 for the
+full KR6 brief, including the recommended model action.
