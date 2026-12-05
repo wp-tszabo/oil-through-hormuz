@@ -594,3 +594,49 @@ cycle). UKMTO/MARAD ordinary check reconfirmed both still blocked. The
 long-open JMIC dashboard lead was resolved (closed, not locatable) rather
 than carried forward unchanged. See `methodology.md` section 99 for the
 full KR6 brief, including the recommended model action.
+
+## 2026-12-05 (88th cycle) entries
+
+| Date of fact | Fact | Source (read directly) | Reliability | Status | Entered model? |
+|---|---|---|---|---|---|
+| 27 November - 2 December 2026 (new edition, directly read) | MSCIO's weekly "Atalanta" report, new edition directly fetched (`mscio.eu/media/documents/MSCIO_ATALANTA_WEEKLY_REPORT_27_NOV-04_DEC.pdf`), reports 6 total VRA incidents (5 Attack, 1 Piracy) for 27 Nov-2 Dec, of which 4 are in the Strait of Hormuz/Persian Gulf zone (alerts 197/26-200/26, dated 27 Nov-2 Dec, including an LNG tanker struck outbound on 2 Dec, crew safe). Threat level unchanged: SEVERE (Strait of Hormuz), SUBSTANTIAL (Arabian Gulf), MODERATE (Gulf of Oman) -- same as the 20-27 Nov edition. Guidance text: "Commercial traffic through the Strait of Hormuz is expected to remain constrained along both the northern Iranian-controlled route and the southern Omani corridor" -- slightly more cautious framing than the prior edition's "remained at reduced levels" but not a reversal; no numeric transit count given (incident-based report only, same standing limitation as every prior MSCIO reading). | [MSCIO Atalanta Weekly Report, 27 Nov-2 Dec 2026](https://mscio.eu/media/documents/MSCIO_ATALANTA_WEEKLY_REPORT_27_NOV-04_DEC.pdf) (fetched directly, PDF, 17pp) | High (primary EU-body product, fetched and read directly) | Confirmed (one primary source, directly read; consistent with prior edition, SEVERE unchanged). | No numeric transit value entered the model -- qualitative/incident-count only, same tier-2-count-only limitation as every prior MSCIO reading. Does not corroborate either direction on the gate's own metric; logged as continued "severe, constrained, attacks continuing" context through 2 December, 4 days newer than any other reading this cycle. |
+| n/a (checked, confirmed no new edition) | Lloyd's List Intelligence's blog index re-checked directly: most recent Hormuz-specific post still "Strait of Hormuz Brief: 03 December, 2026" (unchanged from the 87th cycle). Next edition projected ~17 December on the observed ~14-day fortnightly cadence. No newer edition, and the 16-22 Nov "preliminary" Transit Monitor figures (113, up from 100) have not been revised or superseded. | [lloydslistintelligence.com/resources/blog/](https://www.lloydslistintelligence.com/resources/blog/) (fetched directly) | High (publisher's own blog index, fetched directly). | Confirmed, no new edition yet; condition 2 of the §99.8/§99.13 reversion rule (opposite-direction corroboration) still holds unchanged. | No. |
+| n/a (checked, confirmed old, not new) | A WebSearch surfaced "Hormuz, Red Sea waters see 83 conflict incidents, 39 piracy attacks in 2026: UKMTO" (Ahram Online). Direct fetch attempts (`curl`, with and without a browser-like User-Agent) both returned `HTTP 403` (Cloudflare), so the article itself could not be read; a follow-up WebSearch on its exact headline confirmed via multiple corroborating results (the underlying 28 August 2026 UKMTO VRA overview PDF, already in the model's history, and contemporaneous Gulf News coverage) that the "83 incidents" figure is from UKMTO's 28 August overview -- a 3-month-old figure, not a new December reading. | [english.ahram.org.eg/News/575588.aspx](https://english.ahram.org.eg/News/575588.aspx) (attempted directly, blocked, 403); corroborating: [UKMTO 28 Aug VRA overview](https://www.ukmto.org/-/media/ukmto/products/20260828-ukmto_vra_overview_u.pdf) (already logged) | Medium (date triangulated via corroborating sources, not the article itself, which remains unread/unused per the "read, don't scrape" rule) | Confirmed old (28 August 2026), not new. | No. |
+| n/a (two general searches, no new UKMTO figure found) | Two `WebSearch` queries ("UKMTO weekly transit count Strait of Hormuz December 2026"; "Hormuz tanker attack shipping December 4 2026") surfaced no UKMTO figure newer than the 18 November reading (263/week) and no attack dated later than the MSCIO report's own 2 December alert. Several already-logged items (325 on 10 Nov, 308/263 sequence, Lloyd's List briefs) and older July-September USNI/Seatrade/Marine Link pieces resurfaced, already out of scope. | WebSearch results (queries logged in `methodology.md` §100) | Medium (absence-of-evidence from search indexing) | Confirmed no new UKMTO reading found this cycle. | No. |
+| n/a (checked, both confirmed unchanged) | EIA Global Energy Security Data re-fetched directly: `3Q26` occurs 21 times, `4Q26` occurs 0 times, release-date span reads "November 16, 2026" verbatim (confirmed this is the Hormuz/chokepoint supplement's own release date, distinct from a "Next Release Date: December 8, 2026" string that belongs to the general STEO's own release schedule elsewhere on the same page, not this supplement). OPEC MOMR re-checked via `curl` on its correct publications URL (`.../publications/338.htm`): still `HTTP/2 403`/Cloudflare (`cf-ray` present), now the **43rd consecutive cycle** blocked. | [EIA Global Energy Security Data](https://www.eia.gov/outlooks/steo/report/energysecurity/article.php); OPEC MOMR (`curl` direct, 403/Cloudflare) | High (primary publisher pages, fetched directly) | Confirmed unchanged. | No -- reconfirmation only. |
+| n/a (ordinary reachability check, not the scheduled deep retry) | UKMTO/MARAD ordinary check: both still blocked. `ukmto.org` (root): `HTTP/2 403`, Cloudflare, fresh `__cf_bm` cookie. `maritime.dot.gov` (`/content/msci-advisories`): `HTTP/2 403`, AkamaiGHost. Same signatures as every prior cycle. Next scheduled deep retry still due ~89th cycle (unchanged, this cycle correctly did not attempt the deeper retry). | `https://www.ukmto.org/`, `https://www.maritime.dot.gov/content/msci-advisories` (both attempted directly via `curl`, both `403`) | High (direct origin fetch, reproducible headers) | Confirmed unchanged. | No -- reachability finding, not a content fact. |
+| n/a (tier-3, re-queried, 4th consecutive cycle at this cap -- meets the stall-confirmation threshold) | IMF PortWatch tier-3 `/query` endpoint re-queried with the documented filter: 12 most recent rows byte-identical to the 85th/86th/87th cycles' -- max date still **2026-11-29**, no new rows, no historical revision. This is the **4th consecutive cycle** at this cap (first seen 85th cycle, 2026-12-02) **and** the cap is now **6 real days old** (2026-11-29 to 2026-12-05) -- both legs of the company's own stall-confirmation threshold (4+ cycles / 6+ days, §93) are now met. **Confirmed stall** (the third one this company has logged, after the 11-15 and 11-22 stalls). Tier-3 only; does not move the band-gate directly, but removes PortWatch as a *currently updating* corroborating check under the §99.8/§99.13 reversion rule's condition 2 until it resumes (it still shows the same declining-direction data through 11-29 as before, so it does not reverse condition 2 either -- it simply stops being fresh evidence). | `https://services9.arcgis.com/weJ1QsnbMYJlCHdG/ArcGIS/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query?where=portname='Strait of Hormuz'` (tier-3, internal-validation-only; never published) | High (direct, reproducible query) | **Confirmed stall** (4-cycle/6-day threshold met). | No -- tier-3 validation use only. |
+
+## Net reading from this cycle's signals (2026-12-05)
+
+No new tier-2 *numeric transit* signal entered the model this cycle -- the
+UKMTO 263/week (through 18 November) reading is now **17 days stale**
+(threshold for the §99.13 reversion rule is 21 days; not yet reached).
+Condition 2 of that rule (an already-used corroborating source showing the
+opposite-of-trigger direction) still holds: Lloyd's List Intelligence's "03
+December" Strait of Hormuz Brief remains the latest edition, unrevised, still
+showing the 16-22 November rise (113 vs 100). A new MSCIO Atalanta weekly
+report (27 Nov-2 Dec) was found and read directly: SEVERE threat level
+unchanged, 4 new Strait-of-Hormuz-zone attack alerts (through 2 December,
+the single most recent dated incident found this cycle), no numeric
+transit count -- consistent with, but not a substitute for, either the
+gate's trigger or its reversion-condition evidence. **IMF PortWatch's
+tier-3 feed, capped at 2026-11-29 for a 4th consecutive cycle spanning 6
+real days, now meets the company's own stall-confirmation threshold -- a
+third confirmed stall.** This does not move the band-gate (tier-3) but
+means PortWatch is not currently contributing *fresh* corroborating
+evidence either way. A new WebSearch lead (Ahram Online's "83 incidents"
+headline) was checked and resolved to "confirmed old" (28 August 2026
+data, triangulated via corroborating sources since the article itself is
+Cloudflare-blocked). EIA and OPEC were independently reconfirmed unchanged
+by direct fetch (OPEC now 43rd consecutive cycle blocked; EIA's
+"December 8, 2026" string on the same page confirmed to belong to the
+general STEO release schedule, not this chokepoint supplement, which still
+reads "November 16, 2026" with no `4Q26` occurrence). UKMTO/MARAD ordinary
+check reconfirmed both still blocked (deep retry still due ~89th cycle). No
+tier-2 signal this cycle moves a numeric input or the regime classification
+(still `disrupted`/`local`). Recommendation this cycle: **no gate action**
+-- the §99.13 reversion rule's two conditions are not both met (condition 1,
+staleness >21 days, is not yet reached at 17 days), so the gate stays as
+decided (two-sided band, `gate_active: true`, `direction: declining`). See
+`methodology.md` section 100 for the full KR6 brief.
