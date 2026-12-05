@@ -139,6 +139,30 @@ append_shadow_prediction()) recording what BOTH v1 (the old one-sided band)
 and v2 (what was actually published, gate included) would show for today,
 so that whichever quarter lands next can score both variants' band-capture
 honestly, per methodology.md section 88.9.
+
+The band-gate's bounded reversion rule (methodology.md section 99.13, CEO
+methodology decision, backlog.md "NEW 2026-12-04 (87th cycle)")
+-----------------------------------------------------------------------
+The gate above is Research/CEO hand-set (`signal-state.json`'s
+`gate_active`) and this script never flips it on its own. Section 99.13
+adds a bounded rule for when the gate should revert to OFF: once BOTH (1)
+the triggering reading (`signal-state.json`'s `trigger_date`) is more than
+`reversion_threshold_days` days stale as of this run, AND (2) an
+already-used corroborating source still shows the opposite-of-trigger
+direction (`corroboration_opposite_direction`). Condition (1) used to be
+counted by hand in `reason` prose every cycle; `reversion_days_stale()` and
+`reversion_conditions_met()` below compute both conditions automatically
+from the structured fields so they cannot drift out of sync with the prose.
+
+This computation is DETECTION ONLY. Finding both conditions true never
+makes this script revert the gate itself -- `gate_active` in
+`signal-state.json` is still the only thing that decides the gate's ON/OFF
+state for this run (unchanged from before 99.13). What it does instead is
+print a loud, hard-to-miss banner so the CEO notices and makes the actual
+call (PR + rubric + decisions-log entry) to publish the reversion, per
+GOVERNANCE.md's methodology-authority rules -- the same "fails safe, never
+silently" discipline load_signal_state() already uses for a missing/
+malformed file, applied here to a *met* condition instead of an absent one.
 """
 
 import datetime
@@ -428,7 +452,10 @@ def load_signal_state(path=SIGNAL_STATE_PATH):
     signal determination (updated at most once per weekly research cycle,
     never computed live against a news feed by this job -- methodology.md
     section 88.9). Returns a dict with at least "gate_active" (bool) and
-    "direction" ("rising" | "declining" | "none").
+    "direction" ("rising" | "declining" | "none"), plus the section 99.13
+    bounded-reversion fields "trigger_date" (ISO date string or None),
+    "reversion_threshold_days" (int or None) and
+    "corroboration_opposite_direction" (bool, default False).
 
     FAILS SAFE, NEVER LOUD: a missing file (nothing recorded yet), a
     malformed file, or a non-bool "gate_active" all default to the gate
@@ -439,7 +466,9 @@ def load_signal_state(path=SIGNAL_STATE_PATH):
     the rest of this module uses for EIA/GPCI, inverted: here, a failure
     means fall back to the pre-v2 behaviour, not stop publishing.
     """
-    default = {"gate_active": False, "direction": "none", "reason": None, "source_entries": []}
+    default = {"gate_active": False, "direction": "none", "reason": None, "source_entries": [],
+               "trigger_date": None, "reversion_threshold_days": None,
+               "corroboration_opposite_direction": False}
     try:
         with open(path) as f:
             state = json.load(f)
@@ -448,6 +477,13 @@ def load_signal_state(path=SIGNAL_STATE_PATH):
         state.setdefault("direction", "none")
         state.setdefault("reason", None)
         state.setdefault("source_entries", [])
+        # methodology.md section 99.13 fields. Older signal-state.json files
+        # (pre-99.13) won't have these -- default to "not yet eligible"
+        # (None/False) rather than raising, same fail-safe spirit as the
+        # rest of this function.
+        state.setdefault("trigger_date", None)
+        state.setdefault("reversion_threshold_days", None)
+        state.setdefault("corroboration_opposite_direction", False)
         return state
     except FileNotFoundError:
         print("signal-state.json not found at %s -- v2 band-gate defaults OFF (v1 behaviour)" % path)
@@ -458,7 +494,46 @@ def load_signal_state(path=SIGNAL_STATE_PATH):
         return default
 
 
-def gate_fires(signal_state, phase, regime, horizon):
+def reversion_days_stale(trigger_date, today):
+    """Days between the band-gate's triggering reading and `today`
+    (methodology.md section 99.13's first reversion condition).
+    `trigger_date` may be a datetime.date or an ISO 'YYYY-MM-DD' string
+    (as stored in signal-state.json); `today` is a datetime.date.
+    """
+    if isinstance(trigger_date, str):
+        trigger_date = datetime.date.fromisoformat(trigger_date)
+    return (today - trigger_date).days
+
+
+def reversion_conditions_met(signal_state, today):
+    """Whether BOTH of methodology.md section 99.13's bounded band-gate
+    reversion conditions are met as of `today`:
+
+      1. the triggering reading (signal_state["trigger_date"]) is more than
+         signal_state["reversion_threshold_days"] days stale, and
+      2. signal_state["corroboration_opposite_direction"] is True (an
+         already-used corroborating source still shows the opposite-of-
+         trigger direction).
+
+    Returns (stale_days, threshold_met, corroboration_met, both_met).
+    `stale_days` is None if `trigger_date` is missing. A missing
+    `trigger_date` or `reversion_threshold_days` makes `threshold_met`
+    (and so `both_met`) False rather than raising: this is a detection-only
+    computation (see the module docstring's "bounded reversion rule"
+    section) and must fail toward "not yet eligible", never toward
+    crashing the run or toward treating absence as eligibility.
+    """
+    trigger_date = signal_state.get("trigger_date")
+    threshold = signal_state.get("reversion_threshold_days")
+    corroboration_met = bool(signal_state.get("corroboration_opposite_direction"))
+    if not trigger_date or not threshold:
+        return None, False, corroboration_met, False
+    stale_days = reversion_days_stale(trigger_date, today)
+    threshold_met = stale_days > threshold
+    return stale_days, threshold_met, corroboration_met, (threshold_met and corroboration_met)
+
+
+def gate_fires(signal_state, phase, regime, horizon, today=None):
     """Whether v2's band-gate is active THIS run: Research's recorded signal
     is active AND points opposite the CURRENT phase AND we are in a
     disrupted or extrapolated (States B/C, forced disrupted-shape) regime --
@@ -467,13 +542,37 @@ def gate_fires(signal_state, phase, regime, horizon):
     trusting signal-state.json's own "direction" field blindly) means a
     phase flip between Research's weekly updates to that file cannot
     silently misfire the gate in the wrong direction.
+
+    `today` (a datetime.date; optional only for callers that don't care
+    about the reversion check, e.g. older tests) additionally triggers the
+    section 99.13 bounded-reversion check: if BOTH reversion conditions
+    (see reversion_conditions_met()) are met, this prints a loud banner so
+    the CEO notices and decides whether to publish the reversion. It NEVER
+    changes the return value based on that check -- the gate's ON/OFF
+    decision for this run is, exactly as before 99.13, decided solely by
+    signal_state["gate_active"]/["direction"] and the current phase/regime/
+    horizon. See the module docstring's "bounded reversion rule" section.
     """
     if not signal_state.get("gate_active"):
         return False
     opposite = {"rising": "declining", "falling": "rising"}.get(phase)
     if signal_state.get("direction") != opposite:
         return False
-    return regime == "disrupted" or horizon > MAX_HORIZON_DAYS
+    active_this_run = regime == "disrupted" or horizon > MAX_HORIZON_DAYS
+    if active_this_run and today is not None:
+        stale_days, threshold_met, corroboration_met, both_met = reversion_conditions_met(signal_state, today)
+        if both_met:
+            print("=" * 78)
+            print("BAND-GATE REVERSION ELIGIBLE (methodology.md section 99.13): trigger "
+                  "reading is %s days stale (> %s threshold) AND the corroborating source "
+                  "still shows the opposite-of-trigger direction. BOTH bounded-reversion "
+                  "conditions are now met." % (stale_days, signal_state.get("reversion_threshold_days")))
+            print("This script does NOT auto-revert the gate -- signal-state.json still says "
+                  "gate_active=true, so the band stays gated THIS run. The CEO must decide "
+                  "whether to publish the reversion (PR + rubric + decisions-log entry), per "
+                  "GOVERNANCE.md's methodology-authority rules.")
+            print("=" * 78)
+    return active_this_run
 
 
 def apply_band_gate(lo, hi, point_raw, k, active):
@@ -1013,7 +1112,7 @@ def main(today=None, page=None, xlsx=None):
     # known at this point (computed above); `regime` was set by classify()
     # earlier in main().
     signal_state = load_signal_state()
-    gate_active = gate_fires(signal_state, phase, regime, horizon)
+    gate_active = gate_fires(signal_state, phase, regime, horizon, today=today)
     if gate_active:
         print("BAND-GATE ACTIVE: %s" % signal_state.get("reason"))
 
