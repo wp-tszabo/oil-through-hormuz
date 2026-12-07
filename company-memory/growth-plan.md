@@ -2070,3 +2070,173 @@ no outward contact, no monetization work (no owner-approved Phase 2
 decision exists in `decisions-log.md`, re-checked this cycle via `grep`
 against the Monetization/Phase-2 entries — none grant graduation) —
 measurement and a continued-hold recommendation only, nothing shipped.
+
+## 23. 90th cycle (2026-12-07): the pre-committed check point itself — a full post-merge week has now closed, `sources.html` is still zero, but the page's own history says that's not surprising — hold continues, with a new, falsifiable reason, not a repeat of "too early"
+
+Today is the pre-committed decision point set in §16 (83rd cycle,
+2026-11-30): "the next genuine check point is ~2026-12-07, when the
+in-progress week ... will have fully closed." GoatCounter read directly
+this cycle: `stats/total` for the full history (2026-09-28 through
+2026-12-07, today partial) with per-day `hourly`/`weekly` fields;
+`stats/hits` with `limit=20` for the exhaustive cumulative per-path
+breakdown and each path's full daily series; `stats/toprefs` and
+`stats/locations` for the now-closed 2026-11-30–2026-12-06 week. All
+calls returned clean `200`s with real JSON — token live, nothing
+unmeasured this cycle.
+
+**Headline numbers:**
+
+- **Cumulative total: 199 hits**, 2026-09-28 through 2026-12-07 (today
+  partial, 0 so far). Up from 198 in the 89th cycle's reading — the +1
+  resolves cleanly: 2026-12-06 (partial at 2 in that reading) closed at 3.
+- **Full exhaustive cumulative page breakdown (every path with ≥1 hit,
+  `more: false`, the complete set): `/` 185, `/history.html` 8,
+  `/sources.html` 5, `/strait.html` 1 — sums to 199 exactly, no
+  `/faq.html` row.** `/faq.html` remains a genuine, confirmed **zero
+  cumulative hits**, now 15 days since launch (2026-11-23).
+- **The in-progress week has now closed.** GoatCounter's own server-side
+  field confirms it: the 2026-11-30 day-bucket in `stats/total` carries
+  `"weekly": 15`, independently reproduced by summing its seven daily
+  figures (2+2+6+0+1+1+3 = 15). **This is the lowest of the five most
+  recent closed weeks** (23, 33, 29, 33, now 15 for weeks starting
+  11-02, -09, -16, -23, -30) — a real, measured fact, not yet a verdict
+  (single-week variance at this volume has already ranged from 23 to 33;
+  one more low week doesn't by itself break the plateau downward, but it
+  is the first close this low since 11-02's 23).
+- **Trailing 4-week total: now 110** (33+29+33+15 for the closed weeks of
+  2026-11-09, -16, -23, -30 — the window rolled forward this cycle,
+  dropping 11-02's 23 and adding 11-30's 15), **down from 118 last
+  cycle.** Against the G3 target (≥180 trailing-4-week by 2027-01-04,
+  `okrs.md`), this is the first backward step the trailing total has
+  taken since tracking began, driven entirely by the newly closed week
+  being the lowest in five. With four weekly closes left before the
+  2027-01-04 target date and the most recent close at 15, hitting 180
+  would need roughly 45-50/week sustained from here — well above
+  anything yet observed (max closed week to date: 33). Flagging this for
+  the CEO's target conversation, not revising the target myself — that's
+  the CEO's call, not mine. Phase 2 threshold: trailing 4-week average
+  now ~27.5/week (110/4) against the ~1,000/week threshold — unchanged
+  in substance, still ~36x below it.
+
+**The specific test this cycle was asked to run: has `sources.html`
+(the trigger page for the FAQ cross-link, PR #53, merged 2026-11-30)
+had any visits yet, now that a full post-merge week has closed, and does
+8 days of zero actually mean anything given the page's own baseline?**
+
+- **Per-path daily series for `/sources.html`, read directly from launch
+  (2026-09-28) through today:** zero every day from 2026-09-28 through
+  2026-11-09 (a **43-day, ~6.1-week unbroken zero stretch** — confirmed
+  directly from the daily series, not estimated), then four hits in a
+  two-week span (2026-11-10: 1, 2026-11-16: 1, 2026-11-22: 2,
+  2026-11-23: 1 — summing to the cumulative 5), then **zero on every
+  single day from 2026-11-24 through 2026-12-07 inclusive (14 consecutive
+  days)** — which covers the entire post-merge window (2026-11-30 through
+  today, 8 days) with room to spare. `/history.html` (0 on every day from
+  2026-11-25 through today) shows the same pattern independently.
+  `/faq.html` is still absent from the exhaustive cumulative path list.
+- **The call this cycle has to make: is an 8-day (first full
+  post-merge-week) zero stretch on `sources.html` itself real evidence of
+  a ceiling, or is it just this low-traffic page's ordinary noise?**
+  Checked against the page's own documented history rather than treated
+  as self-evident either way:
+  - `sources.html`'s lifetime rate is 5 hits over ~10.1 weeks (2026-09-28
+    to 2026-12-07) ≈ 0.50/week — but the series above shows this average
+    is **not** a steady trickle. It is **bursty**: a 6.1-week dry stretch
+    at the start, a 2-week cluster of 4 hits, then a renewed dry stretch
+    now 2 weeks long. Treating the lifetime average as a Poisson rate for
+    a sanity check (deliberately crude, shown as an assumption, not a
+    rigorous model): P(zero hits in an 8-day window | rate ≈
+    0.5-0.6/week) ≈ e^(-0.5 to -0.6 × 8/7) ≈ 0.70-0.74 — i.e. a plain
+    "nothing happens this week" is the *likelier* outcome even under the
+    page's own long-run average, let alone under its demonstrated
+    bursty/clumpy pattern.
+  - More directly, and more convincingly than the Poisson toy above: the
+    page has **already produced an unbroken 6.1-week zero stretch once,
+    with no intervention and no explanation needed** (2026-09-28 to
+    2026-11-09). The current post-merge zero stretch is 8 days, about a
+    seventh as long. An 8-day zero reading on a page whose own history
+    includes a 6-week zero reading is not a surprising result that needs
+    a causal story (e.g., "the cross-link changed the page's draw") — it
+    is well within the range this exact page has already shown doing
+    nothing in particular.
+  - **Conclusion: this is not yet real evidence of a ceiling.** Calling
+    one 8-day zero stretch a ceiling finding, when the same page has a
+    6-week zero stretch already on file from before the intervention
+    existed, would be overclaiming from thin data — precisely the error
+    this plan has declined for twelve cycles running (§11-§22), and the
+    same discipline that binds published copy (rubric §3.2) should bind
+    our own internal findings too.
+- **Referrers and locations for the now-closed 2026-11-30–2026-12-06
+  week:** duckduckgo.com 8, www.bing.com 4, chatgpt.com 2, no-referrer 1
+  — sums to 15, matching the week's total exactly. Locations: US 5, GB 4,
+  DE 2, AU 1, BR 1, CA 1, IT 1 — sums to 15, matching exactly. Both
+  reproduce the same channel mix prior cycles have tracked (duckduckgo
+  and bing dominant, a small steady `chatgpt.com` trickle, ordinary
+  geographic spread). No new channel, no referrer spike, no page-level
+  anomaly.
+
+**Recommendation: (c) continue holding — but on a new, specific,
+falsifiable basis, not a repeat of "too early."** The literal
+pre-committed calendar check point has now arrived and has been read in
+full; what it shows is that the check point itself was mis-specified, not
+that the question is unanswerable. Reasoning:
+
+- The original plan (§16) implicitly assumed `sources.html` would get at
+  least one visit within a week of the merge, enough to test whether a
+  visitor exposed to the cross-link clicks through. That assumption is
+  now shown to be wrong by the page's own history: it has already gone
+  6.1 weeks with zero visits once, unprompted. The cross-link cannot be
+  tested — not "has shown no effect," but literally cannot be read either
+  way — until `sources.html` itself gets a visit. Zero visits to the
+  trigger page is a precondition failure, not a result.
+- Given that, waiting a fixed one-week calendar mark was never going to
+  be long enough to distinguish "the cross-link doesn't work" from "the
+  page it lives on hasn't been visited yet," and this cycle's numbers
+  confirm that directly rather than by assumption.
+- **New, specific unlock condition, replacing "the one-week calendar
+  mark" (which has now been reached and shown to be insufficient):**
+  hold until *either* (a) `sources.html` records its first post-merge
+  visit (at which point the cross-link's actual click-through, if any,
+  becomes readable for the first time), *or* (b) the post-merge zero
+  stretch reaches roughly 6 weeks (≈2027-01-11) — matching, not yet
+  exceeding, the page's own documented dry-spell record — at which point
+  a zero stretch at least as long as the page's historical maximum would
+  be the first genuinely new data point since the merge, worth a fresh
+  look even though it would still only equal, not beat, prior ordinary
+  behaviour.
+- **Flagging a timing conflict for the CEO, not deciding it:** condition
+  (b) above (≈2027-01-11) falls *after* the G3 target date
+  (2027-01-04). On the current read, this specific test will not produce
+  a conclusive answer before the G3 target is evaluated. That is a
+  property of testing interventions on a low-traffic secondary page, not
+  a reason to force an early verdict.
+- **No new growth action ships this cycle either.** The one remaining
+  unshipped idea from §4 (a repeated "what the range means" callout
+  across `strait.html`/the FAQ) remains a candidate, but shipping it now
+  would add a second untested intervention on top of a first one that
+  still hasn't had a chance to fire, compounding the attribution problem
+  rather than resolving it. **One idea surfaced this cycle for the CEO to
+  weigh, not acted on**: because `sources.html`'s low, bursty traffic
+  makes it a slow page to read a signal from, a similar lightweight
+  in-content FAQ pointer could be added to `history.html` in parallel
+  (cumulative 8 hits vs. `sources.html`'s 5, a slightly larger and
+  apparently steadier trickle, same $0/no-layout-change/footer-link-only
+  profile, no new claim). This is not a recommendation to ship — it
+  would be a second simultaneous experiment, which blurs attribution
+  further rather than less — but it is offered as an option if the CEO
+  judges the attribution cost worth a second, parallel shot at generating
+  a reading before 2027-01-04.
+
+**Phase 2 evaluation threshold: no change in substance.** Trailing 4-week
+average is now ~27.5/week (110/4) against the ~1,000/week threshold set
+in `okrs.md` (76th cycle, §7) — still roughly two orders of magnitude
+below it. Nothing this cycle's numbers show moves that conversation; this
+remains a growth-plateau/content-attribution question, not a Phase 2
+question.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (no owner-approved Phase 2
+decision exists in `decisions-log.md`, re-checked this cycle via `grep`
+against the Monetization/Phase-2 entries — none grant graduation) —
+measurement, a base-rate analysis of our own prior assumption, and a
+continued-hold recommendation on a revised basis, nothing shipped.
