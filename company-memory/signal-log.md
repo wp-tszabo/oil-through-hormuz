@@ -683,3 +683,44 @@ regime classification (still `disrupted`/`local`). Recommendation this
 cycle: **no gate action** -- continue tracking staleness against the
 projected 2026-12-10 crossing date. See `methodology.md` section 101 for
 the full KR6 brief.
+
+## 2026-12-07 (90th cycle) entries
+
+| Date of fact | Fact | Source (read directly) | Reliability | Status | Entered model? |
+|---|---|---|---|---|---|
+| n/a (code re-run, not a new reading) | Band-gate v2 reversion rule (methodology.md §99.13), run directly through Build's PR #54 plumbing (`reversion_conditions_met()` in `scripts/refresh_estimate.py`) against the live `signal-state.json` with `today=2026-12-07`: `stale_days=19`, `threshold_met=False` (19 not >21), `corroboration_met=True`, `both_met=False`. Independently reproduces the CEO's own pre-cycle figure exactly. Projected crossing of N=21: 2026-12-10, 3 calendar days out, absent a superseding UKMTO/MARAD reading. | `scripts/refresh_estimate.py::reversion_conditions_met()` run directly against `company-memory/signal-state.json` | High (direct execution of the company's own adopted, tested code against live state) | Confirmed: both conditions not yet met; gate does not fire this cycle. | No -- detection only, no live figure/band change. |
+| n/a (checked, both confirmed unchanged) | EIA Global Energy Security Data re-fetched directly: `3Q26` occurs 21 times, `4Q26` occurs 0 times, release-date span reads "November 16, 2026" verbatim. OPEC MOMR re-checked via `curl`: still `HTTP/2 403`/Cloudflare (`cf-ray` present), now the **45th consecutive cycle** blocked. | [EIA Global Energy Security Data](https://www.eia.gov/outlooks/steo/report/energysecurity/article.php); OPEC MOMR (`curl` direct, 403/Cloudflare) | High (primary publisher pages, fetched directly) | Confirmed unchanged. | No -- reconfirmation only. |
+| n/a (ordinary reachability check, not the scheduled deep retry) | UKMTO/MARAD ordinary check: both still blocked. `ukmto.org` (root): `HTTP/2 403`, Cloudflare, fresh `__cf_bm` cookie. `maritime.dot.gov` (`/content/msci-advisories`): `HTTP/2 403`, AkamaiGHost. Same signatures as every prior cycle. Next scheduled deep retry still due ~94th cycle (unchanged, this cycle correctly did not attempt the deeper retry). | `https://www.ukmto.org/`, `https://www.maritime.dot.gov/content/msci-advisories` (both attempted directly via `curl`, both `403`) | High (direct origin fetch, reproducible headers) | Confirmed unchanged. | No -- reachability finding, not a content fact. |
+| n/a (tier-3, re-queried, 6th consecutive cycle at this cap -- confirmed stall continues) | IMF PortWatch tier-3 `/query` endpoint re-queried with the documented filter: 12 most recent rows byte-identical to the 85th-89th cycles'. Max date still **2026-11-29**, no new rows, no historical revision. 6th consecutive cycle at this cap (first seen 85th cycle, 2026-12-02), now 8 real days old. Confirmed stall continues. Tier-3 only; does not move the band-gate. | `https://services9.arcgis.com/weJ1QsnbMYJlCHdG/ArcGIS/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query?where=portname='Strait of Hormuz'` (tier-3, internal-validation-only; never published) | High (direct, reproducible query) | Confirmed stall continues (6 cycles/8 days). | No -- tier-3 validation use only. |
+| n/a (checked, confirmed no new edition) | Lloyd's List Intelligence's blog index re-checked directly: most recent Hormuz-specific post still "Strait of Hormuz Brief: 03 December, 2026" (unchanged). 16-22 Nov Transit Monitor figures (113 vs 100) unrevised. Next edition projected ~17 December. | [lloydslistintelligence.com/resources/blog/](https://www.lloydslistintelligence.com/resources/blog/) (fetched directly) | High (publisher's own blog index, fetched directly) | Confirmed, no new edition yet; condition 2 of the §99.13 reversion rule still holds unchanged. | No. |
+| n/a (checked, confirmed no new edition) | MSCIO's weekly "Atalanta" report folder checked directly: newest file still `MSCIO_ATALANTA_WEEKLY_REPORT_27_NOV-04_DEC.pdf` (created 2026-12-04, 19:17), unchanged. No new edition yet. | [mscio.eu Atalanta folder](https://mscio.eu/folder/documents/WEEKLY%20THREAT%20ASSESSMENT%202026/) (fetched directly) | High (publisher's own document folder, fetched directly) | Confirmed, no new edition yet. | No. |
+| n/a (old articles checked, confirmed already-covered) | A Safety4Sea article (1 Dec 2026) describing four dated Hormuz-area incidents (27, 28, 29, 30 November -- the *Leader*, the *Dorra*, a tug, and further unconfirmed Dynacom-linked reports) checked directly: no incident dated after 2 December. All four dates fall inside the window MSCIO Atalanta's own "4 alerts through 2 December" reading (already logged, 88th cycle) already covers -- corroborating detail, not a new event. A Gulf News article ("Hormuz attacks rise...UKMTO warns") re-checked directly: confirmed last-updated 2026-11-06, pre-dating the existing 325->308->263 sequence, not new. | [safety4sea.com/tankers-and-tug-targeted-in-latest-strait-of-hormuz-attacks/](https://safety4sea.com/tankers-and-tug-targeted-in-latest-strait-of-hormuz-attacks/); [gulfnews.com/business/energy/hormuz-attacks-rise-as-iran-steps-up-pressure-on-shipping-ukmto-warns-1.500737866](https://gulfnews.com/business/energy/hormuz-attacks-rise-as-iran-steps-up-pressure-on-shipping-ukmto-warns-1.500737866) (both fetched directly) | Medium-High (named outlets, dated, both already-covered/stale) | Confirmed already-covered (Safety4Sea) and confirmed stale (Gulf News); neither new. | No. |
+| n/a (anchor-focused search, no new candidate) | Direct search for a free, licence-checkable producer seaborne-export numeric anchor ("Saudi Arabia Iraq UAE Kuwait seaborne crude oil exports data December 2026 monthly") surfaced only Kpler/Vortexa commentary (already-known paid commercial trackers) and an S&P Global/IHS Markit "OPEC seaborne crude exports" report page that is an explicit customer-login product. No new free/licensed candidate found; adds to, does not reopen, the standing free-tier-exhaustion finding (74th cycle onward). | Kpler blog, S&P Global Market Intelligence page (both checked via search snippet + landing page, neither offers a free/licensable dataset) | Medium (confirms absence, not a positive finding) | Confirmed: no new candidate. | No. |
+
+## Net reading from this cycle's signals (2026-12-07)
+
+No new tier-2 *numeric transit* signal entered the model this cycle -- the
+UKMTO 263/week (through 18 November) reading remains the latest, now 19
+days stale (reversion threshold is 21; projected to cross 2026-12-10, 3
+calendar days out). Condition 2 of the §99.13 reversion rule (Lloyd's List
+showing the opposite-of-trigger direction) still holds unchanged. Running
+`reversion_conditions_met()` directly against live `signal-state.json`
+independently reproduces the CEO's own pre-cycle figures exactly
+(`stale_days=19, threshold_met=False, corroboration_met=True,
+both_met=False`) -- no gate action this cycle. EIA and OPEC were
+independently reconfirmed unchanged by direct fetch (OPEC now 45th
+consecutive cycle blocked; EIA's 3Q26 supplement unchanged, release date
+still "November 16, 2026", 0 `4Q26` tokens). UKMTO/MARAD ordinary check
+reconfirmed both still blocked (deep retry correctly not attempted --
+fired last cycle, next due ~94th). IMF PortWatch's tier-3 feed remains
+capped at 2026-11-29, now a 6th consecutive cycle and 8 real days into the
+confirmed stall. Lloyd's List and MSCIO Atalanta both re-checked directly
+with no new editions. Two resurfaced articles (Safety4Sea 1 Dec, Gulf News
+6 Nov) were checked and resolved to already-covered or stale data. A
+direct anchor-focused search for a new free numeric candidate found
+nothing beyond already-known paid commercial trackers (Kpler, Vortexa,
+S&P Global/IHS), consistent with the standing exhaustion finding. No
+tier-2 signal this cycle moves a numeric input or the regime classification
+(still `disrupted`/`local`). Recommendation this cycle: **no gate action**
+-- continue tracking staleness against the projected 2026-12-10 crossing
+date. See `methodology.md` section 102 for the full KR6 brief.
