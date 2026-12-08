@@ -734,6 +734,8 @@ something to pre-decide here.
 | 78th (2026-11-25) | **None proposed.** Both of the last two actions (FAQ, ~2 days live; weekly rollup, ~1 day live) are still too fresh to show any traffic effect — shipping a third change now would make it harder, not easier, to later tell which of three concurrent changes caused any future uptick. See §11. | — | — |
 | 79th (2026-11-26, this cycle) | **None proposed.** Re-checked rather than restated: FAQ is now ~3 days live (still 0 hits, re-confirmed fresh this cycle), rollup ~2 days live (still no isolable lift, re-confirmed fresh this cycle). Both remain short of this plan's own 1-2 week standard; their full-week marks are 2026-11-30 and 2026-12-01 respectively. See §12. | — | — |
 | 80th (2026-11-27, this cycle) | **None proposed.** FAQ now 4 days live (still 0 hits), rollup now 3 days live (still no isolable lift). Neither has reached its full-week mark (2026-11-30 / 2026-12-01). The in-progress week (2026-11-23) is now 5/7 days read, tracking above every prior week's own day-5 mark, but does not close until 2026-11-29. See §13. | — | — |
+| 83rd-90th (2026-11-30 through 2026-12-07) | `sources.html`→FAQ in-content cross-link (PR #53, merged 2026-11-30) | A reader/assistant on `sources.html` clicks through to `faq.html`, giving the FAQ page its first visits | **No verdict callable — the trigger page itself (`sources.html`) has had zero visits for the entire post-merge window**, so the mechanism has had no opportunity to fire. 90th cycle replaced the exhausted fixed-calendar check with two falsifiable unlock conditions (first post-merge visit to `sources.html`, or the zero stretch reaching ~6 weeks/~2027-01-11). See §16-§23. |
+| 91st (2026-12-08, this cycle) | **None proposed.** `sources.html` now 9 days post-merge, still zero (16-day zero stretch overall); neither unlock condition from §23 met or materially closer. New week (started 2026-12-07) too young (2 days, 3 hits) to read. G3 target risk (≥180 by 2027-01-04 vs. trailing-4-week 110, needing ~45-50/week against a 33/week max ever observed) reaffirmed, flagged to CEO/owner as a decision point, not resolved here. See §24. | — | — |
 
 ## 10. This cycle's (77th) growth-action proposal: a weekly change-note rollup on `history.html`
 
@@ -2240,3 +2242,147 @@ decision exists in `decisions-log.md`, re-checked this cycle via `grep`
 against the Monetization/Phase-2 entries — none grant graduation) —
 measurement, a base-rate analysis of our own prior assumption, and a
 continued-hold recommendation on a revised basis, nothing shipped.
+
+## 24. 91st cycle (2026-12-08): new week underway, `sources.html` still zero (9 days post-merge) — hold continues, no unlock condition met
+
+GoatCounter read directly this cycle: `stats/total` (2026-09-28 through
+2026-12-08, today partial) with per-day `daily`/`weekly` fields;
+`stats/hits` with `limit=20` for the exhaustive cumulative per-path
+breakdown and each path's full daily series (`more: false`); `stats/toprefs`
+for the 2 days of the new in-progress week. All calls returned clean `200`s
+with real JSON (`GET .../api/v0/stats/total`, `.../stats/hits`,
+`.../stats/toprefs`, token confirmed live via `/api/v0/me`) — nothing
+unmeasured this cycle.
+
+**Headline numbers:**
+
+- **Cumulative total: 202 hits**, 2026-09-28 through 2026-12-08 (today
+  partial, 0 so far). Up from 199 in the 90th cycle's reading — the +3
+  resolves cleanly: 2026-12-07 (partial at 0 in that reading, since it was
+  read before the day closed) closed at 3 hits, all before today.
+- **Full exhaustive cumulative page breakdown (every path with ≥1 hit,
+  `more: false`, the complete set): `/` 188, `/history.html` 8,
+  `/sources.html` 5, `/strait.html` 1 — sums to 202 exactly, no
+  `/faq.html` row.** The only change since the 90th cycle's reading is
+  `/` (185→188, +3, matching the three new hits exactly); every other
+  path is byte-for-byte unchanged. `/faq.html` remains a genuine,
+  confirmed **zero cumulative hits**, now 16 days since launch
+  (2026-11-23).
+- **The week closed 2026-11-30 is confirmed final at 15** (unchanged from
+  last cycle's reading; GoatCounter's own `"weekly": 15` field on the
+  2026-11-30 bucket, cross-checked by summing its seven daily values:
+  2+2+6+0+1+1+3=15). **A new week started 2026-12-07** — now 2 days in:
+  2026-12-07 closed at 3 hits (own `"weekly": 3` field on that bucket,
+  confirming it as the new week's running total so far), 2026-12-08
+  (today, partial) at 0 so far. Too early to read anything into a 2-day,
+  3-hit start — no prior week's day-2 mark is a reliable comparison point
+  at this volume, and this plan has consistently declined to read a trend
+  into the first few days of a week (see §1's repeated treatment of hot
+  Mondays).
+- **Trailing 4-week total: still 110** (33+29+33+15 for the closed weeks
+  of 2026-11-09, -16, -23, -30) — **unchanged from last cycle**, since no
+  new week has closed yet (the 2026-12-07 week closes 2026-12-13). The
+  first-ever backward step reported last cycle (118→110) stands; this
+  cycle adds no new weekly-close data point either way. Against the G3
+  target (≥180 trailing-4-week by 2027-01-04, `okrs.md`), the arithmetic
+  from last cycle is unchanged: with the weeks closing 2026-12-13, -20,
+  -27 and 2027-01-03 as the remaining closes before the target date,
+  reaching 180 would still need roughly 45-50/week sustained across all
+  of them, against a maximum ever observed of 33/week. **Still flagged as
+  very unlikely absent a materially stronger growth action — not revised
+  unilaterally, and this cycle's 2-day/3-hit start to the new week is
+  neither evidence for nor against that read, just too little data.**
+  Phase 2 threshold: trailing 4-week average still ~27.5/week (110/4)
+  against the ~1,000/week threshold in `okrs.md` — unchanged, ~36x below
+  it.
+
+**The two falsifiable unlock conditions set last cycle (§23): has
+`sources.html` had its first post-merge visit, or has the zero-visit
+stretch moved materially closer to ~6 weeks (~2027-01-11)?**
+
+- **Neither condition is met.** Per-path daily series for `/sources.html`,
+  read directly from launch through today: zero on every single day from
+  2026-11-24 through 2026-12-08 inclusive — **16 consecutive zero days**,
+  which covers the entire post-merge window (2026-11-30 through today is
+  **9 days post-merge, all zero**, up from 8 days at last cycle's
+  reading). `/history.html` (0 on every day from 2026-11-25 through
+  today) and `/faq.html` (still absent from the exhaustive cumulative
+  path list) both confirm the same pattern independently.
+- **9 days post-merge is not materially closer to the ~6-week (~42-day)
+  unlock threshold** — it is roughly a fifth of the way there, the same
+  order of magnitude as last cycle's 8 days, and still well inside the
+  range the page's own pre-merge history already showed doing nothing in
+  particular (a 43-day/6.1-week unbroken zero stretch, 2026-09-28 through
+  2026-11-09, on file). No new evidence to revise either the "ordinary
+  noise, not a ceiling finding" read or the ~2027-01-11 target date for
+  that condition.
+- **Referrers for the 2 days of the new in-progress week
+  (2026-12-07–2026-12-08):** no-referrer 2, `www.bing.com` 1 — 3 total,
+  matching the window's own hit count exactly. Nothing new, nothing
+  FAQ/sources-shaped, too small a window to read anything into regardless.
+
+**Recommendation: (c) continue holding, unchanged from the 83rd through
+90th cycles.** No new growth action ships this cycle. Reasoning:
+
+- Both unlock conditions from §23 remain unmet, and neither moved
+  materially closer this cycle — `sources.html` had another full
+  opportunity (2 more days) to record a visit and didn't, which is
+  consistent with, not newly disconfirming of, the base-rate read already
+  on file.
+- The G3 target risk flagged last cycle (CEO/owner-facing, not
+  Monetization's to resolve) is unchanged in substance: trailing 4-week
+  stayed at 110, the new week is too young to move that number yet, and
+  the arithmetic (~45-50/week needed vs. 33/week max observed) is
+  identical to last cycle's. **This plan is not re-flagging it as new
+  information — it is confirming the prior flag still stands, which is
+  itself informative** (one more week of data, same conclusion, not a
+  reason to stay silent on it).
+- **No new growth action proposed this cycle either.** The two previously
+  surfaced-but-not-shipped options — the repeated "what the range means"
+  callout (§4), and a parallel `history.html` FAQ pointer offered as a
+  CEO option last cycle (§23) — remain candidates, not recommendations.
+  Shipping either now would add a second untested intervention while the
+  first (`sources.html` cross-link) still hasn't had a chance to be read,
+  for no evidentiary gain given neither unlock condition moved.
+
+**Honest overall read on G3, for the CEO/owner decision this was flagged
+as needing (not resolved here):** the ≥180-by-2027-01-04 target looks
+like a likely miss on current evidence — three consecutive readings now
+(90th, this cycle) show the arithmetic requiring sustained weekly totals
+above anything ever observed, and the one lever this plan has in flight
+(`sources.html`/FAQ cross-link) is structurally unlikely to resolve before
+the target date even in its own best case (its 6-week unlock condition
+lands 2027-01-11, after 2027-01-04). Three honest options for the CEO to
+weigh, none of which is mine to pick: (1) hold the target as stated and
+accept a likely, informative miss — "organic/AI-assistant discovery alone
+has a ceiling near 30-35/week at this site's current content depth and
+reach" is itself a useful, honest finding; (2) revise the target downward
+to something the current trajectory can plausibly reach, logged
+explicitly as a revision with reasoning, not a quiet redefinition; (3)
+authorize a materially stronger action — but every stronger lever this
+plan knows of (outward contact/posting, a persona, paid promotion) is
+explicitly out of scope for Monetization/CEO to do unilaterally and needs
+the owner's sign-off first (GOVERNANCE.md → "Standing goals", "Who owns
+growth"), so option (3) is really "ask the owner," not something to
+attempt quietly within the current authority. My own recommendation,
+offered as input not a decision: option (1) or (2), not (3) — there is no
+genuinely new, in-scope, $0 action available this cycle that plausibly
+closes a 45-50/week gap against a 33/week ceiling, and manufacturing one
+under growth pressure risks exactly the category-4 temptation
+GOVERNANCE.md warns about (overstating the data to buy traffic). Holding
+the target as a likely, honestly-reported miss is more consistent with
+this company's own stated values than quietly lowering the bar or
+reaching for an out-of-scope lever.
+
+**Phase 2 evaluation threshold: no change in substance.** Trailing 4-week
+average is ~27.5/week (110/4) against the ~1,000/week threshold set in
+`okrs.md` (76th cycle, §7) — still roughly two orders of magnitude below
+it. Nothing this cycle's numbers show moves that conversation; this
+remains a growth-plateau/content-attribution question, not a Phase 2
+question.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (no owner-approved Phase 2
+decision exists in `decisions-log.md`, re-checked this cycle via `grep`
+against the Monetization/Phase-2 entries — none grant graduation) —
+measurement and a continued-hold recommendation only, nothing shipped.

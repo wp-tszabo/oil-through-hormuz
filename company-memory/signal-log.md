@@ -724,3 +724,40 @@ tier-2 signal this cycle moves a numeric input or the regime classification
 (still `disrupted`/`local`). Recommendation this cycle: **no gate action**
 -- continue tracking staleness against the projected 2026-12-10 crossing
 date. See `methodology.md` section 102 for the full KR6 brief.
+
+## 2026-12-08 (91st cycle) entries
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| n/a (trigger staleness computation) | Band-gate v2 reversion rule (methodology.md section 99.13) re-run directly against `signal-state.json` (`trigger_date` 2026-11-18) for today, 2026-12-08: 20 days stale, condition 1 (>21 days) not met, condition 2 (Lloyd's List opposite-direction corroboration) still met, `both_met=False`. Independently reproduced by the CEO and Research from the same code. First possible firing date: 2026-12-10. | `scripts/refresh_estimate.py::reversion_conditions_met()`; `company-memory/signal-state.json` | High (code run directly, not inferred) | Reproduced identically by two independent runs | No -- gate does not fire |
+| 2026-12-03 (Lloyd's List edition, unrevised) | Lloyd's List Intelligence's "Strait of Hormuz Brief" remains at its 03 December edition (113 non-Iranian-linked transits, 16-22 Nov, up from 100) -- re-checked, no new edition, figures unrevised. Condition 2 of the reversion rule stays met. | Lloyd's List Intelligence blog (fetched directly) | Medium-High (named provider, dated, unrevised across 5 re-checks) | Re-confirmed unchanged | No -- already-logged corroboration, not new |
+| ~2026-12-04 (reportedly) | A USNI News piece ("Nearly A Third Of Ships Sailing Through 'Tehran Tollbooth' Aren't Linked to Iran") reportedly relays a Lloyd's List webinar giving Hormuz transit-route splits since 13 March (1,092 Iranian-route / 466 Omani-route / 2,477 unknown). Primary USNI page returned `HTTP 403` on direct fetch -- same Cloudflare block USNI has shown for 45+ consecutive cycles. | USNI News (fetch attempted, blocked; known only via search-snippet paraphrase) | Low (unread primary source) | Not confirmed -- held as a lead, not a fact, per "read, don't scrape" / "cite, never copy" | No |
+| n/a (IMF PortWatch tier-3, informational) | Tier-3 feed re-queried directly: max date still capped at 2026-11-29, 7th consecutive cycle, 9 real days into the confirmed stall. Tier-3 only; cannot move the gate; no longer supplies fresh evidence either way. | IMF PortWatch ArcGIS endpoint (queried directly) | N/A -- tier-3 validation use only, never published, never the anchor | Re-confirmed unchanged | No (tier-3, cannot move any published figure) |
+| n/a (anchor-focused search, no new candidate) | Two fresh targeted searches this cycle (JODI-Oil Gulf-states update; UN Comtrade / Gulf customs crude export statistics) surfaced nothing beyond JODI (already rejected on licence) and the same known paid commercial trackers (Kpler, Vortexa, S&P Global/IHS Markit). Adds to, does not reopen, the standing free-tier-exhaustion finding (74th cycle onward). | JODI terms of use; general search (checked via search snippet + landing pages, no new source reachable) | Medium (confirms absence, not a positive finding) | Confirmed: no new candidate | No |
+
+## Net reading from this cycle's signals (2026-12-08)
+
+No new tier-2 *numeric transit* signal entered the model this cycle --
+UKMTO's 263/week (through 18 November) reading remains the latest, now 20
+days stale, 1 day short of the reversion rule's >21-day threshold.
+Condition 2 (Lloyd's List's opposite-direction corroboration) still holds
+unchanged. `reversion_conditions_met()` run directly against live
+`signal-state.json` by both the CEO (pre-dispatch) and Research
+independently reproduces the identical result
+(`stale_days=20, threshold_met=False, corroboration_met=True,
+both_met=False`) -- no gate action this cycle. The earliest possible
+firing date is **2026-12-10** (22 days stale); 2026-12-09 (exactly 21
+days) still will not meet the strict `>21` threshold. EIA and OPEC were
+independently reconfirmed unchanged by direct fetch. UKMTO/MARAD ordinary
+check reconfirmed both still blocked (deep retry correctly not attempted
+-- fired 89th cycle, next due ~94th). IMF PortWatch's tier-3 feed remains
+capped at 2026-11-29, now a 7th consecutive cycle and 9 real days into the
+confirmed stall. A new USNI lead was checked and correctly held at
+"unconfirmed" rather than cited, since the primary page is Cloudflare-
+blocked. A direct anchor-focused search found no new free numeric
+candidate, consistent with the standing exhaustion finding. No tier-2
+signal this cycle moves a numeric input or the regime classification
+(still `disrupted`/`local`). Recommendation this cycle: **no gate action**
+-- the next 1-2 cycles must re-run this exact check before anything else,
+since the gate is now genuinely one-to-two cycles from its live decision
+point. See `methodology.md` section 103 for the full KR6 brief.
