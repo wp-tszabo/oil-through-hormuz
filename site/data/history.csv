@@ -80,3 +80,4 @@ for_date,point,band_low,band_high,method,anchor_period,regime,regime_kind,suppre
 2026-12-05,10.6,5.7,19.8,gpci-transit-share,3Q26,disrupted,local,false,,66,2026-12-06T14:20:42Z
 2026-12-06,10.6,5.7,19.8,gpci-transit-share,3Q26,disrupted,local,false,,67,2026-12-07T16:54:26Z
 2026-12-07,10.6,5.7,19.8,gpci-transit-share,3Q26,disrupted,local,false,,68,2026-12-08T16:36:55Z
+2026-12-08,10.2,5.4,19.1,gpci-transit-share,3Q26,disrupted,local,false,,69,2026-12-09T02:14:20Z

@@ -14,7 +14,7 @@
     "provenance_caveat": "EIA analysis based on Vortexa tanker tracking data. We republish EIA's published analysis; we do not hold or license Vortexa data.",
     "publisher_caveat": "Since the end of February 2026, AIS signal data for ships transiting the Strait of Hormuz have become especially unreliable. For 2026 Hormuz volumes, tanker tracking data are being revised frequently based on the best available information."
   },
-  "retrieved_utc": "2026-12-08T16:36:55Z",
+  "retrieved_utc": "2026-12-09T02:14:20Z",
   "units": "million barrels per day",
   "series": [
     {
@@ -81,16 +81,16 @@
     "daily_estimate_authorised_by": "Owner decision, 2026-09-17, on PR #4 (GitHub comment 5716791659): publish the model's daily estimate as the headline, with the word 'estimated' in the title. Supersedes the CEO's prior recommendation to headline the measured quarter. See critical issue #5 and decisions-log.md.",
     "shape_function": "GPCI transit-share: the strait is assumed to carry the same share of Gulf producer crude output (GPCI) as in the latest published quarter; the estimate moves monthly with GPCI. Replaced persistence on 2026-09-23 (methodology.md section 19).",
     "estimate": {
-      "for_date": "2026-12-07",
-      "point": 10.6,
-      "band_low": 5.7,
-      "band_high": 19.8,
-      "band_basis": "Re-derived each run from the estimator's own one-quarter-ahead back-test (model.estimator.backtest). Disrupted regime, Gulf production rising since 3Q26: from persistence (9.1, the anchor volume unchanged) to the estimator's worst measured miss, factor k=1.873, applied in the direction production moved. Band-gate active (methodology.md section 88): a confirmed primary signal -- UKMTO weekly transit count declined on 2 successive readings (325->308->263 through 18 Nov), confirmed primary source, opposite the model's current GPCI-implied rising phase. Re-confirmed directly every cycle from 2026-11-24 (77th) through 2026-12-05 (88th): no newer UKMTO weekly reading found despite direct searches each cycle (candidates checked and rejected each time -- see signal-log.md). Now 17 days stale as of the 88th cycle. 79th and 84th cycles: the scheduled ~every-5th-cycle deeper UKMTO/MARAD reachability retry fired and both remained blocked at the origin each time; 85th-88th cycles' ordinary (non-deep) checks also found both still blocked, same two vendor signatures (Cloudflare on ukmto.org, Akamai on maritime.dot.gov). Next deep retry due ~89th cycle. IMF PortWatch's tier-3 feed: capped at 2026-11-29 for a 4th consecutive cycle (85th-88th) spanning 6 real days -- meets the company's own 4-cycle/6-day stall-confirmation threshold as of the 88th cycle (2026-12-05). CONFIRMED STALL (the third one logged against this feed). Tier-3 only, never republished, never the anchor, cannot move this gate directly; its practical effect is that it no longer supplies fresh corroborating evidence either way (it still shows its existing declining-direction data through 11-29, unrevised). MSCIO's weekly 'Atalanta' report checked again this cycle: a new edition (27 Nov-2 Dec) was found and read directly -- SEVERE threat level unchanged, 4 new Strait-of-Hormuz-zone attack alerts through 2 December (the most recent dated incident found by any source this cycle), no numeric transit count, does not move trigger or reversion evidence either way. 87th cycle (2026-12-04): Lloyd's List Intelligence's blog posted a new, on-schedule 'Strait of Hormuz Brief' (3 December), whose own named 'Strait of Hormuz Transit Monitor' reports non-Iranian-linked Hormuz transits for 16-22 November 2026 (preliminary) at 113, up from 100 the week of 9-15 Nov -- the FIRST count-series reading found to extend past UKMTO's own frozen 18 November reading, and it moves OPPOSITE this gate's trigger direction (rising, not falling). This is a different provider's different metric (a 'non-Iranian-linked' subset, not UKMTO's full weekly total) and is publisher-labelled 'preliminary', so per this gate's own deliberate design (methodology.md section 88.5: scoped to UKMTO's own successive readings only, to avoid unvalidated cross-provider mixing) it does NOT mechanically change gate_active or direction here. 87th-cycle CEO decision (methodology.md section 99.13): adopted a bounded reversion rule -- gate reverts to OFF (one-sided band) once BOTH (1) the UKMTO trigger reading is >21 days stale (17 days as of the 88th cycle, not yet met) AND (2) an already-used corroborating source (currently Lloyd's List) still shows the opposite-of-trigger direction (met, unchanged this cycle, re-confirmed 88th cycle: no new Lloyd's List edition, 16-22 Nov figures unrevised). Because this is a conjunction and condition 1 is not yet satisfied, the gate does NOT fire this cycle. On current staleness math, condition 1 would first become satisfiable around the 90th-91st cycle, absent a superseding UKMTO/MARAD reading (which would supersede the question entirely, either direction). Build backlog item queued (87th cycle, not yet landed as of 88th) to implement the N=21-day check in scripts/refresh_estimate.py; until then Research/CEO track staleness manually each cycle. -- points the opposite way, so the range widens to the two-sided [point/k, point*k] = [5.7, 19.8] (same k) rather than the usual one-sided construction; this never narrows the range, only ever widens it.",
+      "for_date": "2026-12-08",
+      "point": 10.2,
+      "band_low": 5.4,
+      "band_high": 19.1,
+      "band_basis": "Re-derived each run from the estimator's own one-quarter-ahead back-test (model.estimator.backtest). Disrupted regime, Gulf production rising since 3Q26: from persistence (9.1, the anchor volume unchanged) to the estimator's worst measured miss, factor k=1.873, applied in the direction production moved. Band-gate active (methodology.md section 88): a confirmed primary signal -- UKMTO weekly transit count declined on 2 successive readings (325->308->263 through 18 Nov), confirmed primary source, opposite the model's current GPCI-implied rising phase. Re-confirmed directly every cycle from 2026-11-24 (77th) through 2026-12-05 (88th): no newer UKMTO weekly reading found despite direct searches each cycle (candidates checked and rejected each time -- see signal-log.md). Now 17 days stale as of the 88th cycle. 79th and 84th cycles: the scheduled ~every-5th-cycle deeper UKMTO/MARAD reachability retry fired and both remained blocked at the origin each time; 85th-88th cycles' ordinary (non-deep) checks also found both still blocked, same two vendor signatures (Cloudflare on ukmto.org, Akamai on maritime.dot.gov). Next deep retry due ~89th cycle. IMF PortWatch's tier-3 feed: capped at 2026-11-29 for a 4th consecutive cycle (85th-88th) spanning 6 real days -- meets the company's own 4-cycle/6-day stall-confirmation threshold as of the 88th cycle (2026-12-05). CONFIRMED STALL (the third one logged against this feed). Tier-3 only, never republished, never the anchor, cannot move this gate directly; its practical effect is that it no longer supplies fresh corroborating evidence either way (it still shows its existing declining-direction data through 11-29, unrevised). MSCIO's weekly 'Atalanta' report checked again this cycle: a new edition (27 Nov-2 Dec) was found and read directly -- SEVERE threat level unchanged, 4 new Strait-of-Hormuz-zone attack alerts through 2 December (the most recent dated incident found by any source this cycle), no numeric transit count, does not move trigger or reversion evidence either way. 87th cycle (2026-12-04): Lloyd's List Intelligence's blog posted a new, on-schedule 'Strait of Hormuz Brief' (3 December), whose own named 'Strait of Hormuz Transit Monitor' reports non-Iranian-linked Hormuz transits for 16-22 November 2026 (preliminary) at 113, up from 100 the week of 9-15 Nov -- the FIRST count-series reading found to extend past UKMTO's own frozen 18 November reading, and it moves OPPOSITE this gate's trigger direction (rising, not falling). This is a different provider's different metric (a 'non-Iranian-linked' subset, not UKMTO's full weekly total) and is publisher-labelled 'preliminary', so per this gate's own deliberate design (methodology.md section 88.5: scoped to UKMTO's own successive readings only, to avoid unvalidated cross-provider mixing) it does NOT mechanically change gate_active or direction here. 87th-cycle CEO decision (methodology.md section 99.13): adopted a bounded reversion rule -- gate reverts to OFF (one-sided band) once BOTH (1) the UKMTO trigger reading is >21 days stale (17 days as of the 88th cycle, not yet met) AND (2) an already-used corroborating source (currently Lloyd's List) still shows the opposite-of-trigger direction (met, unchanged this cycle, re-confirmed 88th cycle: no new Lloyd's List edition, 16-22 Nov figures unrevised). Because this is a conjunction and condition 1 is not yet satisfied, the gate does NOT fire this cycle. On current staleness math, condition 1 would first become satisfiable around the 90th-91st cycle, absent a superseding UKMTO/MARAD reading (which would supersede the question entirely, either direction). Build backlog item queued (87th cycle, not yet landed as of 88th) to implement the N=21-day check in scripts/refresh_estimate.py; until then Research/CEO track staleness manually each cycle. -- points the opposite way, so the range widens to the two-sided [point/k, point*k] = [5.4, 19.1] (same k) rather than the usual one-sided construction; this never narrows the range, only ever widens it.",
       "anchor_period": "3Q26",
       "anchor_value": 9.1,
       "is_measurement": false,
       "label_required": "Must be presented as an estimate, never as a measurement, and never without the band. Rubric section 1.6.",
-      "horizon_days": 68,
+      "horizon_days": 69,
       "max_horizon_days": 92,
       "suppressed": false,
       "extrapolated": null
@@ -160,10 +160,10 @@
       "formula": "estimate = (Hormuz total oil in anchor quarter / GPCI averaged over anchor quarter) x GPCI in latest history month",
       "anchor_period": "3Q26",
       "anchor_total_oil": 9.1,
-      "gpci_anchor_quarter": 15.35,
-      "transit_share": 0.593,
-      "gpci_latest_month": "202610",
-      "gpci_latest": 17.85,
+      "gpci_anchor_quarter": 15.4,
+      "transit_share": 0.5908,
+      "gpci_latest_month": "202611",
+      "gpci_latest": 17.23,
       "production_since_anchor": "rising",
       "band_rule": "calm: point +/- max(3%, 1.5 x worst calm back-test miss). disrupted: between persistence (anchor volume unchanged) and the estimator's worst measured disrupted miss (factor k) in the direction production has moved since the anchor quarter. v2 band-gate (methodology.md section 88): if a confirmed primary tier-2 signal (never PortWatch/tier-3) points opposite that direction, the disrupted/extrapolated band widens to the two-sided [point/k, point*k] -- same k, never narrower.",
       "k_disrupted": 1.873,
@@ -283,9 +283,9 @@
           "target": "3Q26",
           "anchor": "2Q26",
           "gpci_month": "202608",
-          "predicted": 6.09,
+          "predicted": 6.14,
           "actual": 9.1,
-          "error_pct": -33.0,
+          "error_pct": -32.6,
           "persistence_error_pct": -44.0,
           "regime": "disrupted"
         }
@@ -314,10 +314,10 @@
       }
     },
     "last_published": {
-      "for_date": "2026-12-07",
-      "point": 10.6,
-      "band_low": 5.7,
-      "band_high": 19.8,
+      "for_date": "2026-12-08",
+      "point": 10.2,
+      "band_low": 5.4,
+      "band_high": 19.1,
       "anchor_period": "3Q26",
       "method": "gpci-transit-share"
     },
@@ -470,8 +470,8 @@
     "dataset": "Short-Term Energy Outlook",
     "table": "Table 3d. World Crude Oil Production (workbook STEO_m.xlsx, sheet 3dtab)",
     "url": "https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx",
-    "release": "November 2026",
-    "last_historical_month": "202610",
+    "release": "December 2026",
+    "last_historical_month": "202611",
     "cadence": "monthly",
     "licence": "U.S. federal government work, public domain; free to use and distribute with acknowledgement",
     "series_used": [
