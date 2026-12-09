@@ -761,3 +761,43 @@ signal this cycle moves a numeric input or the regime classification
 -- the next 1-2 cycles must re-run this exact check before anything else,
 since the gate is now genuinely one-to-two cycles from its live decision
 point. See `methodology.md` section 103 for the full KR6 brief.
+
+## 2026-12-09 (92nd cycle) entries
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| n/a (trigger staleness computation) | Band-gate v2 reversion rule (methodology.md section 99.13) re-run directly against `signal-state.json` (`trigger_date` 2026-11-18) for today, 2026-12-09: 21 days stale, condition 1 (strictly >21 days) NOT met (21 is not greater than 21), condition 2 (Lloyd's List opposite-direction corroboration) still met, `both_met=False`. Independently reproduced by Research from the same code; matches the CEO's pre-cycle figure exactly. First possible firing date remains 2026-12-10. | `scripts/refresh_estimate.py::reversion_conditions_met()`; `company-memory/signal-state.json` | High (code run directly) | Reproduced identically | No -- gate does not fire |
+| through 2026-12-06 | IMF PortWatch's tier-3 feed, confirmed stalled at 2026-11-29 for 4+ cycles/6+ days as of the 88th cycle, has RESUMED: 7 new days of real data (11-30 through 12-06), historical rows unrevised. New week's average (2.71/day) is ~58% above the prior stalled week's (1.71/day) -- direction reverses from declining to rising, now agreeing with Lloyd's List's 03 December reading (100->113) rather than with UKMTO's declining trigger. | IMF PortWatch ArcGIS endpoint (queried directly) | N/A -- tier-3 validation use only, never published, never the anchor | Directly re-queried, historical rows byte-identical, new rows confirmed present | No (tier-3; cannot move the gate or any published figure; logged as informational corroboration only) |
+| 2026-12-03 (Lloyd's List edition, unrevised) | Lloyd's List Intelligence's "Strait of Hormuz Brief" remains at its 03 December edition -- re-checked by grepping the raw blog-index HTML for every dated title present; no new edition found. Condition 2 of the reversion rule stays met. Next edition not due until ~17 December. | Lloyd's List Intelligence blog (fetched directly) | Medium-High (named provider, dated, unrevised across 6 re-checks) | Re-confirmed unchanged | No -- already-logged corroboration, not new |
+| 27 Nov-02 Dec (reporting window; file re-dated "04 Dec" on the host) | MSCIO's Atalanta weekly report appeared under a new filename (`..._27_NOV-04_DEC.pdf`); fetched and read directly (pages 1-6 of 17). Content confirmed identical to the already-logged 27 Nov-2 Dec edition: same four Strait-of-Hormuz ATTACK alerts (197-200/26), same SEVERE threat level. Not a new edition -- a re-filed copy of already-logged content. | MSCIO Atalanta weekly report (PDF, fetched and read directly) | High (primary, read directly) | Confirmed same content, cross-checked against prior cycle's log | No |
+| 2026-12-04 (article date) | USNI News, "Nearly A Third Of Ships Sailing Through 'Tehran Tollbooth' Aren't Linked to Iran" -- re-attempted direct fetch this cycle (WebFetch and curl, browser UA). Still `HTTP 403`, same Cloudflare block USNI has shown for 45+ consecutive cycles. Held as a lead, not a fact, same as the 91st cycle's finding. | USNI News (fetch attempted, blocked; known only via search-snippet paraphrase) | Low (unread primary source) | Not confirmed | No |
+| 2026-12-04 (article date) | United Against Nuclear Iran, "Iran Shipping Update -- December 4, 2026," reportedly states 136 U.S.-facilitated transits over 29 Nov-2 Dec (~34/day), per search-engine summary only. Re-tested UANI's origin directly (homepage and the specific node URL): both still `HTTP 403`, consistent with every check since the 79th cycle. Not read directly; not used. | United Against Nuclear Iran (fetch attempted, blocked; known only via search-snippet paraphrase) | Low (unread primary source) | Not confirmed | No |
+| n/a (anchor-focused search, no new candidate) | Two fresh targeted searches this cycle (Gulf producer crude-export customs statistics for December 2026; OPEC MOMR December 2026 country-level production) surfaced no new December figures (too early in the month) and no new free, licence-cleared, better-than-quarterly candidate. A new GASTAT annual compendium title surfaced ("Oil and Gas Statistics 2025") but is annual cadence, same dead end as the already-closed GASTAT finding (section 23.3); IEA's Oil Market Report resurfaced but stays REJECTED on its already-read licence clause (section 48.2). Adds to, does not reopen, the standing free-tier-exhaustion finding. | GASTAT (stats.gov.sa, checked directly); IEA (already read live, section 48); general search | Medium (confirms absence, not a positive finding) | Confirmed: no new candidate | No |
+
+## Net reading from this cycle's signals (2026-12-09)
+
+No new tier-2 *numeric transit* signal entered the model this cycle --
+UKMTO's 263/week (through 18 November) reading remains the latest, now 21
+days stale, exactly at (not past) the reversion rule's >21-day threshold.
+`reversion_conditions_met()` run directly against live `signal-state.json`
+reproduces `stale_days=21, threshold_met=False, corroboration_met=True,
+both_met=False` -- matching the CEO's own independently-computed figure
+exactly. No gate action this cycle; the earliest possible firing date is
+**2026-12-10** (22 days stale). The most notable development this cycle is
+tier-3, not tier-2: IMF PortWatch's confirmed stall has resumed with new
+data whose direction (rising) now agrees with Lloyd's List's corroboration
+rather than with UKMTO's own declining trigger -- informational only,
+cannot move the gate by design, but strengthens the directional case for
+letting the already-adopted reversion rule fire once condition 1 crosses.
+EIA and OPEC were independently reconfirmed unchanged by direct fetch.
+UKMTO/MARAD ordinary check reconfirmed both still blocked (deep retry
+correctly not attempted -- fired 89th cycle, next due ~94th). Two new
+tier-2 leads (USNI, UANI) were found via search and both correctly held at
+"unconfirmed" since their primary pages remain Cloudflare-blocked. A fresh
+anchor-focused search found no new free numeric candidate, consistent with
+the standing exhaustion finding, checked fresh rather than re-asserted. No
+tier-2 signal this cycle moves a numeric input or the regime classification
+(still `disrupted`/`local`). Recommendation this cycle: **no gate action**
+-- the next cycle must re-run this exact check before anything else, since
+2026-12-10 is the first date the gate can legally fire. See
+`methodology.md` section 104 for the full KR6 brief.
