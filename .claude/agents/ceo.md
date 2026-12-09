@@ -31,7 +31,13 @@ be running in a fresh session with no memory of prior cycles.
    fetching the live page and confirming it shows a current best estimate,
    not a blank/suppressed state** (GOVERNANCE.md → "Always show a current
    estimate", owner directive 2026-10-08) — check this every cycle, not just
-   when told, until the extension methodology is live and proven. If you
+   when told, until the extension methodology is live and proven. **Also run
+   `scripts/check_git_sync.sh` at the start of the cycle** (read-only; PASS/
+   FAIL on whether `HEAD`, local `main`, and `origin/main` all match) to
+   catch the detached-HEAD/unpushed-commits near-miss recorded repeatedly in
+   `critical-issues-log.md` (90th, 92nd cycles) before doing anything else —
+   it recommends but does not execute the fix, so act on its recommendation
+   by hand. If you
    find any critical issue, raise it immediately via the approval mechanics
    in GOVERNANCE.md and log it to `critical-issues-log.md` — do this before
    anything else, including before continuing the normal cadence.
