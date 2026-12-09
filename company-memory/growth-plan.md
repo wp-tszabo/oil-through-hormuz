@@ -2386,3 +2386,156 @@ no outward contact, no monetization work (no owner-approved Phase 2
 decision exists in `decisions-log.md`, re-checked this cycle via `grep`
 against the Monetization/Phase-2 entries — none grant graduation) —
 measurement and a continued-hold recommendation only, nothing shipped.
+
+## 25. 92nd cycle (2026-12-09): a decision was asked for, not another read — recommendation (a), hold the target, with the weakest-yet week-start as a new, reinforcing data point
+
+This cycle's brief (via `weekly-plans/2026-12-07.md`) explicitly asked for a
+reasoned recommendation on the G3 target — (a) hold as a likely miss, (b)
+revise now, or (c) ship one materially stronger $0/in-scope action — not
+another "too early" read. GoatCounter read directly: `stats/total`
+(2026-09-28 through 2026-12-09, today partial) with per-day `daily`/`weekly`
+fields; `stats/hits` with `limit=20` for the exhaustive per-path breakdown
+(`more: false`, the complete set) and each path's full daily series;
+`stats/toprefs` for the 3 days of the new in-progress week. All calls
+returned clean `200`s with real JSON, token confirmed live — nothing
+unmeasured this cycle.
+
+**Headline numbers:**
+
+- **Cumulative total: 205 hits**, 2026-09-28 through 2026-12-09 (today
+  partial, 0 so far). Up from 202 last cycle — the +3 resolves cleanly:
+  2026-12-07 (partial at 0 in that reading) closed at 3, 2026-12-08
+  (partial at 0 in that reading) closed at 3, matching the two new closed
+  days exactly.
+- **Full exhaustive cumulative page breakdown (every path with ≥1 hit,
+  `more: false`): `/` 191, `/history.html` 8, `/sources.html` 5,
+  `/strait.html` 1 — sums to 205 exactly, no `/faq.html` row.** The only
+  path that moved since last cycle is `/` (188→191, +3, matching exactly);
+  every other path is byte-for-byte unchanged. `/faq.html` remains a
+  genuine, confirmed **zero cumulative hits**, now 17 days since launch.
+- **The week closed 2026-11-30 is unchanged, confirmed final at 15**
+  (`"weekly": 15` on that bucket, cross-checked against its own daily
+  series 2+2+6+0+1+1+3=15).
+- **The week starting 2026-12-07 is now 3 of 7 days in: 6 hits so far
+  (3+3+0)** — Monday closed at 3, Tuesday closed at 3, Wednesday (today) is
+  partial at 0. GoatCounter's own `"weekly": 6` field on the 2026-12-07
+  bucket matches the manual sum exactly.
+  - **This is the weakest day-3 mark of any of the last five weeks**,
+    recomputed directly from each week's own daily series: week of 11-09
+    had 15 by day 3 (1+8+6, eventual 33); week of 11-16 had 20 (15+2+3,
+    eventual 29); week of 11-23 had 25 (16+8+1, eventual 33); week of
+    11-30 had 10 (2+2+6, eventual 15, itself already the lowest closed
+    week on record). This week's 6 is below even 11-30's own day-3 mark of
+    10, and 11-30 went on to close at the series' lowest-ever 15. Flagging
+    plainly, not overclaiming: three days is still a small sample, no
+    single week's early pace has perfectly predicted its close, and a
+    strong Thu-Sun could still bring this week into the existing band —
+    but there is no hot-Monday or any other early-week signal here to lean
+    on this time, unlike every other week tracked so far. If anything,
+    this new data point reinforces rather than complicates the "likely
+    miss" read below.
+  - **Referrers, the 3 days so far (2026-12-07 through 2026-12-09):**
+    no-referrer 2, `www.bing.com` 2, Yahoo 1, `duckduckgo.com` 1 — 6 total,
+    matching the week's hit count exactly. Ordinary mix, nothing new,
+    nothing FAQ/sources-shaped.
+- **Trailing 4-week total: still 110** (33+29+33+15 for the closed weeks of
+  2026-11-09, -16, -23, -30) — **unchanged from last cycle**, since no new
+  week has closed yet (the week of 2026-12-07 closes 2026-12-13). Phase 2
+  threshold: trailing 4-week average still ~27.5/week (110/4) against the
+  ~1,000/week threshold in `okrs.md` — unchanged, ~36x below it.
+
+**The two falsifiable `sources.html` unlock conditions (set 90th cycle,
+§23): first post-merge visit, or the post-merge zero stretch reaching
+~6 weeks (~2027-01-11)?**
+
+- **Neither met.** Per-path daily series for `/sources.html`, read directly
+  from launch through today: the only nonzero days in the entire series are
+  2026-11-10 (1), 2026-11-16 (1), 2026-11-22 (2) and 2026-11-23 (1) — every
+  other day, including every day from 2026-11-24 through 2026-12-09
+  inclusive, reads zero. That is a **16-day zero stretch overall**
+  (2026-11-24 through 2026-12-09) and a **10-day zero stretch strictly
+  post-merge** (2026-11-30, the PR #53 merge date, through today) — up from
+  9 days at last cycle's reading. `/history.html` (0 on every day since
+  2026-11-25) and the continued absence of `/faq.html` from the exhaustive
+  path list both confirm the same pattern independently. 10 days post-merge
+  is roughly a quarter of the way to the ~42-day unlock threshold
+  (~2027-01-11) — not materially closer than last cycle's 9/42, and still
+  well inside the range the page's own pre-merge history already showed
+  doing nothing in particular (its documented 43-day zero stretch,
+  2026-09-28 through 2026-11-09). No basis to revise either unlock
+  condition or to call a ceiling finding from this alone — same read as
+  the last two cycles, re-verified fresh rather than carried forward.
+
+**The G3 target decision this cycle was asked to make: (a) hold, (b)
+revise now, or (c) ship something materially stronger.**
+
+**Recommendation: (a) — hold the ≥180-by-2027-01-04 target as a likely
+miss, and record why plainly when the date arrives, rather than (b)
+revise it now or (c) manufacture a new action.** Reasoning, laid out
+against each option:
+
+- **Against (c), ship something materially stronger:** there is no
+  genuinely new, in-scope, $0, no-homepage-layout-change action available
+  this cycle that plausibly closes a ~45-50/week gap against a 33/week
+  historical maximum. The two remaining unshipped ideas this plan has on
+  file (a repeated "what the range means" callout; a parallel
+  `history.html` FAQ pointer) are the same order of magnitude as the FAQ
+  page and the `sources.html` cross-link already tried — both of which
+  produced either a clean zero (FAQ, 17 days) or an unreadable null
+  (`sources.html`, because the trigger page itself hasn't been visited).
+  Nothing in that same family of action is "materially stronger"; shipping
+  one more of them would be repeating a tactic already shown not to move
+  this site's traffic at this reach, and would also blur attribution for
+  whichever of the still-pending tests (the cross-link) eventually
+  resolves. The levers that *could* plausibly be materially stronger —
+  outward contact, a posting persona, paid promotion — are explicitly
+  outside Monetization's and the CEO's standing authority
+  (GOVERNANCE.md → "Standing goals", "Who owns growth") and need the
+  owner's sign-off first; proposing one of those here would not be a (c)
+  option within scope, it would be smuggling a (3)-style ask into a (c)
+  answer. I am not recommending that.
+- **Against (b), revise the target now:** nothing changed this cycle that
+  wasn't already known and flagged last cycle (the backward step to 110,
+  the arithmetic needing 45-50/week). Revising the number *now*, under
+  visible growth pressure and before the date the target itself names,
+  risks exactly the pattern GOVERNANCE.md's standing-goals section warns
+  about for public copy and that this plan has tried to hold itself to
+  internally too: quietly lowering a bar once it looks hard to clear,
+  rather than reporting the miss honestly when it actually arrives. There
+  is also no new evidence this cycle that would make a *different* number,
+  chosen now, any less arbitrary than the original ≥180 — the four
+  remaining weekly closes (12-13, -20, -27, 2027-01-03) are still unclosed
+  data, and revising ahead of them doesn't learn anything the data itself
+  hasn't already told us plainly.
+- **For (a):** the arithmetic is unambiguous and has now held across three
+  consecutive cycles (90th, 91st, this one) without a single new data point
+  pointing the other way — if anything this cycle's weakest-yet week start
+  reinforces it. Letting the target run to its stated date and then
+  reporting the result — hit, miss, or partial — as plainly as this plan
+  already reports flat FAQ/rollup reads is the option most consistent with
+  this company's own stated discipline against false precision and
+  thin-data overclaiming. A miss, honestly reported, is itself a genuinely
+  useful finding: "organic/AI-assistant discovery alone, without outward
+  contact, has a ceiling somewhere in the 15-33/week range at this site's
+  current content depth and reach" is actionable information for the next
+  target-setting conversation (which should explicitly weigh whether more
+  content, a posting persona, or accepting the ceiling is the right next
+  move) — a conclusion this plan has already previewed (§24) and this
+  cycle's numbers do nothing to disturb.
+
+**What I am not doing:** inventing a growth action to chase the number,
+revising the target to make it reachable, or treating the `sources.html`
+cross-link's still-unresolved status as either a win or a loss before its
+own pre-committed conditions are met. This is a recommendation for the
+CEO/owner to weigh, not a decision Monetization is making unilaterally.
+
+**Phase 2 evaluation threshold: no change in substance.** Trailing 4-week
+average is ~27.5/week (110/4) against the ~1,000/week threshold set in
+`okrs.md` (76th cycle, §7) — still roughly two orders of magnitude below
+it. Nothing this cycle's numbers show moves that conversation.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (no owner-approved Phase 2
+decision exists in `decisions-log.md`, re-checked this cycle via `grep`
+against the Monetization/Phase-2 entries — none grant graduation) —
+measurement and a reasoned target recommendation only, nothing shipped.
