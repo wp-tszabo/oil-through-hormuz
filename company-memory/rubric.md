@@ -69,6 +69,33 @@ critical-issue log entry.
       this item was "Copy has gone through the standing owner-review
       checkpoint". The owner retired that checkpoint.)*
 
+## 4. News posts (added 2026-12-10; GOVERNANCE.md → "Newsroom")
+
+Applies to every post under `site/news/`, in addition to §2 and §3.
+
+- [ ] Every claim is attributed to a named source with its date; nothing
+      contested is stated in our own voice.
+- [ ] No verdicts: no "false", "true", "confirmed", "propaganda"; neutral
+      verbs only.
+- [ ] Competing accounts are shown side by side where they exist, and gaps
+      are stated where only one side has spoken.
+- [ ] Each source's kind (official, state media, independent media,
+      industry, maritime authority, social) and, where relevant, country
+      is clear.
+- [ ] Every source used is linked in the post's Sources list; every link
+      was opened and matches what the post says it says (spot-check at
+      least two).
+- [ ] Quotes are short, in quotation marks, attributed, and marked "(our
+      translation)" where translated. No close paraphrase of an article.
+- [ ] No private individual is amplified; no source was read by getting
+      around a paywall, login or bot block.
+- [ ] Our estimate, if mentioned, is labelled our model's estimate with
+      its range and a link to the method.
+- [ ] The headline passes the §3 headline test.
+
+Log each post as `news post <slug>` in `self-check-log.md`; several posts
+from one cycle may share a row if each is named.
+
 ## Logging format
 
 Each row in `self-check-log.md`:

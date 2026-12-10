@@ -27,6 +27,10 @@ unsure whether an action is in-bounds, it must treat that as a critical issue
     **visitor growth now (owner, 2026-11-22)**: owns goal G3 and the growth
     plan, working with the CEO. Ad/affiliate/subscription strategy stays
     dormant until Phase 2 is approved.
+  - Newsroom ([.claude/agents/newsroom.md](.claude/agents/newsroom.md)) —
+    **the news blog (owner, 2026-12-10)**: keeps a worldwide source registry
+    continuously polled and updated, and writes 1–3 balanced, attributed
+    stories a day for the CEO to review and publish. See "Newsroom" below.
 
 ## Company memory
 
@@ -431,6 +435,56 @@ estimate, even for calibration" wording for tier-2 facts and tier-3
 validation use. The full licence check still binds anything we publish or
 redistribute (tier 1). The IMF PortWatch block is lifted for tier-3
 validation use only.
+
+## Newsroom (owner directive, 2026-12-10)
+
+The site runs a news blog under `site/news/`, linked from the footer (the
+homepage layout does not change). It aggregates what sources around the
+world report about the Strait of Hormuz into 1–3 stories a day.
+
+**Editorial line.** The blog never says what is true. It shows what each
+source says, attributes every claim, and puts competing accounts side by
+side so readers can judge. No verdicts ("false", "confirmed",
+"propaganda"); neutral verbs; the kind and country of each source labelled;
+gaps stated ("no response had been published"). This is how the blog is
+balanced, and it replaces any confirmation requirement *for blog posts*.
+The model's own confirmation rule (two independent sources, or one
+primary) still governs what moves the published estimate.
+
+**Sources.** Anything reachable without getting around access controls:
+international, regional, Asian, Iranian, Saudi and other Gulf media; official
+and maritime bodies; industry participants; public social posts, X
+included. The tier-2 rules apply: cite and link, never copy, read rather
+than bulk-scrape, no paywall or login circumvention, no paid access without
+spend approval. Private individuals' posts are not amplified. The source list
+lives in `company-memory/source-registry.md` and is polled every cycle;
+new sources are sought every day and dead ones pruned.
+
+**Who does what.** Newsroom drafts posts and keeps the registry. Build
+builds and maintains the blog section (pages, index, feed). The CEO reviews
+every post against the rubric (§4, news posts) and publishes through the
+normal PR path. Research takes relevant facts from the blog into the
+signal log. Growth uses the posts for distribution once a posting persona
+is agreed.
+
+**Weekly goals, daily checks, continuous challenge.**
+- *Weekly goals:* each weekly plan sets numeric Newsroom goals (posts
+  published, source coverage by region, language and kind, registry
+  polling completeness, new sources added, corrections) and reviews the
+  previous week's against actuals.
+- *Daily check:* every cycle the CEO checks that the day's posts shipped or
+  that skipping was justified, that each post is balanced and fully
+  attributed, that nothing was copied, and that the registry was polled.
+- *Continuous challenge:* every week the CEO audits at least one post in
+  depth and asks what perspective or region was missing. Newsroom proposes
+  at least one change to how it operates. Formats, sources or processes
+  that don't work are changed, not kept out of habit. Readership of the news
+  pages is part of the evidence.
+
+**Corrections.** A wrong attribution, misquote or broken link is corrected
+in place with a dated correction note, logged in `newsroom-log.md`. A post
+that copied text or misrepresented a source is a critical issue (category 3
+or 4) and comes down until fixed.
 
 ## Critical issues (immediate interrupt, do not wait for weekly review)
 

@@ -1,7 +1,7 @@
 # oil-through-hormuz
 
 This repository is the home base for an autonomous "AI company": a CEO agent
-and three specialist subagents (Research, Build, Monetization) that run a
+and four specialist subagents (Research, Build, Monetization, Newsroom) that run a
 Strait of Hormuz oil-flow tracker site on a weekly cadence. As of
 2026-09-23 the CEO has standing authority to publish site content and to
 decide the estimation methodology on its own — the owner sets phase, spend
@@ -19,7 +19,7 @@ for every agent operating in this repo, not optional background reading.
 - `company-memory/` — shared persistent state: OKRs, backlog, decisions log,
   metrics, self-check log, critical-issues log, weekly plans. Source of
   truth across sessions — read it before acting, update it after.
-- `.claude/agents/` — `ceo.md`, `research.md`, `build.md`, `monetization.md`
+- `.claude/agents/` — `ceo.md`, `research.md`, `build.md`, `monetization.md`, `newsroom.md`
   subagent definitions.
 - `.claude/commands/ceo-cycle.md` — the `/ceo-cycle` command a scheduled
   cloud Routine calls to run one cycle.
