@@ -801,3 +801,37 @@ tier-2 signal this cycle moves a numeric input or the regime classification
 -- the next cycle must re-run this exact check before anything else, since
 2026-12-10 is the first date the gate can legally fire. See
 `methodology.md` section 104 for the full KR6 brief.
+
+## 2026-12-10 (93rd cycle) entries
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| n/a (trigger staleness computation) | Band-gate v2 reversion rule (methodology.md section 99.13) re-run directly against `signal-state.json` (`trigger_date` 2026-11-18) for today, 2026-12-10: `reversion_conditions_met()` returns `(22, True, True, True)` -- stale_days=22, threshold_met=True (22 > 21), corroboration_met=True, both_met=True. Both conditions are now met for the first time. Independently reproduced by Research from the same code, run fresh this cycle (not assumed from the prior cycle's projection); matches the CEO's pre-cycle figure exactly. | `scripts/refresh_estimate.py::reversion_conditions_met()`; `company-memory/signal-state.json` | High (code run directly) | Reproduced identically | Not yet -- execution is a CEO methodology decision (reverting `gate_active`), not something Research changes |
+| through 2026-12-06 (no new rows found this cycle) | IMF PortWatch's tier-3 feed, re-queried directly: the 12-13 most recent rows (2026-11-17 through 2026-12-06) are byte-identical to the 92nd cycle's reading. No new rows past 2026-12-06 found this cycle -- the newly-resumed run has itself stalled again for a 2nd consecutive cycle at this cap. Direction remains rising (unchanged from the 92nd cycle's reversal finding); no further revision. | IMF PortWatch ArcGIS endpoint (queried directly) | N/A -- tier-3 validation use only, never published, never the anchor | Directly re-queried, byte-identical | No (tier-3; cannot move the gate or any published figure) |
+| 2026-12-03 (Lloyd's List edition, unrevised) | Lloyd's List Intelligence's "Strait of Hormuz Brief" remains at its 03 December edition -- re-checked by grepping the raw blog-index HTML for every dated title present (03 December, 19 November, 22 October, 5 November, 12 October); no new edition found. Condition 2 of the reversion rule stays met on this same basis. Next edition not due until ~17 December. | Lloyd's List Intelligence blog (fetched directly) | Medium-High (named provider, dated, unrevised across 7 re-checks) | Re-confirmed unchanged | No -- already-logged corroboration, not new, but this is the basis on which condition 2 (`corroboration_opposite_direction`) remains True today |
+| 27 Nov-02 Dec (reporting window, unchanged) | MSCIO's Atalanta weekly report folder re-checked directly: newest file is still `MSCIO_ATALANTA_WEEKLY_REPORT_27_NOV-04_DEC.pdf`, the same already-logged 27 Nov-2 Dec edition re-filed under that name at the 92nd cycle. No new edition posted this cycle. | MSCIO Atalanta weekly report (document-folder listing checked directly) | High (primary, folder listing checked directly) | Confirmed same filename/content, cross-checked against prior cycle's log | No |
+| n/a (reachability check) | UKMTO (`ukmto.org` main page and `/indian-ocean/ukmto-warnings`) and MARAD (`maritime.dot.gov/content/maritime-advisories`) re-checked directly by curl: all three still `HTTP 403` (Cloudflare on `ukmto.org`, Akamai on `maritime.dot.gov`), same signatures as every prior cycle. This is the scheduled ordinary check; the next deep retry remains due ~94th cycle (not due this cycle, the 93rd). No newer UKMTO/MARAD reading found or possible to find. | UKMTO, MARAD (fetch attempted directly, blocked) | N/A (block confirmed, no content obtained) | Re-confirmed blocked | No -- this is exactly the absence that keeps condition 1 (staleness) climbing; it does not supersede anything |
+| n/a (general sweep, no new reading) | Two fresh `WebSearch` queries this cycle ("UKMTO weekly transit count Strait of Hormuz December 2026"; "Hormuz tanker shipping news December 10 2026") surfaced no UKMTO figure newer than the 18 November reading and no news dated December 10. Surfaced only already-logged material (Lloyd's List 03 December brief, the still-blocked USNI 4 December and UANI 4 December items, an out-of-scope JMIC "Week 50" dashboard dated December 2025 -- one year stale, consistent with the already-closed JMIC lead). | General web search | Medium (confirms absence, not a positive finding) | Confirmed: no new reading, no superseding signal | No |
+| n/a (EIA/OPEC re-confirmation) | EIA Global Energy Security Data Hormuz supplement re-fetched directly: `4Q26` occurs 0 times, `3Q26` occurs 21 times, release-date string still "November 16, 2026" -- unchanged. OPEC MOMR re-checked directly: still `HTTP 403` (Cloudflare), unchanged, now well past 45 consecutive cycles blocked. | EIA (fetched directly); OPEC (fetch attempted, blocked) | High (EIA, direct read); N/A (OPEC, block confirmed) | Re-confirmed unchanged | No |
+
+## Net reading from this cycle's signals (2026-12-10)
+
+Both of methodology.md section 99.13's bounded reversion conditions are
+**met for the first time**, independently reproduced: `reversion_conditions_
+met()` returns `(22, True, True, True)` against the live `signal-state.json`
+and today's date. No superseding evidence was found this cycle on any of
+the four fronts checked fresh: UKMTO/MARAD remain blocked at the origin
+(ordinary check; deep retry correctly not due until ~94th cycle) with no
+newer reading of any kind; Lloyd's List's 03 December edition is unchanged
+and still the basis for condition 2's corroboration; IMF PortWatch's
+tier-3 feed is unchanged since the 92nd cycle (still capped at 2026-12-06,
+still showing the rising direction, informational only); EIA and OPEC are
+unchanged. Nothing found this cycle argues against executing the already-
+adopted reversion rule, and nothing supersedes the question. **Research's
+recommendation: the CEO should execute the reversion this cycle** (flip
+`gate_active` to `false`/off and re-derive the band as one-sided going
+forward), since both conditions the CEO itself set on 2026-12-04 are now
+independently confirmed met, with no contrary evidence surfaced despite a
+fresh, direct check of every corroborating and superseding source this
+cycle. See `methodology.md` section 106 for the full KR6 brief and the
+explicit recommendation.
