@@ -2660,3 +2660,159 @@ no outward contact, no monetization work (no owner-approved Phase 2
 decision exists in `decisions-log.md`, re-checked this cycle via `grep`
 against the Monetization/Phase-2 entries — none grant graduation) —
 measurement only, nothing shipped, consistent with the standing hold.
+
+## 27. 94th cycle (2026-12-11): routine read, hold stands — day-5 mark edges one hit above the series' weakest week, nothing that reopens the decision; first notes on the incoming news blog
+
+GoatCounter read directly with `GOATCOUNTER_API_TOKEN`: `stats/total`
+(2026-09-28 through 2026-12-11, today partial) and `stats/hits?limit=20`
+(`more: false`, the complete per-path set, with each path's full daily
+series) both returned clean `200`s with real JSON. (Process note: the
+`/api/v0/me` endpoint 404'd on this GoatCounter instance — not an auth
+failure; the same token returned a valid `200` with real data on
+`stats/total` and `stats/hits` moments later, so the token is confirmed
+live by the data calls themselves, not by `/me`.) `stats/toprefs` read for
+the in-progress week only (2026-12-07 through 2026-12-11).
+
+**Headline numbers:**
+
+- **Cumulative total: 211 hits**, 2026-09-28 through 2026-12-11 (today
+  partial, 0 so far). Up from 209 last cycle — the +2 resolves cleanly:
+  2026-12-10 (partial at 2 in that reading) closed at 2, matching exactly.
+- **Full exhaustive cumulative page breakdown (every path with ≥1 hit,
+  `more: false`): `/` 197, `/history.html` 8, `/sources.html` 5,
+  `/strait.html` 1 — sums to 211 exactly, no `/faq.html` row.** The only
+  path that moved since last cycle is `/` (195→197, +2, matching exactly);
+  every other path is byte-for-byte unchanged. `/faq.html` remains a
+  genuine, confirmed **zero cumulative hits**, 18 days since launch
+  (2026-11-23).
+- **The week closed 2026-11-30 is unchanged, confirmed final at 15**
+  (still the lowest closed week on record: 23, 33, 29, 33, 15 for weeks
+  starting 11-02, -09, -16, -23, -30).
+- **The week starting 2026-12-07 is now 5 of 7 days in: 12 hits so far
+  (3+3+4+2+0)** — Monday 3, Tuesday 3, Wednesday 4, Thursday 2, Friday
+  (today) partial at 0. GoatCounter's own `"weekly": 12` field on the
+  2026-12-07 bucket matches the manual sum exactly.
+  - **Day-5 marks, recomputed directly from each week's own daily
+    series:** week of 11-09 had 24 by day 5 (1+8+6+3+6, eventual 33);
+    week of 11-16 had 22 (15+2+3+2+0, eventual 29); week of 11-23 had 27
+    (16+8+1+1+1, eventual 33); week of 11-30 had 11 (2+2+6+0+1, eventual
+    15, the lowest closed week on record). **This week's day-5 mark (12)
+    edges one hit above 11-30's own day-5 mark (11)** — the first time in
+    three cycles of tracking this week against 11-30's pace that it has
+    moved *above* rather than tied or trailed it. Flagging plainly, not
+    overclaiming: one hit at n≈12 is not a signal, Friday is still
+    partial, and this week remains far below the three stronger weeks'
+    day-5 marks (22/24/27) — it is still tracking toward a close in the
+    11-30 week's own range (15), not toward anything resembling 29-33.
+    This is the one genuinely new data point this cycle and it points, if
+    anything, very slightly *against* the "weakest-yet" framing of the
+    last two cycles' reports, while still being fully consistent with the
+    broader multi-week plateau/decline this plan has already called.
+  - **Referrers, the 5 days so far (2026-12-07 through 2026-12-11):**
+    `duckduckgo.com` 4, no-referrer 3, `www.bing.com` 2, `chatgpt.com` 2,
+    Yahoo 1 — 12 total, matching the week's hit count exactly. The
+    `chatgpt.com` count (2, unchanged from last cycle's 4-day reading)
+    stays within its already-baselined 0-2-per-window range; neither hit
+    landed on `/sources.html` or `/faq.html` (confirmed unchanged by the
+    exhaustive path breakdown above). Ordinary mix otherwise, nothing new.
+- **Trailing 4-week total: still 110** (33+29+33+15 for the closed weeks of
+  2026-11-09, -16, -23, -30) — **unchanged from last cycle**, since no new
+  week has closed yet (the week of 2026-12-07 closes 2026-12-13). Phase 2
+  threshold: trailing 4-week average still ~27.5/week (110/4) against the
+  ~1,000/week threshold in `okrs.md` — unchanged, ~36x below it.
+
+**The two falsifiable `sources.html` unlock conditions (set 90th cycle,
+§23): first post-merge visit, or the post-merge zero stretch reaching
+~6 weeks (~2027-01-11)?**
+
+- **Neither met.** Per-path daily series for `/sources.html`, read directly
+  from launch through today: the only nonzero days in the entire series
+  remain 2026-11-10 (1), 2026-11-16 (1), 2026-11-22 (2) and 2026-11-23
+  (1) — every day from 2026-11-24 through 2026-12-11 inclusive reads zero.
+  That is an **18-day zero stretch overall** (2026-11-24 through
+  2026-12-11) and a **12-day zero stretch strictly post-merge**
+  (2026-11-30, the PR #53 merge date, through today) — up from 11 days at
+  last cycle's reading. `/history.html` (last nonzero day 2026-11-24, zero
+  every day since) and the continued absence of `/faq.html` from the
+  exhaustive path list both confirm the same pattern independently. 12
+  days post-merge is roughly 2/7 of the way to the ~42-day unlock
+  threshold (~2027-01-11) — not materially closer than last cycle's
+  11/42, and still well inside the range the page's own pre-merge history
+  already showed doing nothing in particular (its documented 43-day zero
+  stretch, 2026-09-28 through 2026-11-09, on file). No basis to revise
+  either unlock condition or call a ceiling finding from this alone.
+
+**Does anything this cycle reopen the 92nd-cycle hold decision?**
+
+**No. The hold stands.** The 92nd cycle set the bar for revisiting its own
+decision at "a sudden spike or a newly-met condition." Neither happened:
+the trailing 4-week total is unchanged at 110, both `sources.html` unlock
+conditions remain unmet, and the one new data point (the in-progress
+week's day-5 mark edging one hit above the series' weakest-closing week)
+is noise at this sample size, not a spike — and even taken at face value
+it would only suggest this week closes somewhere near 15-18, not anywhere
+near the ~45-50/week the ≥180-by-2027-01-04 target now needs. Nothing
+changes the arithmetic the 92nd cycle already laid out, and no new
+in-scope, $0, no-homepage-layout-change action has surfaced that would
+make (c) — ship something materially stronger — a live option this cycle
+either.
+
+**Does the incoming news blog change this calculus?** Not yet, and not
+on anything available to read today. GOVERNANCE.md's Newsroom section and
+`okrs.md` G6 confirm the blog is at the source-registry stage this cycle
+(`site/news/` not yet built, no posts published, no readership to
+measure). "The blog might eventually help" is not evidence — it is a
+hypothesis about a feature that does not exist yet, and I am not using it
+to justify either holding or changing course now; the hold already stands
+on its own reasoning independent of the blog. What I *am* flagging for the
+record, since the brief asked for early thinking rather than a decision:
+once the blog has real post volume and its own readership numbers (likely
+a few weeks after `site/news/` ships and Newsroom reaches a steady posting
+cadence), three things should enter the growth-plan/G3 conversation
+explicitly rather than by default:
+1. **A `/news/` index page becomes a new top-level path in the per-path
+   breakdown** — GoatCounter will show it distinctly, the same way
+   `/history.html` and `/sources.html` already show separately from `/`,
+   so its contribution to total hits will be directly measurable and
+   should be reported on its own line, not folded into the aggregate
+   total in a way that obscures whether growth came from the tracker or
+   the blog.
+2. **It changes the "genuinely new action" test this plan has applied for
+   several cycles now.** The reason this plan has declined to invent a
+   new growth action since the 83rd/90th cycles is that every remaining
+   candidate ($0, in-scope, no-homepage-layout-change) was judged the same
+   order of magnitude as tactics already tried and already read as flat.
+   Daily fresh, attributed content is a different order of magnitude in
+   kind (recurring reason to return, not a one-time page), even though its
+   actual size is unknown until it has real post volume — so once it has
+   a few weeks of real numbers, it should be weighed on its own evidence,
+   not assumed to help or assumed to be just another small page.
+3. **The next target-setting conversation (already flagged for after
+   2027-01-04) should treat the blog as a structurally different input to
+   G3's organic-ceiling question** — the ~15-33/week ceiling observed so
+   far was measured on a site with no between-release fresh content; once
+   the blog has run long enough to read, that ceiling finding should be
+   re-tested against the new baseline rather than carried forward
+   unchanged, in either direction.
+
+None of this is a growth action, a target revision, or a recommendation to
+act now — it is a note for the file so the question doesn't have to be
+re-derived from scratch once the blog actually has numbers.
+
+**Recommendation: no new growth action; no target/decision change.**
+Continue the 92nd-cycle hold. Nothing in this cycle's reads meets the bar
+the 92nd cycle set for revisiting that decision. The two previously
+surfaced but not shipped ideas (a repeated "what the range means" callout;
+a parallel `history.html` FAQ pointer) remain candidates, not
+recommendations, for the same reasons the 91st-93rd cycles gave.
+
+**Phase 2 evaluation threshold: no change in substance.** Trailing 4-week
+average is ~27.5/week (110/4) against the ~1,000/week threshold set in
+`okrs.md` (76th cycle, §7) — still roughly two orders of magnitude below
+it. Nothing this cycle's numbers show moves that conversation.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (no owner-approved Phase 2
+decision exists in `decisions-log.md`, re-checked this cycle via `grep`
+against the Monetization/Phase-2 entries — none grant graduation) —
+measurement and a reasoned hold/no-hold read only, nothing shipped.
