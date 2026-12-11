@@ -50,3 +50,33 @@ image can't be kept in sync with the daily-changing point figure the way
 `index.html`'s generated blocks can; see the comment in
 `scripts/generate_share_image.py` and `index.html`'s OG/Twitter block for
 why. If the branding changes, re-run the script and commit the new PNG.
+
+`news/` is the news blog (owner directive, 2026-12-10; see
+[GOVERNANCE.md](../GOVERNANCE.md) → "Newsroom"). The Newsroom agent drafts
+posts under the editorial line stated in `news/about.html` (attribution
+only, never a verdict on truth, competing accounts side by side, gaps
+stated plainly); the CEO reviews every post against the rubric and
+publishes through the normal PR path, same as any other site change. Build
+(this directory's owner) maintains the plumbing, not the content:
+
+- `news/index.html` — lists published posts, newest first. Hand-maintained
+  (no generator script yet); shows an honest "no posts published yet"
+  state until a real post ships — never a placeholder post.
+- `news/about.html` — the editorial line, in plain language for readers.
+  Deliberately does not surface the internal source registry's
+  access-method notes (`company-memory/source-registry.md`) — that is
+  Newsroom's working material, not reader-facing copy.
+- `news/_template.html` — the per-post layout to copy when a real post is
+  ready (see the comment at the top of the file for the exact steps:
+  rename it, fill in every bracketed placeholder, then add entries to
+  `news/index.html`, `news/feed.xml` and `sitemap.xml`). It is not a
+  published page: `<meta name="robots" content="noindex, nofollow">` plus
+  a `robots.txt` `Disallow` keep it out of search, and nothing links to it.
+- `news/feed.xml` — Atom feed for the news section, same pattern as the
+  root `feed.xml` for the daily estimate but currently a valid, zero-entry
+  stub (no posts yet). Updated by hand, newest entry first, each time a
+  post publishes, until/unless a generator script is built for it.
+
+Every existing page's footer now links to `news/index.html`. The homepage
+layout itself (title, subtitle, estimate, chart) is unchanged — the owner
+was explicit that launching the blog does not touch it.

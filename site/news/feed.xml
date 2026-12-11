@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Empty Atom feed stub: no posts have been published yet (see
+  site/news/index.html). Valid, zero-entry XML is the honest state until a
+  real post exists; do not add a placeholder entry to fill it.
+
+  When a post publishes: prepend a new entry element (newest first, same
+  pattern as the root feed.xml for the daily estimate), and bump the
+  updated element above to that entry's publish time. No generator script
+  writes this file yet (unlike the root feed.xml, which
+  scripts/refresh_estimate.py rewrites every run): it is maintained by
+  hand, by whoever merges the post's PR, until/unless a generator is built
+  for it.
+-->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Hormuz Oil Tracker — news</title>
+  <subtitle>Attributed, balanced coverage of what sources around the world report about the Strait of Hormuz. We show what each source says and never rule on what is true. See https://oilthroughhormuz.com/news/about.html for the editorial line.</subtitle>
+  <link href="https://oilthroughhormuz.com/news/feed.xml" rel="self" />
+  <link href="https://oilthroughhormuz.com/news/" />
+  <id>https://oilthroughhormuz.com/news/feed.xml</id>
+  <updated>2026-12-11T00:00:00Z</updated>
+  <author><name>Hormuz Oil Tracker</name></author>
+</feed>
