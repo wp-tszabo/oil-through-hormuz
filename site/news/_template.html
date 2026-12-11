@@ -1,0 +1,142 @@
+<!--
+  POST TEMPLATE: not a published post.
+
+  Copy this file to a new, real filename when a post is ready to publish
+  (e.g. site/news/2026-12-15-headline-slug.html), fill in every bracketed
+  placeholder with real, sourced content, delete this comment block, and
+  then:
+    1. Add a <li> entry to the top of site/news/index.html's post list
+       (newest first), replacing the "No posts have been published yet"
+       empty state once there is a first real post.
+    2. Add a matching <entry> to the top of site/news/feed.xml.
+    3. Add a <url> entry to sitemap.xml.
+  This file itself stays out of all three (it carries <meta name="robots"
+  content="noindex, nofollow"> below and is not linked from any nav).
+
+  Post format, per the Newsroom brief (.claude/agents/newsroom.md) and the
+  editorial line (GOVERNANCE.md -> "Newsroom"):
+    - Headline: factual, and attributed where contested
+      ("Iran says ...; Gulf states have not responded").
+    - Byline/date: date and time (UTC) of writing.
+    - Body: 150-500 words. What is being reported, by whom, the competing
+      accounts, and what is not known. No verdicts ("false", "confirmed",
+      "propaganda"); neutral verbs only (said, reported, claimed, posted).
+      Label the kind and country of each source, state media especially.
+      State gaps plainly ("no response had been published") rather than
+      filling them in.
+    - Sources list at the end: every outlet, title, date and link.
+    - A one-line note that the blog aggregates reporting and does not
+      verify it, linking to About this blog.
+  Never copy a source's text; write every claim in your own words, quote
+  briefly and attributed, mark translations "(our translation)".
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>[Headline, attributed if contested] &mdash; Strait of Hormuz news</title>
+  <meta name="description" content="[One-sentence, neutral summary of what is reported and by whom.]">
+  <link rel="canonical" href="https://oilthroughhormuz.com/news/[slug].html">
+  <link rel="alternate" type="application/atom+xml" title="Hormuz Oil Tracker: news" href="https://oilthroughhormuz.com/news/feed.xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hormuz Oil Tracker">
+  <meta property="og:title" content="[Headline, attributed if contested]">
+  <meta property="og:description" content="[One-sentence, neutral summary of what is reported and by whom.]">
+  <meta property="og:url" content="https://oilthroughhormuz.com/news/[slug].html">
+  <meta property="og:image" content="https://oilthroughhormuz.com/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hormuz Oil Tracker: a daily oil-flow estimate, published with its working range and method, not a live measurement.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[Headline, attributed if contested]">
+  <meta name="twitter:description" content="[One-sentence, neutral summary of what is reported and by whom.]">
+  <meta name="twitter:image" content="https://oilthroughhormuz.com/share.png">
+  <meta name="twitter:image:alt" content="Hormuz Oil Tracker: a daily oil-flow estimate, published with its working range and method, not a live measurement.">
+
+  <style>
+    :root { color-scheme: light dark; --ink: #1a1a1a; --bg: #fafaf8; --muted: #5c5c58; --rule: #dcdcd6; }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink: #e8e8e6; --bg: #16181a; --muted: #9a9a96; --rule: #2e3236; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto; padding: 3rem 1.25rem 2rem; max-width: 42rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.6;
+    }
+    .back { font-size: 0.85rem; color: var(--muted); margin: 0 0 2rem; }
+    h1 { font-size: 1.3rem; font-weight: 600; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
+    .byline { font-size: 0.85rem; color: var(--muted); margin: 0 0 2rem; }
+    h2 { font-size: 0.95rem; font-weight: 600; margin: 2rem 0 0.6rem; letter-spacing: -0.005em; }
+    p { margin: 0 0 1rem; }
+    .sources { font-size: 0.9rem; }
+    .sources ol { padding-left: 1.3rem; margin: 0; }
+    .sources li { margin: 0 0 0.5rem; }
+    .aggregation-note { font-size: 0.85rem; color: var(--muted); margin-top: 1.5rem; }
+    footer {
+      margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule);
+      font-size: 0.85rem; color: var(--muted);
+    }
+    footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.15rem; align-items: baseline; }
+    footer nav span { color: var(--muted); }
+    a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 2px; }
+    a:hover { text-decoration-color: currentColor; }
+  </style>
+</head>
+<body>
+
+  <p class="back"><a href="index.html">&larr; Back to News</a></p>
+
+  <h1>[Headline, attributed if contested]</h1>
+  <p class="byline">[Month Day, Year, HH:MM UTC]</p>
+
+  <p>
+    [Body, 150-500 words. Attribute every claim to its source by name, kind
+    and country ("Iran's semi-official Tasnim news agency reported...",
+    "A UKMTO advisory said...", "Saudi Aramco said in a statement...").
+    Where sources disagree, present both accounts, each attributed, without
+    ruling between them. State plainly what has not been reported or
+    confirmed ("No response had been published by [body] at the time of
+    writing.") rather than filling the gap in. Use neutral verbs only:
+    said, reported, claimed, stated, posted: never "admitted", "revealed"
+    or "falsely claimed".]
+  </p>
+
+  <h2>Sources</h2>
+  <div class="sources">
+    <ol>
+      <li>[Outlet/body name], &ldquo;[Title]&rdquo;, [Date]. <a href="[URL]">[URL]</a></li>
+      <li>[Outlet/body name], &ldquo;[Title]&rdquo;, [Date]. <a href="[URL]">[URL]</a></li>
+    </ol>
+  </div>
+
+  <p class="aggregation-note">
+    This post aggregates reporting from the sources listed above; we do not
+    independently verify their claims. See
+    <a href="about.html">About this blog</a> for our editorial line.
+  </p>
+
+  <footer>
+    <nav>
+      <a href="../index.html">The estimate</a>
+      <a href="../sources.html">Sources &amp; methodology</a>
+      <a href="../history.html">Estimate history</a>
+      <a href="../strait.html">The strait, explained</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../terms.html">Terms</a>
+      <a href="index.html">News</a>
+      <a href="about.html">About this blog</a>
+      <a href="https://github.com/wp-tszabo/oil-through-hormuz">Project repository</a>
+      <span>&copy; 2026 Double Data</span>
+    </nav>
+  </footer>
+
+  <script data-goatcounter="https://oilthroughhormuz.goatcounter.com/count"
+          async src="//gc.zgo.at/count.v5.js"
+          crossorigin="anonymous"
+          integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+</body>
+</html>
