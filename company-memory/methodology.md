@@ -11698,3 +11698,245 @@ category-3/4 doubt existed to raise.
    whether its reading holds, reverses, or is revised.
 4. 4Q26 (~February 2027) remains the next real scored test of the
    estimator and the back-test horizon.
+
+## 108. 94th-cycle KR6 brief (2026-12-11): scheduled UKMTO/MARAD deep retry fired as due -- both still blocked, no newer reading, deep retry extended to the `/products/` PDF path too; EIA/OPEC/Lloyd's List/MSCIO/PortWatch all independently re-confirmed unchanged; one new single-source, unconfirmed lead (ShipUniverse's "339" Hormuz transit claim for 19-25 Nov) found, checked, and correctly held as a lead, not a fact; no methodology change (type (c))
+
+### 108.1 EIA Global Energy Security Data: re-fetched directly, unchanged
+
+Direct `curl` on `https://www.eia.gov/outlooks/steo/report/energysecurity/article.php`,
+grepped the raw HTML myself: `4Q26` occurs **0** times, `3Q26` occurs **21**
+times, `Release Date: November 16, 2026` present verbatim. No 4Q26 Hormuz
+release. Separately checked the parent STEO's own schedule page
+(`eia.gov/outlooks/steo/data.php`) directly: "Next Release Date: January 12,
+2027" -- this is the *STEO* schedule, not the Hormuz quarterly supplement's,
+and is kept distinct per the standing trap warning (methodology.md's own
+note against conflating the two). GPCI's underlying input
+(`STEO_m.xlsx`/Table 3d) is on the same STEO cadence; the live `hormuz.json`
+already carries `last_historical_month: "202611"` (November actual, picked
+up by the CEO's manual refresh at the 92nd cycle, section 105) -- no newer
+GPCI month is expected before the January 12 STEO release.
+
+### 108.2 OPEC MOMR: re-confirmed still blocked, 46th consecutive cycle
+
+Direct `curl -sD-` on `https://www.opec.org/opec_web/en/publications/338.htm`:
+`HTTP/2 403`, Cloudflare. Unchanged. Re-probed as standing practice; a block
+ending would itself be news, and it hasn't ended.
+
+### 108.3 UKMTO/MARAD scheduled deeper reachability retry: fired this cycle as scheduled -- both still blocked, extended this time to the PDF-products path
+
+Per the ~every-5th-cycle cadence (last fired 89th cycle; due ~94th per the
+93rd cycle's carry-forward, and today is the 94th), this cycle is the one
+named for it. Checked directly, full response-header inspection, multiple
+independent paths and tools:
+
+- `curl -sD- https://www.ukmto.org/`: `HTTP/2 403`, `server: cloudflare`,
+  fresh `__cf_bm` cookie, same signature as every prior retry.
+- `curl -sD- https://www.ukmto.org/indian-ocean/ukmto-warnings`: identical,
+  `HTTP/2 403`.
+- `curl -sD- https://www.maritime.dot.gov/content/maritime-advisories`:
+  `HTTP/2 403`, `server: AkamaiGHost`.
+- `curl -sD- https://www.maritime.dot.gov/content/msci-advisories`:
+  identical, `HTTP/2 403`.
+- `WebFetch` independently tried on the UKMTO warnings page: `HTTP 403
+  Forbidden`, consistent with the curl reading.
+- **New this cycle:** also tried UKMTO's `/-/media/ukmto/products/` PDF
+  path directly (the path a tier-2 lead this cycle, section 108.6, implied
+  might host the underlying weekly VRA overview PDFs even if the HTML site
+  is blocked) with the one known-good filename pattern
+  (`20260828-ukmto_vra_overview_u.pdf`) and two guessed November-27
+  variants. All three: `HTTP/2 403`, Cloudflare, same signature. The block
+  is at the Cloudflare edge for the whole `ukmto.org` origin, not limited to
+  the HTML pages already tried -- this is new evidence (a wider negative
+  result), not just a repeat of the same two URLs.
+
+**Result: both origins remain blocked, same two vendor signatures as every
+retry since the block was first identified. No newer UKMTO/MARAD reading
+exists or is reachable.** No spoofed/browser User-Agent or other
+circumvention attempted (forbidden regardless of tier). Next scheduled deep
+retry due **~99th cycle**.
+
+### 108.4 IMF PortWatch tier-3: re-queried directly, unchanged -- still capped at 2026-12-06
+
+Re-ran the documented query (`portname='Strait of Hormuz'`,
+`outFields=date,portname,n_total`, `orderByFields=date DESC`,
+`resultRecordCount=20`, `f=json`) against
+`https://services9.arcgis.com/weJ1QsnbMYJlCHdG/ArcGIS/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query`.
+The 20 most recent rows (2026-11-17 through 2026-12-06) are byte-identical
+to the 92nd/93rd cycles' readings -- 11-30=7, 12-01=1, 12-02=1, 12-03=6,
+12-04=0, 12-05=2, 12-06=2, no rows past 12-06. **No new data found this
+cycle** -- the stall at the 2026-12-06 cap continues for a 3rd consecutive
+cycle. Direction remains rising relative to the prior (11-23 to 11-29)
+window, unchanged. Tier-3 only: never republished, never the anchor, cannot
+move the gate (which is currently inactive anyway, section 108.7). Logged
+per the tier-3 validation-logging requirement: fetched directly 2026-12-11,
+compared against nothing live (gate is off), result: no change.
+
+### 108.5 Lloyd's List and MSCIO: both re-checked directly, no new editions
+
+Lloyd's List Intelligence's blog index (`lloydslistintelligence.com/resources/blog/`)
+fetched directly: newest Hormuz-specific post is still "Strait of Hormuz
+Brief: 03 December, 2026." Full recent list unchanged from the 93rd cycle's
+reading (Dec 3 Hormuz Brief; Dec 1 shadow-banking piece; Nov 26 Red Sea
+Brief; Nov 19 Hormuz Brief). Next edition still projected ~17 December, not
+yet due. MSCIO's Atalanta weekly-report document folder
+(`mscio.eu/folder/documents/WEEKLY%20THREAT%20ASSESSMENT%202026/`) listed
+directly: newest file is still `MSCIO_ATALANTA_WEEKLY_REPORT_27_NOV-04_DEC.pdf`,
+unchanged, same re-filed copy already logged at the 92nd/93rd cycles. No new
+edition.
+
+### 108.6 New tier-2 lead found and checked: ShipUniverse's "339" UKMTO transit claim for 19-25 November -- single-sourced, unconfirmed by a second outlet, partially contradicted by a different metric; correctly held as a lead, not a fact
+
+A general search surfaced a ShipUniverse article ("Iran claims four more
+tanker strikes as Gulf crude exports rise to 12.5 million barrels a day,"
+dated **30 November 2026**) that attributes to a UKMTO weekly vessel risk
+assessment dated 27 November 2026, covering **19-25 November**: combined
+transits **339**, up from **263** (the already-logged 18-November reading),
+inbound 148->173, outbound 115->166, AIS-observed 73->93, Hormuz security
+incidents 4->7. If genuine and confirmed, this would be a **newer UKMTO
+reading than any currently in the signal log**, and -- notably -- in the
+**rising** direction, i.e. the opposite of the declining trigger that drove
+the (now-reverted) band-gate, and consistent with the GPCI-implied rising
+phase.
+
+**This was not elevated, for three evidenced reasons, checked directly
+rather than assumed:**
+
+1. **No second source confirms the figure.** Two further targeted searches
+   (one for the exact numbers, one for the exact reporting window) found no
+   other outlet -- not gCaptain, not Reuters, not Marine Insight, not any
+   UKMTO partner-product listing -- citing a UKMTO weekly product for
+   19-25 November with these or any matching figures. The closest UKMTO-
+   attributed figure found anywhere else is still the already-logged 263
+   (through 18 November).
+2. **The primary UKMTO source could not be read to confirm it.** Attempted
+   directly against UKMTO's PDF-products path this cycle (section 108.3);
+   blocked, same as the HTML pages.
+3. **A different, independently-sourced metric over an overlapping window
+   points the opposite way.** A Khaleej Times piece (found in the same
+   search, citing US naval/S&P AIS data, not UKMTO) reports US-assisted
+   crossings **falling** from ~38/day (19-21 Nov) to ~32/day (22-25 Nov) --
+   a decline over almost the same days ShipUniverse's claimed UKMTO reading
+   says rose sharply. The two series measure different things (UKMTO's own
+   weekly count vs. US-assisted crossings) and are not directly comparable,
+   but their disagreement in *direction* over overlapping dates is itself a
+   reason for caution, not confirmation.
+
+Per the tier-2 confirmation bar (two independent sources, or one primary),
+this figure is **recorded as a lead in `signal-log.md`, not used to move
+anything** -- it does not change the (currently inactive) band-gate's
+assessment of UKMTO's own trend, and it does not enter the published
+figure. If a second outlet or UKMTO's own product becomes reachable with
+matching figures, this should be revisited immediately, since it would be
+the first non-stale UKMTO-direction reading since 18 November and directly
+relevant to whether the band-gate mechanism should be reconsidered (it is
+currently off, not retired, per the 93rd cycle's reversion).
+
+### 108.7 New site found, evaluated, not adopted: straits.live is a secondary OSINT aggregator whose numeric content is itself derived from IMF PortWatch (tier-3) and AIS -- cannot supply a licensed input, limited value even as a tier-2 citation
+
+A search this cycle surfaced `straits.live`, a self-described "independent
+open-source intelligence project" running a daily Hormuz brief, a "Hormuz
+Index," and a summary API. Fetched directly (2026-12-07 brief): its own
+transit-count figure ("3 transits on 29 November 2026") is explicitly
+attributed on the page to **IMF PortWatch**, and vessel-position data to
+AIS receivers -- i.e. it is a repackaging of data this company already
+knows about and has already classified (PortWatch: tier-3, validation-only,
+never republished or anchored; AIS: the standing tanker-tracking
+redistribution-risk category). Routing through a third-party repackaging of
+tier-3 data would not change its tier -- it would still ultimately be
+PortWatch's number under a different byline, and using it that way would be
+exactly the kind of "get around the restriction by citing someone else's
+citation of it" move the licence rules are designed to prevent. No formal
+licence or terms-of-use page content was visible in the fetch (the page
+says "free to use... no login," which is not a redistribution licence
+statement) -- **UNRESOLVED on licence, and moot anyway since its numeric
+content traces to an already-tier-3-classified source.** Its qualitative
+incident reporting (attributed to UKMTO, Al Jazeera, gCaptain) adds nothing
+this company doesn't already get more directly from those same primary/
+secondary sources. **Verdict: not adopted as any kind of input.** Noted here
+so a future cycle doesn't re-discover it and spend time re-deriving the
+same conclusion.
+
+### 108.8 General tier-2 sweep: no other superseding reading found
+
+Searches this cycle ("Strait of Hormuz tanker UKMTO transit count December
+2026"; "Hormuz oil tanker attack news December 11 2026") surfaced nothing
+dated after the already-logged material except the ShipUniverse lead
+(section 108.6, checked and held) and `straits.live` (section 108.7,
+evaluated and not adopted). No news dated 10 or 11 December 2026 was found.
+
+### 108.9 Band-gate / reversion-rule status: inactive, confirmed live
+
+The gate executed its reversion last cycle (93rd, section 107).
+`signal-state.json` re-read directly this cycle: `gate_active: false`,
+`direction: "none"`, `trigger_date: null`. Nothing found this cycle
+reopens that decision -- no new confirmed, dated, primary-source signal
+opposite the model's current (rising) phase exists. The ShipUniverse lead
+(108.6), if it had been confirmable, would have corroborated rather than
+contradicted the current (gate-off, rising) state, so even a positive
+confirmation would not have reopened the gate in the declining direction --
+it is simply not usable either way at its current single-source reliability.
+
+### 108.10 Standing mandate: no new licence-cleared numeric anchor found
+
+No new search beyond the targeted ones above was run this cycle on the
+free-tier-exhaustion question (JODI, UN Comtrade, Gulf customs, GASTAT,
+IEA, OPEC) -- that finding stands from the 74th cycle onward, most recently
+re-confirmed at the 92nd/93rd cycles, and is not re-asserted as newly found
+here. `straits.live` (108.7) was the one new candidate surfaced this cycle
+and it is resolved to REJECTED/moot on the grounds above.
+
+### 108.11 "Always show a current estimate" check
+
+Independently re-read `site/data/hormuz.json` directly this cycle: `for_date`
+**2026-12-09**, `point` **10.2**, `band_low` **9.1**, `band_high` **19.1**,
+`horizon_days` **70** of `max_horizon_days` **92**, `extrapolated: null`,
+`suppressed: false`, `band_gate.active: false`. **Current, non-blank, within
+the tested 92-day horizon, reflecting the 93rd cycle's reversion.** No
+category-1 finding this cycle.
+
+### 108.12 Required summary for this cycle's KR6 brief
+
+- **Current prediction and band:** point **10.2**, band **[9.1, 19.1]**
+  (one-sided again, band-gate off since the 93rd cycle), `for_date`
+  2026-12-09, horizon 70/92 days, not extrapolated -- confirmed live,
+  unchanged from the 93rd cycle's post-reversion reading (no new anchor
+  data this cycle).
+- **New signals logged this cycle:** `signal-log.md`'s 2026-12-11 section --
+  the ShipUniverse "339" lead (checked, held as unconfirmed, section 108.6);
+  `straits.live` evaluated and rejected as a candidate (108.7); routine
+  re-confirmations of EIA, OPEC, UKMTO/MARAD (deep retry fired), Lloyd's
+  List, MSCIO, IMF PortWatch (all unchanged).
+- **Latest validation error against official figures:** unchanged -- no new
+  EIA release this cycle; last scored error remains the 3Q26 re-anchor
+  reading (-38.5% vs. persistence's -46.2%), carried since the 81st cycle
+  (`okrs.md` G1).
+- **Latest tier-3 validation result:** IMF PortWatch -- unchanged since the
+  92nd cycle (still capped at 2026-12-06), still informational only, cannot
+  move the (currently inactive) gate.
+
+### 108.13 Net effect and carry-forward
+
+**Delivery type: (c) -- no new cleared input, no methodology change
+executed or recommended.** EIA, OPEC, Lloyd's List, MSCIO, and IMF
+PortWatch all independently re-confirmed unchanged by direct fetch; the
+scheduled UKMTO/MARAD deep retry fired on time (94th cycle) and additionally
+tried the PDF-products path, still both blocked; a new tier-2 lead
+(ShipUniverse's "339" claim) was found, checked against a second source and
+a different-metric cross-check, and correctly held at "lead, not fact"; a
+new site (`straits.live`) was evaluated and rejected as a usable input
+since its numbers trace to tier-3 PortWatch data; "always show a current
+estimate" checked clean. **No category-1, -3, or -4 issue found this
+cycle.**
+
+**Carry-forward priority order for the next cycle (95th):**
+
+1. **Re-check for a second source or a reachable primary confirming (or
+   contradicting) ShipUniverse's "339" 19-25 November UKMTO figure.** This
+   is the one open thread with real potential to matter -- if confirmed, it
+   would be the first fresh UKMTO-direction reading since 18 November.
+2. **Check for Lloyd's List's next edition (~17 December)** and whether the
+   16-22 November "preliminary" figures were revised.
+3. **Keep re-probing EIA/OPEC/IMF PortWatch directly every cycle.**
+4. **Next scheduled UKMTO/MARAD deep retry: ~99th cycle.**
+5. **4Q26 (~February 2027)** remains the next real scored test of the
+   estimator, the regime detector, and the back-test horizon.
