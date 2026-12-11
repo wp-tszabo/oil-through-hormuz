@@ -848,6 +848,28 @@ explicit recommendation.
 | n/a (EIA/OPEC/Lloyd's List/MSCIO re-confirmation) | EIA Global Energy Security Data Hormuz supplement re-fetched directly: 4Q26 occurs 0 times, 3Q26 occurs 21 times, release date still "November 16, 2026." Parent STEO's own next-release date ("January 12, 2027") checked separately, not conflated with the Hormuz supplement's schedule. OPEC MOMR still HTTP 403 (Cloudflare), 46th consecutive cycle. Lloyd's List Intelligence's blog index re-checked directly: still the 03 December Hormuz Brief, no new edition. MSCIO's Atalanta weekly-report folder re-checked directly: still the same `27_NOV-04_DEC.pdf` file, no new edition. | EIA, OPEC, Lloyd's List, MSCIO (all fetched/checked directly) | High (EIA, Lloyd's List, MSCIO: direct reads); N/A (OPEC: block confirmed) | Re-confirmed unchanged | No |
 | through 2026-12-06 (no new rows found this cycle) | IMF PortWatch's tier-3 feed re-queried directly: the 20 most recent rows (2026-11-17 through 2026-12-06) are byte-identical to the 92nd/93rd cycles' readings. No new rows past 2026-12-06 -- stall at this cap continues for a 3rd consecutive cycle. Direction remains rising, unchanged. Tier-3 only; cannot move the gate (currently inactive) or any published figure. | IMF PortWatch ArcGIS endpoint (queried directly) | N/A -- tier-3 validation use only, never published, never the anchor | Directly re-queried, byte-identical | No |
 
+## 2026-12-11 — Newsroom contribution (first source-registry build-out)
+
+Found while testing source access for `source-registry.md` (not a KR6 deep
+dive — these are leads surfaced incidentally, for Research to assess against
+the confirmation rule, not pre-judged here):
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| 9 December 2026 | The Peninsula (Qatar) reported Turkey's Foreign Ministry calling the targeting of the Qatari-flagged gas carrier "Umm Slal" a "hostile act." Headline only read; the vessel's location (in/near the Strait, or elsewhere in the Gulf) and what "targeting" means (attack, harassment, interception) were not given in the fetched content. | [The Peninsula, Qatar](https://thepeninsulaqatar.com/) (homepage headline, 9 Dec 2026; full article not yet opened) | Low — single outlet, headline-only, no incident detail read yet | Not confirmed; flagged as a lead only | No |
+| 8 December 2026 | US Treasury announced "Operation Economic Outcast Targets Major Oil Network" — a sanctions action; the headline names oil but not specifically Iran or Hormuz. MarineLink separately reported (same date window) new US sanctions "on a shipping network accused of carrying oil" tied to Iran. | [US Treasury press releases](https://home.treasury.gov/news/press-releases) (8 Dec 2026, headline only); [MarineLink, "Iranian Economy Suffers Further Under US Oil Sanctions"](https://www.marinelink.com/) (8 Dec 2026) | Medium — one primary official source (Treasury) plus one independent trade-press report of the same action, but the Treasury release itself has not yet been opened for the shipping-network's specifics | Two sources naming the same ~8 Dec action, from different angles; Research should open the Treasury release directly before treating this as confirmed | No |
+| 11 November 2026 | IMO Secretary-General "calls on States to enforce maritime rules in the Strait of Hormuz" (press briefing headline; substance of the call not read beyond the headline). | [IMO Media Centre](https://www.imo.org/en/MediaCentre/PressBriefings/Pages/Default.aspx) (11 Nov 2026) | Medium — primary official source, headline only | Not independently corroborated with a second source; the briefing itself should be opened before use beyond "IMO called for enforcement" | No |
+| 6 November 2026 | IMO press briefing refers to the loss of a seafarer "since onset of Strait of Hormuz conflict" (exact wording from the briefing's own list page; full briefing not opened). | [IMO Media Centre](https://www.imo.org/en/MediaCentre/PressBriefings/Pages/Default.aspx) (6 Nov 2026) | Medium — primary official source, headline-level only | Not independently corroborated; open the full briefing before citing specifics | No |
+
+None of these changed any published figure this cycle — they're handed to
+Research as leads with their links, per the newsroom brief's standing
+instruction ("Hand facts to Research... Research decides whether it meets
+the model's confirmation rule; the blog does not"). All four were found
+as a byproduct of testing source access, not from a dedicated signal sweep,
+so treat the "reliability"/"confirmation" columns above as provisional —
+Research should open each primary release/briefing directly before using
+or discarding.
+
 ## Net reading from this cycle's signals (2026-12-11)
 
 No tier-2 numeric transit signal moved the model this cycle. The one
