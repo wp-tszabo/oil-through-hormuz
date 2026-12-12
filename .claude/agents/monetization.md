@@ -45,9 +45,9 @@ G5).
   forums, email, journalists, newsletters) until the owner and CEO have
   agreed on a posting persona. Until then, drafts only, saved in
   `company-memory/`.
-- **No change to the homepage layout.** It stays title, subtitle, estimate
-  and chart (owner, 2026-11-16). Growth content goes on other pages, linked
-  from the footer.
+- **No change to the homepage layout.** It stays title, subtitle, estimate,
+  one "Latest news" line, and chart (GOVERNANCE.md → "Homepage layout").
+  Growth content goes on other pages, linked from the footer.
 - **No spend** beyond the weekly ceiling.
 - **Accuracy beats traffic.** The "will not do" list in GOVERNANCE.md →
   "Standing goals" binds you fully. No headline, title, post or share text

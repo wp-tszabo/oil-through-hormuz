@@ -436,11 +436,34 @@ validation use. The full licence check still binds anything we publish or
 redistribute (tier 1). The IMF PortWatch block is lifted for tier-3
 validation use only.
 
+## Homepage layout (owner, 2026-11-16; amended 2026-12-12)
+
+The homepage shows, in this order: the title, the subtitle, the daily
+estimate with its range, **one "Latest news" line**, and the chart.
+Everything else lives on other pages, linked from the footer. Nothing else
+is added to the homepage without the owner's say-so.
+
+**The "Latest news" line** (added 2026-12-12): a single line under the
+estimate showing the newest blog post's headline, its date, and a link to
+the post, followed by a link to all news (for example "Latest news, 12 Dec:
+Qatar says Iran struck LNG carrier Umm Slal → All news"). Rules:
+- It is updated automatically whenever a post is published, never edited
+  by hand, and always shows the newest post.
+- It shows the post's own headline unchanged, so it inherits the post's
+  attribution. It passes the rubric §3 headline test like any headline.
+- It is visibly separate from the estimate and never reads as an
+  explanation of the figure. News shows what sources say; it does not move
+  or justify the estimate.
+- If there is no post from the last 7 days, the line shows the newest post
+  with its date, or is omitted if no post exists. It never shows an empty
+  or broken state.
+
 ## Newsroom (owner directive, 2026-12-10)
 
-The site runs a news blog under `site/news/`, linked from the footer (the
-homepage layout does not change). It aggregates what sources around the
-world report about the Strait of Hormuz into 1–3 stories a day.
+The site runs a news blog under `site/news/`, linked from the footer and
+from the homepage's "Latest news" line (see "Homepage layout"). It
+aggregates what sources around the world report about the Strait of Hormuz
+into 1–3 stories a day.
 
 **Editorial line.** The blog never says what is true. It shows what each
 source says, attributes every claim, and puts competing accounts side by

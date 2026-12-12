@@ -43,6 +43,12 @@ jobs:
         # failure is the correct outcome; a quietly frozen date is not.
         run: python scripts/refresh_estimate.py
 
+      - name: Refresh the homepage "Latest news" line
+        # Safety net (GOVERNANCE.md -> "Homepage layout"): news-post PRs run
+        # this too, but re-running daily guarantees the line always shows the
+        # newest post. Idempotent: no change when nothing new was published.
+        run: python scripts/update_latest_news.py
+
       - name: Commit if anything changed
         id: commit
         run: |
