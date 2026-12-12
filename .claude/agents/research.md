@@ -127,8 +127,9 @@ It takes priority over the sourcing guidance above wherever they conflict.
   check above.
 - **Validate against anything reachable (tier 3, owner decision
   2026-11-16).** Any publicly reachable dataset may be used internally to
-  validate and improve the model, whatever its licence says, including IMF
-  PortWatch daily transit counts and AIS-derived figures. Score the model
+  validate and improve the model under the tier-3 rules in GOVERNANCE.md
+  (not the tier-1 republication check), including IMF PortWatch daily
+  transit counts and AIS-derived figures. Score the model
   against them and use what you learn to fix its structure or parameters.
   Never republish their numbers, never make them the anchor or the
   published figure, and never get around a paywall, login, CAPTCHA or bot

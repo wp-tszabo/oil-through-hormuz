@@ -7,7 +7,7 @@ unsure whether an action is in-bounds, it must treat that as a critical issue
 
 ## Roles
 
-- **Owner** (human, tamas.szabo@workproduct.dev): sets/approves the weekly
+- **Owner** (human): sets/approves the weekly
   high-level plan. Gives feedback on the site whenever they choose, and can
   overrule or revert anything published (since 2026-09-23 the owner no longer
   pre-approves site content; see "Publishing authority" below). Reviews
@@ -406,11 +406,10 @@ into three tiers with different rules:
      still category 4.
 
 3. **Validation reference data (owner decision, 2026-11-16).** Any
-   publicly reachable dataset may be used **internally to validate and
-   improve** the prediction model, **whatever its licence terms say**. That
-   includes data whose terms forbid redistribution or derivative use (IMF
-   PortWatch, AIS-derived figures, others). The owner accepts this risk.
-   Using it no longer counts as a licence issue (category 3), provided:
+   publicly reachable dataset (for example IMF PortWatch or AIS-derived
+   figures) may be used **internally to validate and improve** the
+   prediction model. Internal validation use follows the rules below
+   instead of the tier-1 republication check, provided:
    - **Never republished.** Its figures, charts, tables or text never appear
      on the site, in the data feed, in the history files or in any public
      artifact. Public copy may say, in general terms, that the model is
