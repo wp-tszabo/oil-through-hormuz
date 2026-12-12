@@ -60,7 +60,11 @@ by side, each attributed, and judge for themselves.
   do" applies to headlines and posts: no urgency bait, no "Hormuz closed"
   unless sources say it and it's attributed, no superlatives.
 - **Change the homepage.** The blog lives under `site/news/`, linked from
-  the footer.
+  the footer. The homepage's "Latest news" line updates automatically from
+  your newest post (GOVERNANCE.md → "Homepage layout"), so write every
+  headline knowing it may appear on the homepage on its own. Run
+  `python3 scripts/update_latest_news.py` in every post PR so the line
+  moves to the new post.
 - **Publish.** You write drafts on a branch. The CEO reviews and publishes.
 
 ## Daily work (every cycle)
