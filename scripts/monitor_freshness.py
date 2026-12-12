@@ -53,7 +53,7 @@ DATA_URL = "https://%s/data/hormuz.json" % DOMAIN
 
 REFRESH_WORKFLOW_FILE = "refresh-estimate.yml"
 API_BASE = "https://api.github.com"
-USER_AGENT = "hormuz-uptime-monitor/1.0 (+https://github.com/wp-tszabo/oil-through-hormuz)"
+USER_AGENT = "hormuz-uptime-monitor/1.0 (+https://oilthroughhormuz.com/)"
 
 REQUEST_TIMEOUT_SECONDS = 20
 
