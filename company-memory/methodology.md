@@ -11940,3 +11940,212 @@ cycle.**
 4. **Next scheduled UKMTO/MARAD deep retry: ~99th cycle.**
 5. **4Q26 (~February 2027)** remains the next real scored test of the
    estimator, the regime detector, and the back-test horizon.
+
+## 109. 95th-cycle KR6 brief (2026-12-12): band-gate independently re-confirmed OFF (no trigger) against today's date; EIA/OPEC/UKMTO-MARAD/IMF PortWatch/MSCIO all independently re-confirmed unchanged by direct fetch; one new material finding (Lloyd's List has paused its Hormuz Brief series for the holidays, no ~17 December edition coming); a confirmed multi-source incident drumbeat (Umm Slal LNG carrier, four UAE-area UKMTO incidents, JMIC Gulf-of-Oman threat raise) logged but does not move the model; no methodology change (type (c))
+
+### 109.1 Band-gate v2 status: independently re-run against today's date, confirmed inactive, no trigger
+
+Read `company-memory/signal-state.json` directly: `gate_active: false`,
+`direction: "none"`, `trigger_date: null`, `reversion_threshold_days: 21`,
+`corroboration_opposite_direction: false` — unchanged since the 93rd
+cycle's reversion. Rather than assume this still holds, imported
+`scripts/refresh_estimate.py`'s actual `reversion_conditions_met()` and ran
+it directly against the live file for today, 2026-12-12:
+`(stale_days=None, threshold_met=False, corroboration_met=False,
+both_met=False)` — `trigger_date` is null, so the function fails safe to
+"not eligible" per its own documented design, not toward eligibility.
+Live `site/data/hormuz.json` confirmed matching: band [9.1, 19.1],
+one-sided. **No gate action this cycle; nothing to re-trigger it either
+direction.**
+
+### 109.2 EIA Global Energy Security Data: re-fetched directly, unchanged
+
+Direct `curl` on the Hormuz supplement page: `4Q26` occurs 0 times, `3Q26`
+occurs 21 times, `Release Date: November 16, 2026` present verbatim. No
+4Q26 release yet. GPCI's underlying STEO input unchanged since the CEO's
+manual refresh at the 92nd cycle (`last_historical_month: "202611"`); next
+STEO release remains January 12, 2027, kept distinct from the Hormuz
+supplement's own (undated) schedule per the standing trap warning.
+
+### 109.3 OPEC MOMR: re-confirmed still blocked, 47th consecutive cycle
+
+Direct `curl -sD-` on the MOMR publications page: `HTTP/2 403`, Cloudflare,
+unchanged.
+
+### 109.4 UKMTO/MARAD: ordinary reachability check, both still blocked (deep retry not due this cycle)
+
+Per the ~every-5th-cycle cadence (last deep retry fired the 94th cycle,
+next due ~99th), this cycle gets the ordinary check only. `curl -sD-` on
+`ukmto.org/`, `ukmto.org/indian-ocean/ukmto-warnings`,
+`maritime.dot.gov/content/maritime-advisories`, and
+`maritime.dot.gov/content/msci-advisories`: all four still `HTTP 403`
+(Cloudflare on `ukmto.org`, Akamai on `maritime.dot.gov`), same signatures
+as every check since the 77th cycle. No newer UKMTO/MARAD reading found or
+reachable.
+
+### 109.5 IMF PortWatch tier-3: re-queried directly, unchanged — stall at the 2026-12-06 cap continues for a 4th consecutive cycle
+
+Re-ran the documented ArcGIS query. The 20 most recent rows (2026-11-17
+through 2026-12-06) are byte-identical to the 92nd/93rd/94th cycles'
+readings (11-30=7, 12-01=1, 12-02=1, 12-03=6, 12-04=0, 12-05=2, 12-06=2, no
+rows past 12-06). Direction remains rising relative to the prior stalled
+window, unchanged. Tier-3 only; never republished, never the anchor;
+cannot move the (currently inactive) gate.
+
+### 109.6 Lloyd's List: re-read in full this cycle (not just the blog index) — new finding, the series is paused for the holidays
+
+The blog index still shows "Strait of Hormuz Brief: 03 December, 2026" as
+the newest edition, as in every recent cycle. This cycle the brief's own
+page was fetched and read in full rather than just indexed, and it states
+explicitly: **"The Maritime Intelligence Unit is pausing research over the
+holiday period. The Strait of Hormuz and Red Sea Briefs will return in the
+new year."** This resolves the 94th cycle's carry-forward item ("check for
+the ~17 December edition") negatively: **there will be no ~17 December
+edition; the series is paused with no stated return date beyond "the new
+year."** The brief's last (preliminary) figures are unrevised: 113 total
+transits 16-22 Nov (up from 100), eastbound 61 (up from 50), westbound 52
+(up from 50), tanker/gas-carrier transits 75 (up from 69), non-Iranian-
+nexus bulker transits ≥91 over 26 Oct-22 Nov (up from 74 over the
+preceding four weeks).
+
+**Why this matters, and why it doesn't move anything today.** The gate is
+currently off and has no active trigger, so this changes nothing about
+today's published figure. It is logged because Lloyd's List was the
+*specific* corroborating source the 87th cycle's bounded reversion rule
+(section 99.13) used for its condition 2, and would presumably be reached
+for again if a new UKMTO-direction trigger ever fires before "the new
+year." Research flags this now as a standing dependency gap for whoever
+re-evaluates a future trigger in the next several weeks: the usual
+corroboration source will not have a fresh reading, and an alternative
+corroboration source (or a decision to treat an un-corroborated trigger
+differently) would need to be identified at that time, not assumed away.
+This is a note for the record, not a methodology recommendation — there is
+no live trigger to corroborate right now.
+
+### 109.7 MSCIO: re-checked directly, no new edition
+
+Atalanta weekly-report folder listed directly: newest file still
+`MSCIO_ATALANTA_WEEKLY_REPORT_27_NOV-04_DEC.pdf`, unchanged.
+
+### 109.8 Confirmed tier-2 incident drumbeat this cycle: Umm Slal LNG carrier (7 Dec), four more UAE-area UKMTO incidents (4-6 Dec), JMIC raises the Gulf of Oman's threat level — logged, none move the model
+
+Full detail and sourcing in `signal-log.md`'s 2026-12-12 entries. Summary:
+
+- **Umm Slal** (Qatari LNG carrier, Nakilat): struck by an unidentified
+  projectile ~9nm NE of Khasab on 7 December (~16:32 UTC per UKMTO),
+  outbound through the Strait, caught fire, crew safe. This **resolves**
+  (does not correct) the 94th cycle's Newsroom-sourced lead: both Qatar's
+  and Turkey's Foreign Ministries issued genuine, independent "hostile
+  act" statements — the 94th cycle's Peninsula-sourced headline read only
+  the Turkey side and was accurate as far as it went, just incomplete.
+- Four further UKMTO-attributed incidents off the UAE (Fujairah x3, Dibba),
+  4-6 December, crew injuries but no reported fatalities or vessel losses.
+- Iran's IRGC navy claimed (via IRNA, 5 Dec) five further tankers caught
+  fire in the eastern Strait — **unconfirmed**, same unverified-claim
+  pattern as every prior IRGC statement logged since mid-November; the
+  reporting outlet itself does not independently verify it or link it to
+  the four UKMTO incidents above.
+- JMIC raised its threat assessment for the **Gulf of Oman** (adjacent to,
+  but geographically distinct from, the Strait of Hormuz itself) from
+  "moderate" to "substantial," citing six vessel attacks there over the
+  preceding two weeks. The Strait's own JMIC rating is unaffected in the
+  material read (still SEVERE, unchanged).
+- Context only, no model relevance: Fujairah anchorage count (different
+  scope/metric than the mid-November multi-anchorage figures, flagged
+  rather than compared); ~50 vessels estimated carrying LNG through
+  Hormuz; Qatar's LNG exports at ~2/3 of pre-war levels (Qatar is already
+  excluded from GPCI's crude-only construction); Brent near $90/bbl.
+
+**None of this moves the regime classification** (still
+`disrupted`/`local`, `regime_qoq_pct` 78.4%, unchanged) **or any numeric
+model input.** It is consistent with, not a change to, the standing
+SEVERE/disrupted baseline that has held since mid-year. Per the standing
+mandate's "event signals for the regime detector" direction, JMIC's
+Gulf-of-Oman-specific escalation is the kind of official notice that could
+eventually feed a finer-grained event signal — but it is a regionally
+adjacent, not Strait-of-Hormuz, rating change, and one data point is not
+enough to design or back-test a new detector input against. Noted as a
+candidate to keep watching, not acted on this cycle.
+
+### 109.9 ShipUniverse's "339" claim: re-checked, still unconfirmed
+
+A fresh, differently-worded search this cycle again found no second
+outlet citing matching figures for a 19-25 November UKMTO reading of 339
+transits, and UKMTO's own product remains unreachable. Held at "lead, not
+fact," unchanged from the 94th cycle.
+
+### 109.10 Standing mandate: no new licence-cleared numeric anchor found
+
+No new search beyond the targeted checks above was run this cycle on the
+free-tier-exhaustion question; that finding stands, most recently
+re-confirmed at the 92nd-94th cycles.
+
+### 109.11 "Always show a current estimate" check
+
+`site/data/hormuz.json` read directly: `for_date` **2026-12-10**, `point`
+**10.2**, `band_low` **9.1**, `band_high` **19.1**, `horizon_days` **71**
+of `max_horizon_days` **92**, `extrapolated: null`, `suppressed: false`,
+band-gate off. Current, non-blank, within the tested 92-day horizon, not
+extrapolated. This matches the CEO's own opening-check finding this cycle
+(logged in `decisions-log.md` 2026-12-12) that a transient GitHub Pages
+deploy failure from the 2026-12-11 refresh was found and fixed before
+other cycle work — the live site is confirmed current post-fix. No
+category-1 finding from Research's own independent re-check.
+
+### 109.12 Required summary for this cycle's KR6 brief
+
+- **Current prediction and band:** point **10.2**, band **[9.1, 19.1]**
+  (one-sided, band-gate off), `for_date` 2026-12-10, horizon 71/92 days,
+  not extrapolated — confirmed live, unchanged from the 93rd cycle's
+  post-reversion reading (no new anchor data this cycle).
+- **New signals logged this cycle:** `signal-log.md`'s 2026-12-12 section —
+  Lloyd's List's holiday pause (109.6, the one genuinely new structural
+  finding); the confirmed Umm Slal/UAE-incidents/JMIC drumbeat (109.8);
+  routine re-confirmations of EIA, OPEC, UKMTO/MARAD, MSCIO, IMF PortWatch
+  (all unchanged); ShipUniverse's "339" claim re-checked, still
+  unconfirmed.
+- **Latest validation error against official figures:** unchanged — no new
+  EIA release this cycle; last scored error remains the 3Q26 re-anchor
+  reading (-38.5% vs. persistence's -46.2%), carried since the 81st cycle
+  (`okrs.md` G1).
+- **Latest tier-3 validation result:** IMF PortWatch — unchanged since the
+  92nd cycle (still capped at 2026-12-06, 4th consecutive cycle at this
+  cap), still informational only, cannot move the (currently inactive)
+  gate.
+
+### 109.13 Net effect, recommendation, and carry-forward
+
+**Delivery type: (c) — no new cleared input, no methodology change
+executed or recommended.** EIA, OPEC, UKMTO/MARAD (ordinary check), IMF
+PortWatch, Lloyd's List and MSCIO were all independently re-confirmed by
+direct fetch; the band-gate was independently re-run against today's date
+and confirmed inactive with no trigger; a confirmed multi-source tier-2
+incident drumbeat was logged and correctly assessed as not moving the
+regime classification or any numeric input; one structural finding
+(Lloyd's List's holiday pause) is logged as a forward-looking dependency
+note, not a reason to act today. **No category-1, -3, or -4 issue found
+this cycle.**
+
+**Recommendation: no model action this cycle.** The evidence that would
+change this is specific and named: (1) a reachable UKMTO/MARAD primary
+reading (next deep retry due ~99th cycle, or sooner if either origin's
+block lifts on an ordinary check); (2) a second source confirming or
+killing ShipUniverse's "339" claim; (3) any new free, licence-cleared
+numeric anchor at better-than-quarterly cadence (standing search, still
+exhausted); (4) EIA's 4Q26 release (not yet due). None of these moved this
+cycle.
+
+**Carry-forward priority order for the next cycle (96th):**
+
+1. Keep checking for a second source or reachable primary confirming (or
+   killing) ShipUniverse's "339" claim.
+2. Note, for whoever evaluates it, that Lloyd's List will not publish
+   again until "the new year" — a future band-gate trigger will need a
+   different or no corroboration source until then.
+3. Continue re-probing EIA/OPEC/IMF PortWatch/UKMTO/MARAD directly every
+   cycle; next scheduled UKMTO/MARAD deep retry ~99th cycle.
+4. Watch whether JMIC's Gulf-of-Oman-specific threat escalation develops
+   into a repeatable, Strait-relevant event signal, or stays a one-off
+   regional note.
+5. 4Q26 (~February 2027) remains the next real scored test of the
+   estimator, the regime detector, and the back-test horizon.
