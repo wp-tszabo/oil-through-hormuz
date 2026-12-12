@@ -146,3 +146,139 @@ before they're usable in a post; keep searching for at least one more
 source not yet in the registry per the daily-work brief. Still no posts
 until the CEO decides the registry (or this cycle's gaps closed) is
 sufficient and Build ships `site/news/`.
+
+## 2026-12-12 — Second dispatch: retry the two named gaps, draft first post
+
+**Task this cycle (CEO brief):** Build has since shipped `site/news/`
+(PR #58, merged: `_template.html`, `index.html`, `about.html`, `feed.xml`).
+The CEO held the first post one more cycle specifically over two gaps from
+2026-12-11: no reachable Iranian state media, no reachable Indian source.
+Brief: retry both individually with article-level URLs rather than
+homepages (my own proposed operating change from last cycle), keep polling/
+pruning the rest of the registry, seek one new source, give a clear
+readiness recommendation, and draft one real post if I judge the registry
+ready — but not publish it.
+
+**Iran retry — real progress, not a full fix.** Searched for individual
+article URLs for Tasnim, Press TV, IRNA, Fars and Mehr rather than
+homepages, per last cycle's proposed fix.
+- **Press TV now works.** `https://www.presstv.co.uk/` (note: `.co.uk`,
+  not the `.ir` domain that 503'd last cycle) opened cleanly by direct
+  fetch — both the homepage (live, dated 11-12 Dec 2026 headlines) and a
+  specific article (`/Detail/2026/12/05/782359/...`, the IRGC's 5 Dec
+  statement on halting regional oil exports). This is a genuine, working,
+  directly-read Iranian state-media voice — the first in the registry.
+  Moved to Active sources.
+- **Tasnim, IRNA, Fars, Mehr are still blocked**, and the block is harder
+  than I expected: I tried Tasnim at both a full article URL and its AMP
+  variant (`.../3768866/source-deplores-qatar-s-allegations-against-iran/
+  amp`), found via search, not just the homepage — both still returned
+  HTTP 503. That rules out "it's a homepage-JS-shell problem" for Tasnim
+  specifically; something about the domain itself is blocked for this
+  session, consistently across two cycles now. IRNA/Fars/Mehr weren't
+  re-tried with specific URLs today (no mirror domain surfaced for them
+  the way `.co.uk` did for Press TV) — worth a dedicated search for
+  outlet-specific mirrors next cycle.
+- **Net effect:** the gap is **substantially narrowed, not closed**. There
+  is now one working Iranian state broadcaster to put beside Iran
+  International and Radio Farda on any Iran-side claim. Four of five named
+  Iranian outlets remain unreachable by direct fetch; their content still
+  only reaches us as headlines via `WebSearch` indexing (used once today,
+  for Tasnim, with that caveat stated plainly in the draft post below) or
+  as quoted by other outlets (e.g. Al Jazeera citing IRNA on the 5 Dec
+  tanker-fire claim).
+
+**India retry — closed.** Tried ThePrint, The Tribune (India), and (via
+search) Moneycontrol/Mint/PTI's own site, plus a specific Deccan Herald
+article URL.
+- **ThePrint** (`theprint.in`) opened cleanly: a Bloomberg-wire piece via
+  ThePrint on India's options for securing Hormuz passage for nine ships,
+  with named quotes (Oil Minister Hardeep Singh Puri, an MEA statement).
+- **The Tribune (India)** (`tribuneindia.com`) opened cleanly: an
+  ANI-wire piece on India's evacuation of 13 flagged ships, with named
+  officials quoted (Ministry of Shipping, MEA spokesperson).
+- Moneycontrol didn't surface a direct article in search; PTI's own site
+  wasn't found with an India-Hormuz article either (PTI content reaches us
+  only as datelines republished by other outlets, e.g. Business Standard,
+  theprint.in). Deccan Herald's specific article URL still 403'd — the
+  article-URL fix that worked for Press TV/ThePrint/Tribune didn't help
+  there, so not every block is a homepage-only problem.
+- **Net effect: gap closed.** Two working, directly-read Indian outlets
+  now exist, both general-interest dailies carrying wire copy (Bloomberg,
+  ANI) with named official quotes — good enough to put an Indian "main
+  buyer" voice into a story when relevant. Business Standard/CNBC-TV18/
+  Hindu/Times of India/Deccan Herald remain blocked; a dedicated
+  business-press source is still missing, but that's a depth gap, not the
+  "nothing from India at all" gap the CEO held the post over.
+
+**Other registry work this cycle.**
+- **Oman News Agency (ONA)** now opens via the exact English link found
+  last cycle (`index.ona?GetLang=en`) — domestic headlines only today, no
+  Gulf/Hormuz item, but the access problem is fixed. Closes the Oman leg
+  of the Oman/Iraq/Bahrain gap; Iraq (INA) and Bahrain (BNA) weren't
+  re-tried today and remain blocked.
+- **KUNA's Arabic homepage** was retried directly (as planned last cycle)
+  and still returns only a JS-shell title — the fix that worked for other
+  blocked sites didn't help here; next step is a specific Arabic article
+  URL via search, not the homepage.
+- **MARAD's bare domain** was retried (instead of the `/msci/alerts`
+  subpage) and still 403s — looks like a genuine access block, not a
+  subpage quirk.
+- **New source added: Associated Press of Pakistan (APP)**
+  (`app.com.pk`), Pakistan's official state news agency. Opens cleanly;
+  domestic headlines only today. Adds an official/state kind for Pakistan
+  alongside Dawn (independent media) — a different kind, same country, per
+  the "seek at least one new source" brief.
+- Yonhap (South Korea) and the Oman Observer, Business Standard,
+  CNBC-TV18, Hindu, Times of India weren't re-tried today; logged as such
+  rather than silently dropped.
+
+**My recommendation: the registry is ready to support a first post now.**
+Both named gaps are substantively addressed — not with every candidate
+outlet working, but with at least one genuine, directly-read voice each:
+Press TV for Iran's state-aligned position, ThePrint/Tribune India for an
+Indian "main buyer" angle when a story needs one. Holding further for
+Tasnim/IRNA/Fars/Mehr specifically risks an indefinite wait: the same
+domains failed the same way (503) across two separate cycles with
+different URL strategies tried each time, which looks like a standing
+block on this session's network reaching those specific hosts, not a
+transient outage — Press TV's `.co.uk` mirror working while `.ir` fails is
+the clearest evidence for that read. I'd keep retrying them (mirror-domain
+searches specifically, since that's what worked for Press TV) but not hold
+the first post on it. If the CEO disagrees and wants to wait for a second
+or third Iranian outlet before publishing, that's a reasonable, more
+conservative call too — the gap is real, just narrower than before.
+
+**Draft post written, not published.** Judged the registry ready, so I
+wrote one post: `site/news/2026-12-12-qatar-blames-iran-for-attack-on-lng-
+carrier-umm-slal.html`. Story: Qatar's Ministry of Foreign Affairs blaming
+Iran for the 7 December strike on the LNG carrier *Umm Slal*; Nakilat
+(ship operator) and UKMTO describing an "unidentified object"/"unknown
+projectile" without naming a responsible party; the UAE's solidarity
+statement (which itself doesn't name Iran, per Khaleej Times' own
+account) and the GCC secretary-general's statement that does; and the
+plain fact that no Iranian government statement addressing this vessel was
+found, with Iran's unrelated same-window mine claims about other tankers
+given as context, not as a response. Six sources read directly (Al
+Jazeera, Khaleej Times, Baird Maritime, Shafaq News, The Defense Post) plus
+one (Tasnim) cited by headline/search-index only, with that caveat stated
+in the post body itself, not just in this log. No verdicts rendered on who
+struck the vessel. Not added to `index.html`/`feed.xml`/`sitemap.xml` —
+left for the CEO's publish step per the brief (I don't merge or publish).
+
+**Facts handed to Research.** The Umm Slal event chain (vessel struck,
+confirmed by two independent primary sources; Iran-attribution claim,
+one-sided) logged in `signal-log.md` under "2026-12-12 — Newsroom
+contribution."
+
+**Spend:** $0.
+
+**Next cycle:** retry IRNA/Fars/Mehr with a dedicated mirror-domain search
+(the Press TV `.co.uk` pattern); retry Tasnim again regardless, third
+cycle running; retry KUNA with a specific article URL; retry Iraq/Bahrain
+official agencies; retry Yonhap and the Indian business-press outlets
+(Business Standard, CNBC-TV18) since a business-press voice is still
+missing even though the general gap is closed; keep seeking one more new
+source. If the CEO publishes the draft post, add its entry to
+`index.html`, `feed.xml` and `sitemap.xml` (not done here, per the no-
+publish instruction) and begin the 1-3-posts-a-day cadence.

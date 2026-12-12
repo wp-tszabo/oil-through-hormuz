@@ -926,3 +926,19 @@ consistent with, not changing, the standing SEVERE/`disrupted`/`local`
 baseline. Iran's IRGC "five tankers" claim (5 Dec) and ShipUniverse's "339"
 claim (19-25 Nov) both remain unconfirmed by a second source and correctly
 held as leads. See `methodology.md` section 109 for the full KR6 brief.
+
+## 2026-12-12 — Newsroom contribution (second dispatch)
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| 7 December 2026, 16:32 UTC | LNG carrier *Umm Slal* (Qatari, Nakilat-operated) struck by an unidentified object/projectile ~9nm northeast of Khasab, Oman, while outbound through the Strait; fire not fully contained per UKMTO's initial advisory; no crew injuries. | [Nakilat statement, via Baird Maritime](https://www.bairdmaritime.com/security/incidents/umm-slal-lng-carrier-struck) (9 Dec 2026); [UKMTO, via Baird Maritime](https://www.bairdmaritime.com/security/incidents/umm-slal-lng-carrier-struck) (advisory referenced same date) | Medium-high — two independent primary sources (the vessel operator and the maritime authority) agree the vessel was struck by an object of undetermined origin; neither names a responsible party | Two independent primary sources confirm the event occurred; the cause/attribution (Iran) is Qatar's government characterization only, not independently confirmed by either primary source | No — event occurrence may meet the bar, but Research should assess for itself; attribution to Iran does not meet it |
+| 8-9 December 2026 | Qatar's Ministry of Foreign Affairs publicly attributed the Umm Slal strike to Iran, calling it a "hostile act"; GCC Secretary-General Jasem Albudaiwi also blamed Iran and called for UN Security Council action; UAE issued a solidarity statement that, per Khaleej Times' own account, did not itself name Iran in its quoted language. No Iranian government statement addressing the Umm Slal specifically was found by any outlet reviewed. | [Al Jazeera](https://www.aljazeera.com/news/2026/12/8/qatar-strongly-condemns-irans-attacks-on-gas-carrier-umm) (8 Dec); [Khaleej Times](https://www.khaleejtimes.com/uae/uae-condemns-iranian-attack-qatari-lng-tanker-hormuz) (8 Dec); [Baird Maritime](https://www.bairdmaritime.com/security/incidents/umm-slal-lng-carrier-struck) (9 Dec) | Medium — official government statements, each independently reported by at least one outlet that read the statement directly | Attribution claim is one-sided (Qatar/GCC only); explicitly a disputed political claim, not a confirmed fact — logged as a lead for the record, not for the model | No |
+
+This is the same incident flagged as a headline-only lead in the 2026-12-11
+entry (The Peninsula, Qatar/Turkey item) — now followed through with the
+full event chain across five independently-read outlets. Used as the basis
+for this cycle's draft blog post (`site/news/2026-12-12-qatar-blames-iran-
+for-attack-on-lng-carrier-umm-slal.html`), which attributes every claim
+above to its source and states plainly that no Iranian reply addressing the
+vessel was found. Research's call whether the vessel-strike occurrence
+(not the attribution) is model-relevant.
