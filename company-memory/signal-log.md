@@ -976,3 +976,24 @@ UANI and one Al-Ahram article URL were also checked and found blocked. Two
 older Gulf News articles were read directly but add nothing newer than the
 existing 18 November UKMTO reading. See `methodology.md` section 110 for the
 full KR6 brief.
+
+## 2026-12-13 — Newsroom contribution (third dispatch)
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| 8 December 2026 | US Treasury's "Operation Economic Outcast Targets Major Oil Network" release states Iran has loaded no crude onto vessels under the sanctions campaign and sold off what remained on the water, while the same release names a vessel (the *Hao Fan*) it says recently loaded over 300,000 barrels of Iranian crude from another sanctioned tanker (the *Olym*) — an internal tension in Treasury's own account, reported as such here, not resolved. | [US Treasury press release](https://home.treasury.gov/news/press-releases/sb0706/) (read directly, 8 Dec 2026) | High for the release's own text (primary government document, read directly); the "no loadings" and "one vessel still loading" claims are both Treasury's own, not cross-checked against each other by Treasury or any outlet reviewed | Primary document read directly; its two claims are not reconciled by the document itself | No — official claim, not independently verified; Research's call whether/how to treat |
+| 9 December 2026 | US Secretary of State Rubio said "Iran can get none of their energy to market" at what was reported as his final press conference of the year; Iran's acting petroleum minister Hamid Bovard rejected US sanctions claims the same day in a post on X, calling them a "bluster competition" and "fantasies." | [Asianet News (India), citing ANI](https://newsable.asianetnews.com/world/iran-minister-hits-back-after-us-imposes-fresh-oil-trade-sanctions-articleshow-8odgli7) (10 Dec 2026) | Medium — both quotes reported via one wire-sourced outlet; each side's own statement, not independently verified figures | One-sided claims from each government, directly opposed; neither verified | No |
+| 9 December 2026 (for the 1st week of December) | Goldman Sachs estimated average Persian Gulf oil exports at 25.2 million b/d for the first week of December (up from 20.4 million b/d in November), described as close to 2025 levels; separately, the AIS-based tracker Hormuz Now counted only 21 tanker crossings of the Strait itself over the 7 days to 9 December, and Windward recorded 12 tankers crossing on a single day with all 10 outbound vessels "dark" (transponders off). Both trackers state they cannot see dark-mode vessels. | [Oilprice.com (Irina Slav), citing Reuters/Goldman](https://oilprice.com/Latest-Energy-News/World-News/Goldman-Sachs-Sees-Gulf-Oil-Exports-Recovering-Despite-Tanker-Attacks.html) (9 Dec 2026) | Medium — Goldman's figure is a bank estimate, not a measurement; Hormuz Now/Windward are AIS-based trackers with an acknowledged dark-fleet blind spot; none of the three is reconciled against the others in any source reviewed | Three different methodologies, not mutually confirming or mutually exclusive; logged as a live disagreement, not a fact to resolve | No — Research's call whether any of the three figures/methodologies is usable as a tier-2/tier-3 input |
+
+Used as the basis for this cycle's draft blog post
+(`site/news/2026-12-13-us-treasury-iran-oil-exports-dispute.html`), which
+attributes every claim above to its source, states the Treasury release's
+internal tension plainly rather than resolving it, and does not pick
+between Goldman's export estimate and the trackers' crossing counts.
+Research's call whether any of these — the Treasury loading claim, the
+Goldman export estimate, or the Hormuz Now/Windward crossing counts — meets
+the model's confirmation rule as a tier-2 or tier-3 input. Separately, an
+extensive search for any Iranian-government or UKMTO/Nakilat follow-up to
+the 7 December *Umm Slal* strike (logged 2026-12-12) found nothing dated
+after 9 December; that story is not updated this cycle, and the gap is
+stated as such in `newsroom-log.md`, not padded.

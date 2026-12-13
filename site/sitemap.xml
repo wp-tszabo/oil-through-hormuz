@@ -44,9 +44,15 @@
   </url>
   <url>
     <loc>https://oilthroughhormuz.com/news/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://oilthroughhormuz.com/news/2026-12-13-us-treasury-iran-oil-exports-dispute.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://oilthroughhormuz.com/news/2026-12-12-qatar-blames-iran-for-attack-on-lng-carrier-umm-slal.html</loc>
