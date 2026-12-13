@@ -282,3 +282,123 @@ missing even though the general gap is closed; keep seeking one more new
 source. If the CEO publishes the draft post, add its entry to
 `index.html`, `feed.xml` and `sitemap.xml` (not done here, per the no-
 publish instruction) and begin the 1-3-posts-a-day cadence.
+
+## 2026-12-13 — Third dispatch: Umm Slal follow-up check, registry retries, second post
+
+**Task this cycle (CEO brief):** the Umm Slal post went live 2026-12-12
+(PR #60). Brief: check whether that story has developed (Iranian
+government response, UKMTO/Nakilat follow-up); retry the Tasnim/IRNA/
+Fars/Mehr block (3rd cycle), KUNA via a real article URL, Iraq/Bahrain,
+Yonhap and Indian business press; seek at least one more new source;
+decide whether a second post is warranted.
+
+**Umm Slal follow-up: nothing new found, after a genuinely extensive
+search.** Searched for Iranian government statements, UKMTO/Nakilat
+updates, and any outlet's coverage dated after 9 December specifically
+addressing the vessel. Two things worth recording so the next cycle
+doesn't re-tread this:
+- A search for "Baghaei Umm Slal" surfaced an Iranian Foreign Ministry
+  statement (`en.mfa.gov.ir/portal/NewsView/790842`) rejecting a Qatari
+  allegation over a vessel of a near-identical name ("Umm Al Salal") —
+  but cross-checking the article ID and content confirms this is a
+  **different, earlier incident from July 2026**, not a response to the
+  7 December strike. Flagging this explicitly because it would be an easy
+  date-conflation error: this conflict has produced several near-identical
+  "tanker hit a mine"/"Qatar accuses Iran" cycles over the year, and
+  search indexes don't reliably surface the right one by date.
+- The `en.mfa.gov.ir` page itself 503'd on direct fetch both times tried
+  today — worth adding to the Candidates table as a possible new route to
+  Iran's actual Foreign Ministry (distinct from state media) once/if it
+  opens.
+- No UKMTO, Nakilat, CENTCOM or outlet coverage dated after 2026-12-09 on
+  this specific vessel was found. The story stands as published.
+
+**Registry retries (full detail in `source-registry.md`):**
+- **Tasnim/IRNA/Fars/Mehr — still blocked, third cycle running for
+  Tasnim/the pattern generally.** Tasnim 503'd again on the same AMP URL
+  (three consecutive cycles, identical failure — now logged as a standing
+  block, not retried with new URL strategies every cycle). IRNA's English
+  subdomain (`en.irna.ir`) 503'd. Mehr's own documented English address
+  (`en.mehrnews.com`) 503'd. Fars's mirror domain (`english.farsnews.ir`,
+  following the Press TV `.co.uk` pattern) failed outright DNS resolution
+  — a different failure mode worth one more try on the bare `farsnews.ir`
+  domain next cycle before giving up on a Fars mirror. Press TV remains
+  the only directly-readable Iranian state-media voice after three
+  cycles of effort on the other four.
+- **KUNA — still blocked**, and today's attempt was weaker evidence than
+  it should have been: no real KUNA article URL surfaced via search, so I
+  tried a guessed article-ID URL rather than a found one; it still came
+  back as a JS-shell title only, but this isn't a clean test of the
+  "specific real URL" fix that worked for Press TV/ThePrint. Next cycle
+  should search for an actual KUNA article URL first.
+- **Iraq (INA) and Bahrain (BNA) — retried, both still HTTP 403.** No
+  mirror domain found for either via search.
+- **Yonhap — retried, still an outright fetch failure** (not a 403),
+  consistent with a standing bot block rather than a transient outage.
+- **Business Standard — retried with a specific article URL** (not the
+  blocked `/topic/` page), following the Press TV/ThePrint pattern.
+  **Still HTTP 403** — the article-URL fix doesn't work for every blocked
+  site (Deccan Herald was the first exception found; Business Standard is
+  the second).
+- **CNBC-TV18 — retried a specific section URL, still an outright fetch
+  failure.**
+
+**New sources found and added (two, not one, per the daily mandate):**
+- **The Korea Times** (`koreatimes.co.kr`) — South Korea, independent
+  media. Opens cleanly by direct fetch; read a full March 2026 article
+  with named Korea-specific import figures (Saudi 33.6%/UAE 11.4%/Iraq
+  10.4%/Kuwait 8.5% of crude imports; 208 days of strategic crude
+  reserves). A second working Korean voice alongside Korea Herald, found
+  because Yonhap stayed blocked and the brief asked for an alternative.
+- **Kuwait Times** (`kuwaittimes.com`) — Kuwait, independent media.
+  Opens cleanly; mostly domestic headlines at check time (~11-12 Dec
+  2026), one wire item on global oil demand mentioning "the US war
+  against Iran." **First working Kuwait-specific source of any kind** —
+  KUNA, Kuwait's official agency, remains blocked, so until today Kuwait
+  had no voice in the registry at all despite being one of the seven Gulf
+  producers named in the standing coverage goal.
+
+**Second post drafted: the US/Iran dispute over Iran's oil-export
+figures.** Not a continuation of Umm Slal (nothing new there) — a
+separate, well-dated story found while polling the registry. The US
+Treasury's 8 December release ("Operation Economic Outcast Targets Major
+Oil Network") quotes Secretary Bessent saying Iran's "shadow fleet" is
+"decimated" and that Iran has loaded no oil under the sanctions campaign
+— while the same release names a vessel it says recently loaded Iranian
+crude from another sanctioned tanker, a tension in Treasury's own account
+reported as such, not resolved. Secretary of State Rubio, at a 9 December
+briefing (reported by Asianet News/ANI), said "Iran can get none of their
+energy to market." Iran's acting petroleum minister, Hamid Bovard, called
+this a "bluster competition" and "fantasies" in a 9 December X post
+(reported by the same Asianet/ANI item — cited because an official's own
+account, carried by a dated secondary report, per the registry's X
+policy). A second, distinct thread in the same post: Goldman Sachs
+(reported by Reuters/Oilprice, 9 Dec) put Gulf-wide oil exports at 25.2
+million b/d for the first week of December — near 2025 levels — while two
+AIS-based trackers (Hormuz Now, Windward) counted far fewer visible
+tanker crossings of the strait itself over the same window, with both
+trackers noting they can't see "dark" (transponder-off) vessels. No
+verdict rendered on any of these competing figures; the post states
+plainly that none was independently verified in sources reviewed.
+Written as `site/news/2026-12-13-us-treasury-iran-oil-exports-dispute.html`,
+not wired into `index.html`/`feed.xml`/`sitemap.xml`/the homepage line,
+per the standing draft-only instruction.
+
+**Facts handed to Research.** The Treasury's loading/sanctions claims,
+the Goldman Gulf-export estimate, and the Hormuz Now/Windward crossing
+counts are all dated, sourced quantitative claims relevant to flow
+estimation — logged in `signal-log.md` under "2026-12-13 — Newsroom
+contribution" for Research to assess against the model's confirmation
+rule.
+
+**Spend:** $0.
+
+**Next cycle:** retry Fars's bare domain (`farsnews.ir`, not the
+`english.` subdomain) given the different DNS-failure signature; find a
+real KUNA article URL via search before retrying it again; try
+`en.mfa.gov.ir` again now that it's logged as a possible route to Iran's
+Foreign Ministry directly; keep the Iraq/Bahrain/Yonhap/Business
+Standard/CNBC-TV18 retries on the normal cadence; watch for any actual
+Iranian government response to the Umm Slal incident, now 6 days old with
+none found; keep seeking new sources (business-press India and a second
+Kuwaiti or Bahraini voice are the next named gaps).
