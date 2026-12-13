@@ -12149,3 +12149,208 @@ cycle.
    regional note.
 5. 4Q26 (~February 2027) remains the next real scored test of the
    estimator, the regime detector, and the back-test horizon.
+
+## 110. 96th-cycle KR6 brief (2026-12-13): EIA/OPEC/UKMTO-MARAD/IMF PortWatch/Lloyd's List/MSCIO all independently re-confirmed unchanged by direct fetch; band-gate independently re-run against today's date, confirmed inactive, no trigger; a new USNI article (4 Dec, "Tehran Tollbooth") found via search but remains Cloudflare-blocked on direct fetch, held as a lead; no methodology change (type (c))
+
+### 110.1 Band-gate v2 status: independently re-run against today's date, confirmed inactive, no trigger
+
+Read `company-memory/signal-state.json` directly: `gate_active: false`,
+`direction: "none"`, `trigger_date: null`, `reversion_threshold_days: 21`,
+`corroboration_opposite_direction: false` — unchanged since the 93rd
+cycle's reversion. Imported `scripts/refresh_estimate.py` directly (not
+re-implemented by hand) and ran `load_signal_state()` +
+`reversion_conditions_met()` against the live file for today, 2026-12-13:
+`(None, False, False, False)` — `trigger_date` is null, so
+`stale_days`/`threshold_met` fail safe to "not eligible" per the
+function's own documented design. Live `site/data/hormuz.json` and the
+deployed `https://oilthroughhormuz.com/data/hormuz.json` were both
+fetched and diffed byte-for-byte: **identical**, `for_date` 2026-12-11,
+point 10.2, band [9.1, 19.1], one-sided, `horizon_days` 72/92,
+`extrapolated: null`, `suppressed: false`. No gate action this cycle;
+nothing found to re-trigger it either direction.
+
+### 110.2 EIA Global Energy Security Data: re-fetched directly, unchanged
+
+Direct `curl` on `https://www.eia.gov/outlooks/steo/report/energysecurity/article.php`:
+`4Q26` occurs 0 times, `3Q26` occurs 21 times, `Release Date: November 16,
+2026` present verbatim. No 4Q26 release yet. GPCI's underlying STEO input
+unchanged since the CEO's manual refresh at the 92nd cycle
+(`last_historical_month: "202611"`); next STEO release remains January
+12, 2027, kept distinct from the Hormuz supplement's own (undated)
+schedule per the standing trap warning.
+
+### 110.3 OPEC MOMR: re-confirmed still blocked, 48th consecutive cycle; also re-confirmed blocked on the ASB subdomain
+
+Direct `curl -sD-` on the MOMR publications page
+(`opec.org/opec_web/en/publications/202.htm`): `HTTP/2 403`, Cloudflare
+(`server: cloudflare`, `cf-ray` header present), unchanged signature.
+Also re-tried `asb.opec.org` (the Annual Statistical Bulletin subdomain,
+first checked at the 62nd cycle/§62 and already on record as
+Cloudflare-blocked there): still `HTTP/2 403`, same Cloudflare signature.
+Not a new finding — re-confirms the block is site-wide across OPEC
+subdomains, not just the MOMR page — but worth naming explicitly since
+this cycle is the first to check both URLs side by side in one sitting.
+
+### 110.4 UKMTO/MARAD: ordinary reachability check, both still blocked (deep retry not due this cycle)
+
+Per the ~every-5th-cycle cadence (last deep retry fired the 94th cycle,
+next due ~99th), this cycle gets the ordinary check only. `curl -sD-` on
+`ukmto.org/`, `ukmto.org/indian-ocean/ukmto-warnings`,
+`maritime.dot.gov/content/maritime-advisories`, and
+`maritime.dot.gov/content/msci-advisories`: all four still `HTTP 403`
+(Cloudflare on `ukmto.org`, Akamai on `maritime.dot.gov`), same
+signatures as every check since the 77th cycle. No newer UKMTO/MARAD
+reading found or reachable.
+
+### 110.5 IMF PortWatch tier-3: re-queried directly, unchanged — stall at the 2026-12-06 cap continues for a 5th consecutive cycle
+
+Re-ran the documented ArcGIS query (`portname='Strait of Hormuz'`,
+`outFields=date,portname,n_total`, `orderByFields=date DESC`,
+`resultRecordCount=20`, `f=json`) against
+`https://services9.arcgis.com/weJ1QsnbMYJlCHdG/ArcGIS/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query`.
+The 20 most recent rows (2026-11-17 through 2026-12-06) are byte-identical
+to the 92nd/93rd/94th/95th cycles' readings (11-30=7, 12-01=1, 12-02=1,
+12-03=6, 12-04=0, 12-05=2, 12-06=2, no rows past 12-06). Direction remains
+rising relative to the prior stalled window, unchanged. Tier-3 only;
+never republished, never the anchor; cannot move the (currently inactive)
+gate.
+
+### 110.6 Lloyd's List and MSCIO: re-checked directly, both unchanged — holiday pause confirmed to still hold
+
+Lloyd's List Intelligence's blog index re-fetched directly: still shows
+"Strait of Hormuz Brief: 03 December, 2026" as the newest edition, no new
+entry, consistent with the 95th cycle's finding that the series is
+paused for the holidays with no stated return date beyond "the new
+year." MSCIO's Atalanta weekly-report folder re-listed directly: newest
+file still `MSCIO_ATALANTA_WEEKLY_REPORT_27_NOV-04_DEC.pdf`, no file
+covering a later week present in the folder listing. No new edition from
+either source this cycle. The forward-looking dependency gap flagged at
+the 95th cycle (no fresh band-gate corroboration source lined up before
+the new year, if a new UKMTO-direction trigger fires) is unchanged and
+still unresolved — carried forward again below, not re-argued.
+
+### 110.7 New tier-2 lead found: USNI's 4 December "Tehran Tollbooth" article — still Cloudflare-blocked on direct fetch, held as a lead per the standing rule, not used
+
+A search this cycle surfaced a USNI News piece,
+["Nearly A Third Of Ships Sailing Through 'Tehran Tollbooth' Aren't Linked
+to Iran"](https://news.usni.org/2026/12/04/nearly-a-third-of-ships-sailing-through-tehran-tollbooth-arent-linked-to-iran)
+(4 December 2026), not previously logged. Fetched directly via WebFetch:
+**`HTTP 403 Forbidden`** — the same Cloudflare block that has held on
+every USNI article checked since roughly the 90th cycle (45+ consecutive
+cycles on the standing count). A search-engine summary surfaced several
+numbers attributed to the article (a claimed "370 crude tanker transits in
+October vs. 56 in April," "27 commercial ships hit by Iranian ordnance or
+disabled by U.S. forces in November," and the "nearly a third... not
+linked to Iran" headline claim), but **per the standing "cite, never
+copy"/"read, don't scrape" rule, a search-snippet paraphrase of a page
+this company could not open directly is not a citable fact** — the exact
+treatment already applied to the prior USNI webinar lead logged at the
+87th/103rd cycles. Also checked and still blocked on direct fetch: UANI's
+"Iran Shipping Update — December 4, 2026"
+(`unitedagainstnucleariran.com/node/46643`, `HTTP 403`) and Al-Ahram
+English's "Hormuz, Red Sea waters see 83 conflict incidents, 39 piracy
+attacks in 2026: UKMTO" (`english.ahram.org.eg/News/575588.aspx`, `HTTP
+403` — a different URL on a domain this company has previously read
+successfully, so the block looks article-specific or session-dependent
+rather than a new site-wide change; not re-tried further this cycle).
+**Neither entered the signal log as a confirmed fact.** No attempt was
+made to bypass any of these blocks (no spoofed browser headers, no
+alternate access route) — that would cross the "no circumvention" line
+this company holds for every blocked origin, tier-1 or tier-2 alike.
+
+Two older, already-indexed Gulf News articles (10 Nov "below normal, but
+not stalled" and 5-6 Nov JMIC Update 111 coverage) were also read directly
+this cycle while searching; both pre-date the existing 18 November UKMTO
+trigger reading and their figures (325/week implied from "170 outbound +
+155 inbound," JMIC's four-attacks-in-96-hours tally) are consistent with,
+not newer than, what is already on record — logged here only so this
+cycle's search is not mistaken for having found nothing at all.
+
+### 110.8 Standing mandate: no new licence-cleared numeric anchor found; no new candidate class attempted this cycle beyond the above
+
+No dedicated fresh-publisher-class search was run this cycle beyond the
+tier-2 leads above (USNI/UANI/Ahram) and the routine OPEC-subdomain
+re-check (§110.3); the standing free-tier bucket-1 exhaustion finding
+(most recently re-confirmed at the 92nd-94th cycles) stands unchanged.
+JODI-Oil's own oil-data landing page (`jodidata.org/oil/`) was spot-checked
+for reachability only (`HTTP 200`) — its already-REJECTED licence verdict
+("All such rights are reserved," §11) was not re-read and is not in
+question; this is not a new finding.
+
+### 110.9 "Always show a current estimate" check
+
+`site/data/hormuz.json` read directly and separately re-fetched from the
+live deployed site (`https://oilthroughhormuz.com/data/hormuz.json`):
+**byte-for-byte identical.** `for_date` **2026-12-11**, point **10.2**,
+band_low **9.1**, band_high **19.1**, `horizon_days` **72** of
+`max_horizon_days` **92**, `extrapolated: null`, `suppressed: false`,
+band-gate off. Current, non-blank, within the tested 92-day horizon, not
+extrapolated, correctly advanced one calendar day from the 95th cycle's
+reading (2026-12-10 → 2026-12-11, horizon 71 → 72). No category-1
+finding from Research's own independent re-check.
+
+### 110.10 Required summary for this cycle's KR6 brief
+
+- **Current prediction and band:** point **10.2**, band **[9.1, 19.1]**
+  (one-sided, band-gate off), `for_date` 2026-12-11, horizon 72/92 days,
+  not extrapolated — confirmed live and byte-identical between the repo
+  and the deployed site, unchanged from the 93rd cycle's post-reversion
+  reading (no new anchor data this cycle; the one-day horizon advance is
+  the ordinary daily refresh, not a methodology event).
+- **New signals logged this cycle:** `signal-log.md`'s 2026-12-13 section
+  — a new, previously-unlogged USNI article (4 Dec, "Tehran Tollbooth")
+  found via search but still Cloudflare-blocked on direct fetch, held as
+  an unconfirmed lead, not a fact; UANI and one Al-Ahram URL also checked
+  and still blocked; routine re-confirmations of EIA, OPEC (including the
+  ASB subdomain), UKMTO/MARAD, IMF PortWatch, Lloyd's List and MSCIO (all
+  unchanged).
+- **Latest validation error against official figures:** unchanged — no
+  new EIA release this cycle; last scored error remains the 3Q26
+  re-anchor reading (−38.5% vs. persistence's −46.2%), carried since the
+  81st cycle (`okrs.md` G1).
+- **Latest tier-3 validation result:** IMF PortWatch — unchanged since the
+  92nd cycle (still capped at 2026-12-06, now a 5th consecutive cycle at
+  this cap), still informational only, cannot move the (currently
+  inactive) gate.
+
+### 110.11 Net effect, recommendation, and carry-forward
+
+**Delivery type: (c) — no new cleared input, no methodology change
+executed or recommended.** EIA, OPEC (both the publications page and the
+ASB subdomain), UKMTO/MARAD (ordinary check), IMF PortWatch, Lloyd's List
+and MSCIO were all independently re-confirmed by direct fetch; the
+band-gate was independently re-run against today's date and confirmed
+inactive with no trigger; one genuinely new tier-2 lead (the USNI "Tehran
+Tollbooth" article) was found, checked, and correctly held at
+"unconfirmed" because the page itself remains Cloudflare-blocked and a
+search-snippet paraphrase does not meet the "read, don't scrape" bar — no
+circumvention was attempted. **No category-1, -3, or -4 issue found this
+cycle.**
+
+**Recommendation: no model action this cycle.** The evidence that would
+change this is specific and named, carried from the 95th cycle with no
+change: (1) a reachable UKMTO/MARAD primary reading (next deep retry due
+~99th cycle, or sooner if either origin's block lifts on an ordinary
+check); (2) a second source confirming or killing ShipUniverse's "339"
+claim, or now also the USNI "Tehran Tollbooth" figures, since both are
+single-source/unreadable leads of the same shape; (3) any new free,
+licence-cleared numeric anchor at better-than-quarterly cadence (standing
+search, still exhausted); (4) EIA's 4Q26 release (not yet due).
+
+**Carry-forward priority order for the next cycle (97th):**
+
+1. Keep checking for a second source or reachable primary confirming (or
+   killing) ShipUniverse's "339" claim and the new USNI "Tehran Tollbooth"
+   figures — both are single-source leads of the same unconfirmed shape.
+2. Lloyd's List remains paused for the holidays with no stated return
+   date — the forward-looking band-gate-corroboration gap flagged at the
+   95th cycle is unresolved and should be re-assessed if a new
+   UKMTO-direction trigger ever fires before "the new year."
+3. Continue re-probing EIA/OPEC/IMF PortWatch/UKMTO/MARAD directly every
+   cycle; next scheduled UKMTO/MARAD deep retry ~99th cycle.
+4. Watch whether a periodic retry of USNI, UANI or Al-Ahram's specific
+   blocked URL ever opens without any header spoofing or other
+   circumvention — if one does, the "Tehran Tollbooth" figures become
+   directly readable and checkable against the confirmation bar.
+5. 4Q26 (~February 2027) remains the next real scored test of the
+   estimator, the regime detector, and the back-test horizon.
