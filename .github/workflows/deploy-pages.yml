@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry1.outputs.page_url || steps.deployment_retry2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
@@ -31,5 +31,44 @@ jobs:
           path: site
       - name: Wait for artifact to propagate
         run: sleep 30
-      - id: deployment
+
+      # actions/deploy-pages@v4 occasionally returns a transient 500 from
+      # GitHub's own Pages deployment API even though nothing about our
+      # artifact or config is wrong -- e.g. "Failed to create deployment
+      # (status: 500) ... Server error, is githubstatus.com reporting a
+      # Pages outage?" (run 48883815463, 2026-12-11, see
+      # critical-issues-log.md 2026-12-12). The action has no built-in
+      # retry on that initial call: its only retry-adjacent inputs,
+      # `error_count`/`reporting_interval`, govern polling the status of an
+      # already-created deployment, not this create call. Without a retry
+      # here, one transient 500 leaves the live site stale until a human/CEO
+      # happens to notice and manually re-dispatches this workflow -- which
+      # is exactly what happened for ~4 hours on 2026-12-11/12. Retry the
+      # step itself a few times with backoff, matching the curl --retry
+      # pattern already used for the dispatch call in refresh-estimate.yml
+      # (PR #33): if it's a real, persistent failure (not a transient
+      # blip), the last attempt still runs without continue-on-error, so the
+      # job still goes red exactly as designed.
+      - name: Deploy to GitHub Pages (attempt 1 of 3)
+        id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Wait before retry 1
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 15
+
+      - name: Deploy to GitHub Pages (attempt 2 of 3)
+        id: deployment_retry1
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Wait before retry 2
+        if: steps.deployment.outcome == 'failure' && steps.deployment_retry1.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy to GitHub Pages (attempt 3 of 3)
+        id: deployment_retry2
+        if: steps.deployment.outcome == 'failure' && steps.deployment_retry1.outcome == 'failure'
         uses: actions/deploy-pages@v4
