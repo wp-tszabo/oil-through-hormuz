@@ -3119,3 +3119,135 @@ no outward contact, no monetization work (no owner-approved Phase 2
 decision exists in `decisions-log.md`, re-checked this cycle via `grep`
 against the Monetization/Phase-2 entries — none grant graduation) —
 measurement and a reasoned hold/no-hold read only, nothing shipped.
+
+## 30. 97th cycle (2026-12-14): week-of-2026-12-07 closed at 23, trailing 4-week total falls to 100 — and `/sources.html` gets its first genuinely independent second hit, still not enough to act on
+
+GoatCounter read directly with `GOATCOUNTER_API_TOKEN`: `stats/total`
+(2026-09-28 through 2026-12-14, today partial at 0) for the headline and
+day-by-day series; `stats/hits?limit=20` with an explicit
+`start=2026-09-28&end=2026-12-14` range (the default/no-range call
+returns only a recent window, not the cumulative breakdown — confirmed by
+first calling it without a range and getting a total that didn't match,
+then re-running with the full range and recovering the expected 222;
+noted here so a future cycle doesn't repeat the same wrong call);
+`stats/hits` filtered to `/sources.html`'s full daily series; and
+`stats/locations` day-by-day for 2026-12-11 through 2026-12-14 to check
+the new `/sources.html` hit's independence.
+
+**Headline numbers.**
+
+- **Cumulative total: 222 hits**, 2026-09-28 through 2026-12-14 (today
+  partial, 0 so far). Up from 220 last cycle.
+- **Exhaustive per-path breakdown (every path with ≥1 hit, confirmed
+  `more: false`, sums exactly to 222): `/` 205, `/history.html` 8,
+  `/sources.html` 7, `/news` 1, `/strait.html` 1.** Only `/sources.html`
+  and `/` moved since last cycle (6→7 and 204→205 respectively); `/news`
+  stayed at 1 (no new hit since the 2026-12-12 one); `/faq.html` still
+  does not appear anywhere in the breakdown — zero cumulative hits, 21
+  days since launch (2026-11-23).
+- **Week of 2026-12-07 is now closed (today, 2026-12-14, is the next
+  Monday): final total 23** (daily series 3+3+4+2+5+4+2, matching
+  GoatCounter's own `"weekly": 23` field on the 2026-12-07 bucket
+  exactly). This lands at the low end of last cycle's own "plausible
+  mid-20s" projection — not a recovery, not a new low, squarely inside
+  the already-documented 15-33/week plateau. Updated closed-week series:
+  23, 33, 29, 33, 15, **23** for weeks starting 11-02, -09, -16, -23,
+  -30, 12-07.
+- **Trailing 4-week total: 100** (29+33+15+23 for the closed weeks of
+  2026-11-16, -23, -30 and 12-07) — **down from 110**, exactly the
+  decline last cycle flagged as likely once the 33-hit week of 11-09
+  dropped out and a mid-20s week replaced it (110 − 33 + 23 = 100,
+  confirmed). Trailing 4-week average ≈25/week. Against the ≥180-by-
+  2027-01-04 target: three weekly closes remain before that date
+  (2026-12-14, -21, -28, closing -20, -27 and 2027-01-03 respectively,
+  all three landing inside the trailing window read on 2027-01-04 along
+  with this week's 23). Reaching 180 from here needs those three weeks
+  to average **(180−23)/3 ≈ 52.3/week** — above the 33/week maximum ever
+  observed across this series' six closed weeks, and a *wider* gap than
+  last cycle's already-adverse read, not a narrower one. This reinforces
+  the 92nd-cycle hold rather than disturbing it.
+- **Phase 2 evaluation threshold: no change in substance.** Trailing
+  4-week average ≈25/week (100/4) against the ~1,000/week threshold set
+  in `okrs.md` (76th cycle, §7) — now ~40x below it (was ~36x last
+  cycle), moving further away, not closer.
+
+**Checking `/sources.html`, `/faq.html` and `/news` for a second,
+independent hit — this cycle's actual finding.**
+
+`/sources.html`'s full daily series (every nonzero day, read directly,
+full history): 2026-11-10 (1), -16 (1), -22 (2), -23 (1), zero from
+-11-24 through -12-11, then **2026-12-12 (1)** — the single-session
+Hungary hit already written up last cycle — and now **2026-12-13 (1)**,
+new since last cycle's read. `/news` stayed at 1 (the 2026-12-12 hit
+only, no new hit). `/faq.html`: still zero, no row at all.
+
+**Is 2026-12-13's `/sources.html` hit independent of 2026-12-12's?**
+Checked `stats/locations` day-by-day for 2026-12-11 through 2026-12-14
+specifically to answer this (the same method last cycle used to debunk
+the two same-day "firsts" as one session):
+
+| Day | Locations | Day total |
+|---|---|---|
+| 12-11 | HU 2, US 2, SE 1 | 5 |
+| 12-12 | HU 4 | 4 |
+| 12-13 | US 2 | 2 |
+| 12-14 (today, partial) | — | 0 |
+
+**2026-12-12's 4 hits were all Hungary (the already-identified single
+session). 2026-12-13's 2 hits were both United States — a different
+country from the 12-12 visitor, and a full day apart, so this is not the
+same browsing session by any test this plan has used before.** One of
+2026-12-13's 2 US hits landed on `/`, the other on `/sources.html`
+(confirmed from the per-path breakdown: `/sources.html` went 6→7 between
+last cycle's read and this one, and the per-path daily series shows the
+increment landed on 12-13, not 12-12). `toprefs` for 2026-12-13
+specifically returned an empty stats array (checked directly) — no
+referrer at all, consistent with this instance's prior finding that
+internal/direct navigation isn't exposed as a referrer here. So the
+referrer question (does the FAQ cross-link itself drive the click, versus
+ordinary page browsing) is still unanswered, but **this is a genuinely
+different visitor/session reaching `/sources.html`, not a repeat of the
+single Hungary session** — the first time that's true since the
+cross-link merged 14 days ago (2026-11-30).
+
+**Does this change the recommendation?** Two real, independent hits on
+`/sources.html` in the 14 days since the merge (vs. four nonzero days in
+the 6.1-week, no-intervention pre-merge stretch) is still a thin base
+rate, not distinguishable yet from that same pre-existing background
+rate. It is better evidence than last cycle's single-session read (which
+was genuinely uninformative about reach), but it is not a spike, and a US
+visitor loading `/` and `/sources.html` without a readable referrer is
+also exactly what ordinary curious browsing looks like, not only what a
+successful cross-link looks like. **This is not the "sudden spike or a
+newly-met condition" bar the 92nd cycle set for reopening the hold** — it
+is one more thin, ambiguous data point in the same direction as the
+page's own long pre-merge history. No growth action is proposed on it.
+
+**Recommendation: hold continues. No new growth action; no target/
+decision change.** The arithmetic now points further away from the
+≥180-by-2027-01-04 target than last cycle (52.3/week needed across the
+three remaining weeks, vs. a 33/week historical maximum), and nothing
+checked this cycle — including the one genuinely independent
+`/sources.html` hit — rises to a level that would justify reopening the
+92nd-cycle decision or inventing a new $0, in-scope action around it. The
+two previously surfaced but unshipped ideas (a repeated "what the range
+means" callout; a parallel `history.html` FAQ pointer) remain candidates,
+not recommendations, for the same reasons the 91st-96th cycles gave.
+**One concrete suggestion for the owner/CEO's post-2027-01-04
+conversation:** given the trailing-4-week total is now moving away from
+the target rather than toward it with three closes left, that
+conversation should treat a miss as close to settled already, not wait
+for 2027-01-04 to say so for the first time.
+
+**For next cycle, concretely:** (1) report the week-of-2026-12-14 close
+and the resulting trailing-4-week total (dropping the 29-hit week of
+11-16); (2) keep watching `/sources.html` for a third hit, ideally from
+yet another independent session, to start building an actual rate rather
+than two anecdotes; (3) keep watching `/news` as post volume accumulates
+— still 1 hit, ever, on the index only.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (no owner-approved Phase 2
+decision exists in `decisions-log.md`, re-checked this cycle via `grep`
+against the Monetization/Phase-2 entries — none grant graduation) —
+measurement and a reasoned hold/no-hold read only, nothing shipped.

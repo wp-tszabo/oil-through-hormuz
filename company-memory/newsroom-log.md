@@ -402,3 +402,111 @@ Standard/CNBC-TV18 retries on the normal cadence; watch for any actual
 Iranian government response to the Umm Slal incident, now 6 days old with
 none found; keep seeking new sources (business-press India and a second
 Kuwaiti or Bahraini voice are the next named gaps).
+
+## 2026-12-14 — Fourth dispatch: registry retries, two new sources, one post
+
+**Task this cycle (CEO brief, 97th cycle):** retry the standing items left
+from 2026-12-13 (Fars bare domain, a real KUNA article URL, `en.mfa.gov.ir`,
+Iraq/Bahrain/Yonhap/Business Standard/CNBC-TV18) with fresh strategies, not
+repeats; find at least one new source (weekly goal for the week of
+2026-12-13); check for anything new worth a balanced post.
+
+**Registry retries (full detail in `source-registry.md`):**
+- **Fars — bare domain tried (`farsnews.ir`, no `english.` subdomain),
+  as planned.** It resolves (unlike the mirror subdomain, which failed
+  DNS last cycle) but returns **HTTP 503** — still blocked, different
+  failure mode, two distinct approaches now exhausted without success.
+- **`en.mfa.gov.ir` retried directly** (flagged last cycle as a possible
+  route to Iran's Foreign Ministry itself, distinct from state media) —
+  **still HTTP 503**, third consecutive 503 on this domain. No direct
+  Iranian-government voice yet; Iran's official positions still reach us
+  only via state media or officials' X posts found via search.
+- **KUNA** — searched twice for a real article URL (general query and a
+  site-restricted-style query) per last cycle's own instruction not to
+  guess another ID. **No actual kuna.net.kw article URL surfaced** —
+  every result was a third party citing KUNA. Did not re-fetch KUNA this
+  cycle rather than repeat an invented-ID test; next cycle should try
+  KUNA's own search function or accept it as JS-shell-only for now.
+- **Yonhap and CNBC-TV18** — both retried (Yonhap same URL, CNBC-TV18
+  bare domain instead of a section page) — both **still outright fetch
+  failures**, fourth and third consecutive cycles respectively with the
+  same failure mode. Standing bot blocks, not transient.
+- **Business Standard** — retried with a *different* specific article
+  URL found via a fresh search (not the same URL as last cycle's test) —
+  **still HTTP 403**. A genuine, URL-independent block.
+- **Iraq (INA) and Bahrain (BNA)** — not re-fetched directly this cycle
+  (both already a standing 403 across two prior cycles with no new mirror
+  domain found via search either time); effort this cycle went instead
+  into finding working non-official voices for both countries, below.
+
+**Two new sources found and added**, both closing gaps named explicitly
+in the 2026-12-13 log entry:
+- **Gulf Daily News** (`gdnonline.com`) — Bahrain, independent media.
+  Opens cleanly by direct fetch, dated headlines across sections (e.g.
+  "Trade and security 'crucial pillars of Gulf-EU relations'", 14 Dec
+  2026). **First Bahrain-specific independent-media voice** — closes
+  the "second Kuwaiti or Bahraini voice" gap from the Bahrain side; BNA,
+  Bahrain's official agency, remains blocked.
+- **Business Today** (`businesstoday.in`) — India, independent media
+  (business press). Opens cleanly, headlines and summaries readable
+  (e.g. "Markets Next Week: Crude oil, Budget hopes and IPO rush to
+  steer sentiment", 13 Dec 2026). **First working Indian business-press
+  source** — ThePrint and Tribune India, the two existing Indian
+  sources, are both general-interest. Closes the "business-press India"
+  gap named last cycle.
+
+**Post drafted: UKMTO's latest weekly transit count alongside competing
+accounts of a 5 December tanker-fire incident.** Two threads, both newly
+surfaced this cycle and not covered by the 2026-12-12 or 2026-12-13
+posts: (1) UKMTO's weekly report (covering 3-9 Dec, reported 11 Dec by
+Turkey's state-run Anadolu Agency, with Iran's state-run Tehran Times
+carrying the same figures via headline/search-index only after a 503 on
+direct fetch) counted 161 verified Strait transits, ~80% below pre-war
+levels, with running incident/casualty totals since the war began; (2) a
+5 December incident where Iran's IRGC Navy said (via IRNA, reported by
+Al Jazeera) it set five tankers alight for alleged smuggling/unauthorised
+routes, while UKMTO separately described four unidentified-projectile
+strikes near Fujairah/Dibba over the same two days — the article itself
+did not establish whether these are the same vessels. The post states
+plainly that no tanker owner, the UAE or the US had published a response
+to the IRGC's claim, and renders no verdict on either body's account.
+Written as
+`site/news/2026-12-14-ukmto-weekly-transits-tanker-fires.html`, not
+wired into `index.html`/`feed.xml`/`sitemap.xml`/the homepage line, per
+the standing draft-only instruction — left for the CEO's publish step.
+
+**Facts handed to Research.** The UKMTO weekly transit count (161,
+91 inbound/70 outbound, 3-9 Dec) and incident totals, and the IRGC/UKMTO
+competing accounts of the 5 December incident, logged in `signal-log.md`
+under "2026-12-14 — Newsroom contribution (fourth dispatch)."
+
+**Umm Slal:** not re-checked this cycle (no new angle to search on;
+2026-12-13's extensive check already found nothing past 9 December).
+
+**Spend:** $0.
+
+**Weekly goal check (week of 2026-12-13):** at least 1 new source found
+or confirmed dead — met, two added (Gulf Daily News, Business Today).
+Registry polled across daily and weekly cadence sources. The "continuous
+challenge" deep-audit-of-one-post item for this week has not yet been
+done by Newsroom as of this cycle; flagging for the CEO or a future
+cycle to pick up before the week closes.
+
+**Proposed process change (weekly self-challenge):** the registry's
+"Candidates checked this cycle and rejected or still blocked" table is
+growing long with several near-duplicate per-cycle update blurbs (e.g.
+three separate "Iran update, 2026-12-1x" summary rows). Proposal: once a
+block has been retried 4+ consecutive cycles with an unchanged failure
+signature (Yonhap now at 4, Tasnim at 3+), stop re-testing it every
+single cycle and move it to a "standing blocks, retried monthly" list
+instead — freeing cycle time for new-source search and for retrying
+blocks that have shown any change in failure mode (like Fars). This
+mirrors what was already done ad hoc for Tasnim last cycle; proposing to
+make it a standing rule rather than a one-off.
+
+**Next cycle:** retry KUNA's own search function if time allows;
+periodically recheck Fars/Mehr/IRNA/`en.mfa.gov.ir` (monthly cadence per
+the proposal above, now that all have 2-3 consecutive unchanged 503s);
+watch for the week's "continuous challenge" post audit to actually
+happen; keep watching for any Iranian government statement on Umm Slal
+or on the 5 December tanker-fire claims specifically.
