@@ -3251,3 +3251,171 @@ no outward contact, no monetization work (no owner-approved Phase 2
 decision exists in `decisions-log.md`, re-checked this cycle via `grep`
 against the Monetization/Phase-2 entries — none grant graduation) —
 measurement and a reasoned hold/no-hold read only, nothing shipped.
+
+## 31. 98th cycle (2026-12-15): no new closed week; cumulative 225; `/sources.html` gets a third (same-hour-as-homepage) hit; `/news` still stuck at 1; hold continues
+
+GoatCounter read directly with `GOATCOUNTER_API_TOKEN`: `stats/total`
+(2026-09-28 through 2026-12-15, today partial at 0) for the cumulative
+headline and day-by-day series; `stats/hits?limit=20` with an explicit
+`start=2026-09-28&end=2026-12-15` range (confirmed `more: false`, and
+confirmed this instance's per-path entries already carry a full day-by-day
+`stats` array each, so a separate per-path call isn't needed — tried a
+`path=` query parameter on `stats/hits` first and got a clean `400 unknown
+parameter: "path"`, noted here so a future cycle doesn't repeat the same
+wrong call); and `stats/locations` with `start=end=<day>` for each of
+2026-12-11 through 2026-12-15 to check the new `/sources.html` hit's
+independence, cross-referenced against that path's and `/`'s hourly arrays
+for 2026-12-14 specifically.
+
+**Headline numbers.**
+
+- **Cumulative total: 225 hits**, 2026-09-28 through 2026-12-15 (today
+  partial, 0 so far). Up from 222 last cycle (+3: 2026-12-14 closed at 3,
+  2026-12-15 reads 0 so far).
+- **Exhaustive per-path breakdown (every path with ≥1 hit, confirmed
+  `more: false`, sums exactly to 225): `/` 207, `/history.html` 8,
+  `/sources.html` 8, `/news` 1, `/strait.html` 1.** Since last cycle: `/`
+  205→207 (+2), `/sources.html` 7→8 (+1, new), `/history.html`, `/news`
+  and `/strait.html` all unchanged. `/faq.html` still does not appear
+  anywhere in the breakdown — zero cumulative hits, 22 days since launch
+  (2026-11-23).
+- **No weekly close happened this cycle.** The week of 2026-12-07 closed
+  last cycle at 23 (unchanged, re-confirmed from the daily series:
+  3+3+4+2+5+4+2=23, matching GoatCounter's own `"weekly": 23` field). The
+  new week starting 2026-12-14 is only 2 days in: 2026-12-14 closed at 3,
+  2026-12-15 (today, partial) at 0 so far — too early to read anything
+  into it (for comparison, the lowest-eventual closed week, 11-30, opened
+  its first 2 days at 1+1=2; this week's 3+0 isn't meaningfully different
+  from that or from any other week's opening two days — no signal either
+  way).
+- **Trailing 4-week total: still 100** (29+33+15+23 for the closed weeks
+  of 2026-11-16, -23, -30 and 12-07) — **unchanged from last cycle**,
+  since no new week has closed. Trailing 4-week average ≈25/week.
+  Against the ≥180-by-2027-01-04 target: the arithmetic is exactly what
+  last cycle reported, one day on — three weekly closes remain
+  (2026-12-14, -21, -28, closing -20, -27 and 2027-01-03), and reaching
+  180 from here still needs those three to average **(180−23)/3 ≈
+  52.3/week**, above the 33/week maximum ever observed across the series'
+  six closed weeks. Nothing this cycle changes that gap; it has not
+  narrowed or widened since last cycle, because no new data point to move
+  it has arrived yet.
+- **Phase 2 evaluation threshold: no change in substance.** Trailing
+  4-week average ≈25/week (100/4) against the ~1,000/week threshold set
+  in `okrs.md` (76th cycle, §7) — still ~40x below it, unchanged from
+  last cycle.
+
+**Checking `/sources.html`, `/faq.html` and `/news` — this cycle's actual
+finding.**
+
+`/sources.html`'s full nonzero-day series (read directly, full history):
+2026-11-10 (1), -16 (1), -22 (2), -23 (1), zero -11-24 through -12-11,
+then 2026-12-12 (1, the single-session Hungary hit), 2026-12-13 (1, the
+genuinely independent US hit, different country and day, already written
+up last cycle), and now **2026-12-14 (1), new since last cycle's read.**
+`/news` stayed at exactly 1 (the 2026-12-12 hit only — no new hit despite
+two more posts shipping since then, PR #63 on 2026-12-13 and PR #66 on
+2026-12-14). `/faq.html`: still zero, no row at all.
+
+**Is 2026-12-14's `/sources.html` hit independent, in the sense the 90th
+cycle's unlock condition cared about (a reader reaching the page on their
+own, not as part of one same-session homepage browse)?** Checked
+`stats/locations` day-by-day for 2026-12-11 through 2026-12-15, same
+method as last cycle:
+
+| Day | Locations | Day total |
+|---|---|---|
+| 12-11 | HU 2, US 2, SE 1 | 5 |
+| 12-12 | HU 4 | 4 |
+| 12-13 | US 2 | 2 |
+| 12-14 | CA 2, HU 1 | 3 |
+| 12-15 (today, partial) | — | 0 |
+
+2026-12-14's 3 hits split across paths as `/` 2, `/sources.html` 1 (the
+per-path breakdown confirms the `/sources.html` increment landed on
+12-14, not 12-13). **This is a new check this cycle, beyond what prior
+cycles did**: cross-referencing the hourly arrays for `/` and
+`/sources.html` on 2026-12-14 specifically shows the `/sources.html` hit
+and one of the two `/` hits both landed in the **same hour** (17:00
+UTC), with the second `/` hit landing two hours later (19:00 UTC) alone.
+Read plainly: this looks like one visitor hitting `/` then `/sources.html`
+within the same hour (consistent with CA's count of 2 for the day), and a
+separate, later, single `/`-only hit (consistent with HU's count of 1) —
+**the same within-session homepage-then-sources pattern as the 2026-12-12
+Hungary hit, not a repeat of 2026-12-13's genuinely separate-day,
+separate-country, `/sources.html`-only visit.** So of the three post-merge
+`/sources.html` hits on file, two (12-12, 12-14) read as ordinary
+same-session browsing from a homepage visit, and one (12-13) reads as
+independent. That one independent hit is unchanged from last cycle's
+finding; this cycle adds a second same-session data point, not a second
+independent one, and the question the unlock condition was built to
+answer (does the FAQ cross-link itself drive click-through, versus
+ordinary curious browsing) is no more answerable now than it was last
+cycle — `toprefs` still exposes no internal-navigation referrer on this
+instance (not re-checked exhaustively this cycle since nothing in the
+available fields would change that finding).
+
+**Does this change the recommendation? No.** Three real hits on
+`/sources.html` in the 15 days since the merge (vs. four nonzero days in
+the 6.1-week pre-merge stretch) is a slightly thicker base rate than last
+cycle's two, but it is built from the same ambiguous mix (two same-session
+browses, one independent visit) and is still not a spike or a step-change
+by any reasonable reading. Nothing here rises to the 92nd cycle's
+"sudden spike or newly-met condition" bar for reopening the hold.
+
+**Point 6 of this cycle's brief — news blog readership.** Three posts
+have now shipped (PR #60 on 2026-12-11/12, PR #63 on 2026-12-13, PR #66
+on 2026-12-14), and GoatCounter still shows **exactly one hit, ever,
+anywhere under `/news`** — the same 2026-12-12 index hit already on file,
+with zero hits on any individual post page and no second hit on the index
+even after two further posts went live. This is worth stating plainly as
+a finding, not folded into "too early": **there is currently no measured
+readership evidence that publishing posts 2 and 3 drew any additional
+visits**, to the index or to any post. That is not strong enough evidence
+to say the blog *isn't* attracting readers either — three posts and one
+historical hit is far too little data to read a null result from, the
+same discipline this plan has applied to every other thin reading — but
+it is the honest current state, and it should be carried forward
+un-smoothed rather than assumed to be improving just because content
+volume is increasing.
+
+**Point 5 of this cycle's brief — is there anything new, genuinely $0,
+in-scope and honest worth proposing, with the target date ~3 weeks out?**
+No. Nothing in this cycle's numbers is a new lever: the trailing 4-week
+total and the gap to target are unchanged from last cycle (no new week
+closed to move them), the `/sources.html` reading adds ambiguous rather
+than strong evidence, and the `/news` reading is a flat zero-growth
+finding, not a problem a $0 action could plausibly fix (more Newsroom
+content volume is already underway for its own reasons and already in
+scope; nothing about this cycle's numbers argues for a different or
+additional action). The two previously surfaced but unshipped ideas (a
+repeated "what the range means" callout; a parallel `history.html` FAQ
+pointer) remain candidates, not recommendations, for the same reasons the
+91st-97th cycles gave.
+
+**Recommendation: hold continues. No new growth action; no target/decision
+change.** Nothing checked this cycle — not the flat trailing-4-week
+arithmetic, not the third `/sources.html` hit (two of three readable as
+same-session, one independent, same mix of evidence as before), not the
+`/news` flatline — justifies reopening the 92nd-cycle hold or inventing a
+new action around it. With ~3 weeks left to 2027-01-04 and three weekly
+closes remaining needing ~52.3/week against a 33/week historical maximum,
+the miss read from the 96th/97th cycles stands unchanged. **Restating the
+97th cycle's suggestion for the owner/CEO's post-2027-01-04 conversation,
+since nothing this cycle moves it**: that conversation should treat a
+miss as close to already settled, not wait for the date to say so for the
+first time.
+
+**For next cycle, concretely:** (1) report the week-of-2026-12-14 close
+once it happens (2026-12-20) and the resulting trailing-4-week total
+(dropping the 29-hit week of 11-16); (2) keep watching `/sources.html` for
+a second genuinely independent hit (distinct session, not same-hour-as-
+homepage) to start building confidence in a real rate rather than one
+anecdote; (3) keep watching `/news` for its first hit on an individual
+post page, or its first second hit on the index, as post volume keeps
+accumulating — still exactly 1 hit, ever, after three posts.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (no owner-approved Phase 2
+decision exists in `decisions-log.md`, re-checked this cycle via `grep`
+against the Monetization/Phase-2 entries — none grant graduation) —
+measurement and a reasoned hold/no-hold read only, nothing shipped.
