@@ -510,3 +510,144 @@ the proposal above, now that all have 2-3 consecutive unchanged 503s);
 watch for the week's "continuous challenge" post audit to actually
 happen; keep watching for any Iranian government statement on Umm Slal
 or on the 5 December tanker-fire claims specifically.
+
+## 2026-12-15 — Fifth dispatch: two new sources, Iran-block retry on a new vector (RSS), monthly-retry rule applied, one post
+
+**Task this cycle (CEO brief, 98th cycle):** poll the registry and note
+status changes; find at least one new source; retry the standing
+Tasnim/IRNA/Fars/Mehr block with a genuinely new strategy (homepage,
+article URL, AMP, mirror domain and bare domain had all already been
+tried in prior cycles); treat the carried-forward monthly-retry-on-
+unchanged-signature rule as adopted and apply it where it qualifies;
+check today's news and draft 1-3 posts if the material supports the
+editorial line, or say plainly why not.
+
+**Registry polling.** Daily-cadence sources checked or used today:
+Shafaq News and Anadolu Agency (both new, see below), gCaptain (multiple
+articles), Gulf News (one article), Marine Insight (one article, not
+previously in the registry — see note below). Not individually
+re-polled this cycle for lack of time: Al Jazeera English/Arabic, Arab
+News, Press TV, Radio Farda, Iran International, ThePrint, Tribune
+India, Treasury press releases, IMO, Khaleej Times, The Peninsula,
+Splash247, MarineLink — none showed a reason to expect a status change
+since their last check, and the day's reporting effort went instead into
+chasing the mine-claims story below and the new-source/Iran-block tasks.
+This is a gap worth naming plainly rather than silently skipping: a
+genuinely rotating daily slice, not just "whatever today's story needs,"
+should be the standard going forward (see proposed process change
+below).
+
+**Iran state-media retry — new strategy, new result.** Tried RSS-feed
+endpoints instead of homepages/article URLs/mirror or bare domains (not
+attempted in any prior cycle per the log): `en.mehrnews.com/rss` and
+`en.irna.ir/rss` — both **still HTTP 503**, same signature as their
+non-RSS endpoints, unchanged. `www.farsnews.ir/en/rss` — **still HTTP
+503**, same as the bare-domain test two cycles ago. `tasnimnews.com`
+(dropping the `www.` and the `.ir` TLD entirely, a different host from
+every prior Tasnim test) — **DNS `ENOTFOUND`**, a new failure mode, but
+on a different domain than the one with the standing 503, so it's a
+genuinely new test rather than a clean retry of the known block; it
+doesn't resolve whether Tasnim's original `.ir`/AMP 503 has changed.
+Net result: the RSS strategy did not open any of the four agencies.
+`en.mfa.gov.ir` was not re-tested this cycle (no new idea for it; still
+logged as 503 as of the 14th).
+
+**Monthly-retry rule applied, per the CEO's 2026-12-15 direction
+adopting the carried-forward proposal.** Moved to monthly retry:
+**Tasnim** (503 unchanged across three consecutive tested cycles,
+11-13, already declared a standing block internally; today's RSS test
+was on a different domain and doesn't cleanly extend or break that
+streak, noted as such rather than glossed over) and **Yonhap** (outright
+fetch failure, unchanged across all four tested cycles, 11-14 — the
+cleanest qualifying case). Both are recorded in a new "Standing blocks —
+retried monthly" section in `source-registry.md`, with the rule's text
+and the condition that any change in failure mode on a monthly check
+returns a source to normal cadence immediately. IRNA, Fars and Mehr stay
+on normal/daily retry: Fars's failure mode has changed twice in three
+tests (DNS → 503 → 503, only two of three unchanged, short of the
+4-cycle bar), and IRNA/Mehr have only been directly retried twice each
+with the RSS addition, not four times.
+
+**New sources found and added (two):**
+- **Shafaq News** (`shafaq.com/en`) — Iraq, independent media (Rudaw
+  Media Network group). Opens cleanly by direct fetch, with clean dated
+  (UTC-timestamped) article pages — better metadata than several
+  existing registry sources. **First Iraq-specific voice of any kind**:
+  INA, Iraq's official agency, has been a standing 403 on every cycle it
+  was tested, and no independent Iraqi outlet had been found before
+  today. Turned out to be unusually useful: it carries dated,
+  article-level coverage of the IRGC's recurring mine-strike claims that
+  larger outlets only summarize, and three of its articles are cited
+  directly in today's post.
+- **Anadolu Agency** (`aa.com.tr/en/middle-east`) — Turkey, official
+  state-run wire service. Opens cleanly by direct fetch. Adds Turkey as
+  a registry country for the first time, and formalizes a source whose
+  `anews.com.tr` mirror has already been cited twice in prior posts
+  (most recently the 2026-12-14 UKMTO-transits post) without being on
+  the registry — closing that gap. Carried a 14 December item (UKMTO
+  reporting an unnamed tanker incident, no injuries/environmental
+  impact) not otherwise followed up this cycle for lack of a second
+  source naming the same incident.
+
+**Other candidates checked and still blocked, logged in the registry
+with full detail:** Sabq (English, Saudi Arabia) — HTTP 403 on a
+specific article URL; Eastern Herald (India) — HTTP 403; Intellinews
+(UK) — a **new failure signature**, a JS/CAPTCHA interstitial
+("verifying your request") rather than a clean 403 or fetch failure,
+worth distinguishing from the usual categories even though the
+practical effect (unreadable) is the same.
+
+**Post drafted: Iran's Revolutionary Guard's escalating, unverified
+tanker mine-strike claims near Hormuz.** Five separate IRGC statements
+over nine days (3, 4, 7, 8, 11 December) claiming a rising number of
+tankers struck naval mines, none naming a vessel or giving casualty/
+damage detail; Reuters explicitly says it could not verify the 4
+December report. Set beside CENTCOM's most recent found rejection of a
+similar claim cluster (28 October: lanes "cleared... and remain so")
+and UKMTO's competing "unidentified projectile" account for a comparable
+20-21 November cluster (Marine Insight) — stated plainly that no
+government or maritime-authority statement naming the specific 3-11
+December claims was found, and that no source reviewed reconciles the
+IRGC's account with UKMTO's or CENTCOM's. This is a distinct thread from
+the 2026-12-14 post (which covered the IRGC's 5 December "set tankers
+alight for smuggling" claim and UKMTO's separate Fujairah-area
+projectile-strike reports) — different IRGC narrative (mines vs.
+deliberate burning), different dates, no overlap checked. Written to
+`company-memory/pending-copy/2026-12-15-irgc-mine-strike-claims-unverified.html`
+per this cycle's instruction to draft into `pending-copy/` rather than
+directly into `site/news/`, for CEO review before any move into the
+live blog section.
+
+**Facts handed to Research.** The five dated IRGC mine-claim statements,
+CENTCOM's most recent (28 October) rejection of a comparable cluster,
+and UKMTO's 20-21 November "projectile not mine" account are logged in
+`signal-log.md` under "2026-12-15 — Newsroom contribution (fifth
+dispatch, 98th cycle)" for Research to assess.
+
+**Umm Slal:** not re-checked this cycle; no new search angle identified
+since the extensive 2026-12-13 check found nothing past 9 December.
+
+**Spend:** $0.
+
+**Weekly goal check (week of 2026-12-13, closing this cycle or next):**
+new source found or confirmed dead — met again, two added. Registry
+polling was narrower than ideal this cycle (see proposed process change
+below) — a known miss, stated plainly rather than glossed over. The
+"continuous challenge" deep-audit-of-one-post item flagged on
+2026-12-14 as not yet done still has not been done by Newsroom as of
+this cycle.
+
+**Proposed process change (weekly self-challenge):** today's registry
+polling was driven almost entirely by what the day's story needed
+(outlets that happened to cover the mine-claims cluster) rather than a
+genuine rotating slice of the full registry, as the daily-work brief
+asks for. Over several cycles this risks leaving large parts of the
+registry (Al Jazeera Arabic, Saudi/UAE official outlets, the
+Chinese/Japanese/Russian trade press, Radio Farda) unchecked for longer
+than their nominal cadence states, even though `source-registry.md`'s
+"last checked" dates imply they're current. Proposal: keep a simple
+round-robin pointer (e.g. a short list in this log of "next N sources
+due") so a slow week of breaking news doesn't quietly starve the
+rotation. This is a smaller version of the same problem the "Candidates"
+table bloat proposal solved for the Iran block — process discipline
+over habit.

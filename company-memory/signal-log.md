@@ -1070,3 +1070,21 @@ insurer/war-risk numeric series (the standing mandate's other named
 direction) found nothing new beyond the already-logged JWC/P&I dead end
 (methodology.md section 113.6). No model or methodology change recommended
 this cycle.
+
+## 2026-12-15 — Newsroom contribution (fifth dispatch, 98th cycle)
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| 3, 4, 7, 8 and 11 December 2026 | Iran's IRGC Navy made five separate statements over nine days claiming tankers struck naval mines near the Strait of Hormuz: one tanker (3 Dec); three tankers since "Thursday night" (4 Dec, per Reuters/gCaptain, unverified); three tankers (7 Dec, per Shafaq); two more tankers (8 Dec, per Shafaq); two further tankers (11 Dec, per Shafaq). No statement named a vessel, flag, or reported casualties/damage detail. | [gCaptain/Reuters](https://gcaptain.com/irans-revolutionary-guards-say-three-oil-tankers-hit-naval-mines-in-strait-of-hormuz/) (4 Dec, read directly); [Shafaq News](https://shafaq.com/en/World/IRGC-Tanker-hit-naval-mine-in-Hormuz) (3 Dec), [Shafaq News](https://shafaq.com/en/Middle-East/Qatar-condemns-LNG-tanker-attack-Iran-reports-mine-blasts) (8 Dec), [Shafaq News](https://shafaq.com/en/World/IRGC-Navy-Two-oil-tankers-struck-Hormuz-mines) (11 Dec) (all read directly) | Medium — single-source IRGC claims throughout; Reuters explicitly says it could not verify the 4 Dec report, and no outlet reviewed reports independent confirmation of any of the five statements | Not confirmed — one claimant only (IRGC/Iranian state), no primary/official counter-measurement and no second independent source corroborating any specific incident | No — qualitative incident-claim cluster, not a flow/transit number; Research's call whether the recurring pattern itself (claim frequency/escalation) is regime-relevant context |
+| 28 October 2026 (context, not new) | US Central Command's most recent found rejection of a similar Iranian mine-claim cluster: shipping lanes "cleared of sea mines by US forces and remain so," "thousands" of vessels transited safely. No CENTCOM or UKMTO statement naming the specific 3-11 December claims was found. | [Gulf News](https://gulfnews.com/world/mena/us-military-rejects-iranian-mine-strike-claims-says-hormuz-transit-lanes-remain-clear-1.500727648) (read directly) | High for CENTCOM's own statement (primary, via its X account, quoted directly); does not address the December claims specifically | Primary source, but dated before the December cluster — a gap stated plainly in the post, not filled | No |
+| 20-21 November 2026 (context, not new) | For a comparable earlier cluster, UKMTO attributed nearby tanker-fire incidents near Khasab to "unidentified projectiles," not mines — a different causal account from the IRGC's for events in the same area/window, not established as the same vessels. | [Marine Insight](https://www.marineinsight.com/iran-claims-tankers-hit-mines-strait-of-hormuz/) (read directly, 24 Nov 2026) | Medium — single outlet, reporting UKMTO's own advisories | Not reconciled with the IRGC's account by any source reviewed | No |
+
+Used as the basis for this cycle's draft post
+(`company-memory/pending-copy/2026-12-15-irgc-mine-strike-claims-unverified.html`),
+which attributes each IRGC statement by date and source, states plainly
+that no government or maritime-authority response naming the specific
+3-11 December claims was found, and does not resolve the IRGC's account
+against CENTCOM's or UKMTO's. Research's call whether the recurrence/
+escalation pattern of these claims (five statements in nine days) is
+itself a regime signal worth tracking, separate from any individual
+claim's truth value, which this blog does not assess.
