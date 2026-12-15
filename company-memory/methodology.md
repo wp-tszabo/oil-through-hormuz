@@ -12716,3 +12716,226 @@ reasoning, and alternatives considered (act on the UKMTO reading now;
 designate PortWatch as a stand-in corroboration source) both rejected
 above with reasons. See `decisions-log.md` 2026-12-14 for the summary
 version.
+
+## 113. KR6 cycle — 2026-12-15 (98th cycle): standing carried-forward fact re-checked and confirmed — the 112.3 scenario has NOT arisen; routine re-confirmations; one new angle tried on the numeric-anchor search and closed; no model change
+
+**Delivery type: (c) — a specific, evidenced reason for no model/methodology
+change this cycle, plus closing the one carried-forward open question
+(whether the 112.3 scenario has actually arisen).** Brief: re-probe
+EIA/OPEC/UKMTO/MARAD/IMF PortWatch/Lloyd's List/MSCIO fresh; read today's
+Hormuz news; check the Tehran Times carry-forward item; try one new angle
+on the numeric-anchor search; report the current prediction and band.
+
+### 113.1 The load-bearing fact: Lloyd's List's holiday pause — CONFIRMED still holding, and the 112.3 scenario it was named against has NOT occurred
+
+Fetched `lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026`
+directly. No newer edition exists; the page itself states the Strait of
+Hormuz and Red Sea Briefs "will return in the new year." A live web search
+for any Hormuz Brief dated after 3 December returned nothing. **This
+re-confirms, by direct fetch rather than inference, that the pause named at
+the 95th cycle is still real and still open-ended ("the new year," no firm
+date).**
+
+The brief given to this cycle asked explicitly whether the 112.3 scenario —
+"a new opposite-direction UKMTO/MARAD-style trigger fires while Lloyd's
+List is paused" — has actually arisen. **It has not.** The CEO's 112.1
+decision (97th cycle) already declined to treat the 19th UKMTO weekly
+report (161 transits, 3-9 Dec) as a qualifying band-gate trigger, precisely
+because its *interpretation* (verification-methodology change vs. real
+decline) isn't independently confirmed — so no trigger is currently live,
+the gate remains `active: false`, and 112.3's reversion-corroboration rule
+has nothing to apply to yet. **Flagging this plainly per the brief's
+instruction, not leaving it silent: the gap is real and still unresolved in
+principle, but it is not currently biting.** The next point it could bite
+is if a *new*, confirmed, opposite-direction primary signal appears before
+Lloyd's List resumes "in the new year."
+
+### 113.2 Tehran Times carry-forward (priority item 1 from the 97th cycle): still blocked, second consecutive cycle on the same specific URL
+
+Direct fetch of both the Tehran Times homepage and the specific article URL
+(`tehrantimes.com/news/533048/...`) returned `HTTP 503` both times this
+cycle — same failure mode as the 97th cycle, not a new or different block
+signature. A fresh web search surfaced only the same AI-summarized
+paraphrase of the page (not a first-hand read) already discounted at the
+97th cycle. **No progress on reading UKMTO's own stated
+"data-verification-not-decline" explanation first-hand.** One partially
+corroborating data point found this cycle: Gulf News's 10 November article
+on UKMTO/JMIC/Iranian transit-count discrepancies states generally that
+"[c]ounts differ because UKMTO, JMIC and Iranian sources use different
+methods" and that vessels turning off transponders means traffic is
+"likely undercounted" — consistent in principle with Tehran Times' later,
+week-specific claim, but it is a different article about a different date,
+not independent confirmation of the specific 3-9 December explanation. The
+112.1 holding call stands unchanged; this does not newly qualify as a
+confirmed fact.
+
+### 113.3 Routine re-confirmation: EIA, OPEC, UKMTO/MARAD origin, IMF PortWatch, Lloyd's List, MSCIO
+
+- **EIA Global Energy Security Data (Hormuz supplement):** re-fetched
+  directly. `4Q26` occurs 0 times, `3Q26` occurs 21 times, "Release Date:
+  November 16, 2026" unchanged. **One clarification, worth recording
+  explicitly so a future cycle does not conflate the two:** the *parent*
+  STEO (a different EIA product, different schedule) itself shows its own
+  "Release Date: December 8, 2026" on the Data Browser shell — this is
+  **not** a new Hormuz-supplement release and does not change the
+  Nov-16-2026/3Q26 anchor. `site/data/hormuz.json`'s own
+  `next_release_note` already warns against exactly this confusion; this
+  cycle's check confirms the warning is still necessary and still correctly
+  heeded (the live model's `gpci_latest_month` of `202611` is consistent
+  with the STEO December release carrying November data, not with any
+  change to the quarterly Hormuz anchor).
+- **OPEC MOMR:** re-checked directly, `opec.org/opec_web/en/publications/202.htm`
+  — still blocked (Cloudflare-shaped block; this cycle's WebFetch surfaced
+  it as `402`, the two prior cycles as `403` — both are the same proxy/tool
+  signature for "blocked before reaching OPEC's own content," not a change
+  in OPEC's own response). **50th consecutive cycle blocked.**
+- **UKMTO/MARAD origin (ordinary check; deep retry not due until ~99th
+  cycle):** both `ukmto.org/` and `maritime.dot.gov/content/maritime-advisories`
+  re-checked directly, both still `HTTP 403`, same signature as every check
+  since the 77th cycle. No newer reading found.
+- **IMF PortWatch (tier-3):** attempted the documented ArcGIS query twice
+  this cycle; both attempts returned `HTTP 429` ("Too many requests... retry
+  after 60 seconds") rather than data — a tool/proxy-side rate-limit, not a
+  content result either way. **Could not independently re-verify this
+  cycle.** Last confirmed reading (92nd-97th cycles: stalled at 2026-12-06,
+  6 consecutive cycles) stands as the most recent actual data point; not
+  claiming a 7th-cycle confirmation this cycle, reported honestly as
+  unchecked rather than silently carried forward as if re-confirmed.
+- **MSCIO:** `mscio.eu` homepage fetched directly (`HTTP 200` this time,
+  vs. `503` earlier in the same session — a transient flip, not a content
+  change); the Atalanta weekly-report PDF folder itself did not render
+  through this tool (JS-loaded, "Loading..." placeholder only, no document
+  links). **Could not independently re-confirm the newest filename this
+  cycle.** Last confirmed reading (97th cycle: `27_NOV-04_DEC.pdf`, no later
+  file) stands, not re-verified today.
+- **Lloyd's List:** see 113.1 — directly re-confirmed, holiday pause
+  holding, no new edition.
+
+### 113.4 Today's Hormuz news (tier-2) and UKMTO's 20th weekly report
+
+No UKMTO weekly report newer than the 19th (3-9 December, logged 97th
+cycle) was found; the 20th report (covering ~10-16 December) is not due
+until roughly 18 December on the observed Thursday-ish cadence, so this is
+expected, not a gap. A general news search for "Strait of Hormuz" dated
+2026-12-15 surfaced no outlet-confirmed items dated today specifically
+(search results skewed toward older, already-logged stories or syndicated
+aggregator stubs with no verifiable date) — **no new tier-2 fact is logged
+from today's news sweep**, an honest negative result rather than padding
+the log with an unconfirmed item to avoid reporting nothing.
+
+One tier-2 item found and logged (see `signal-log.md`): a Reuters report
+(republished by gCaptain, 3 December) giving Vortexa- and Kpler-sourced
+November Gulf-wide crude/product loading estimates, alongside the
+already-logged Goldman Sachs figure. See 113.5 for the reproducible
+comparison against the model's own GPCI direction.
+
+### 113.5 Reproducible check: does the model's "production rising" classification agree with reported Gulf-export figures for the same window?
+
+The live model classifies `production_since_anchor: "rising"` from GPCI
+(EIA STEO crude **production**, Saudi/Iraq/Kuwait/Iran/Bahrain): anchor
+quarter (3Q26) average 15.4 m b/d vs. latest month (November 2026) 17.23 m
+b/d, **+11.9%**. This cycle compared that against three *separate,
+unlicensed, analyst-house* readings of Gulf **export/loading** volumes
+(not production, and seven-producer not five-producer) for the same
+general window, found via this cycle's news sweep:
+
+| Source | Metric | October | November |
+|---|---|---|---|
+| Vortexa (via Reuters/gCaptain, 3 Dec) | 7-producer crude+condensate+product loadings | 19.4 m b/d | 18.4 m b/d (first 25 days) |
+| Kpler (same article) | Middle East crude+condensate flows | — | 16.12 m b/d (~-3% vs Oct) |
+| Goldman Sachs (logged 97th cycle, `signal-log.md`) | Persian Gulf exports | 20.4 m b/d | rising to 25.2 m b/d (1st week Dec) |
+
+**Reading, stated plainly rather than resolved falsely:** GPCI (production)
+and these three export readings are not the same variable (production vs.
+loadings; five vs. seven countries; EIA/STEO vs. three different commercial
+trackers) and are not expected to move in lockstep, so this is not a
+contradiction of the model — but the three analyst-house figures do not
+even agree with **each other** for the same November period (Vortexa 18.4,
+Goldman 20.4, a ~2 m b/d spread on what should be a comparable number), which
+is concrete, reproducible evidence for why this company's confirmation rule
+treats single analyst-house estimates as leads, not facts: here, three
+single-sourced estimates of nominally the same thing disagree with each
+other by more than the entire move the model is trying to detect. **No
+change to the model.** This stays in the already-logged "analyst-house
+commentary, excluded" bucket (111.6), not promoted, but recorded here as a
+reproducible demonstration of the dead end rather than an assertion.
+
+### 113.6 Standing mandate: one new angle tried on the numeric-anchor search, closed
+
+Per the instruction to try at least one angle not already exhaustively
+logged: checked whether **insurer war-risk notices** (the standing
+mandate's other named direction, "event signals for the regime detector")
+had surfaced anything new since the Joint War Committee (§43) and P&I
+club/war-risk-underwriter sweep (§4134-ish, "no country-level cargo-volume
+series of any kind") were last checked. A fresh search this cycle
+(`"Hormuz" war risk premium insurer December 2026`, not run verbatim before
+this session) surfaced only qualitative premium-rate commentary (trade
+press describing war-risk premiums "as a percentage of hull value") and no
+new numeric volume series of any kind, and no new JWC Listed Areas circular
+beyond what's already on file. **This re-confirms, rather than newly finds,
+the existing verdict: insurer/underwriter sources remain a potential
+qualitative event signal (JWC still UNRESOLVED on licence, low priority, do
+not cite), never a numeric anchor.** No new source class opened this cycle
+beyond this recheck; the numeric-anchor search for a better-than-quarterly
+producer-side series remains, as of the 74th cycle and every re-confirmation
+since including this one, reasonably exhausted for the free-tier bucket
+under current reachability.
+
+### 113.7 "Always show a current estimate" check
+
+`site/data/hormuz.json` read directly: `for_date` **2026-12-13**, point
+**10.2**, band **[9.1, 19.1]**, `horizon_days` **74** of **92**,
+`extrapolated: null`, `suppressed: false`, regime **"disrupted"/"local"**,
+band-gate `active: false`. Current, non-blank, within the tested horizon,
+not extrapolated. No category-1 finding.
+
+### 113.8 Required summary for this cycle's KR6 brief
+
+- **Current prediction and band:** point **10.2**, band **[9.1, 19.1]**,
+  `for_date` 2026-12-13, horizon 74/92 days, not extrapolated — unchanged
+  from the 97th cycle; no gate action (none pending; 112.1's holding call
+  stands and 113.1 confirms nothing has arisen to revisit it).
+- **New signals logged this cycle:** the Vortexa/Kpler/Goldman November
+  Gulf-export comparison (113.5, `signal-log.md`); Gulf News's 10 November
+  methodology-discrepancy article (113.2); the EIA-vs-STEO release-date
+  disambiguation (113.3); no new tier-2 fact from today's news sweep
+  specifically (honest negative, 113.4).
+- **Latest validation error against official figures:** unchanged — no new
+  EIA release this cycle; last scored error remains the 3Q26 re-anchor
+  reading (-38.5% vs. persistence's -46.2%), carried since the 81st cycle.
+- **Latest tier-3 validation result:** IMF PortWatch — **could not
+  independently re-verify this cycle** (two attempts, both `HTTP 429`
+  tool-side rate-limit); last actual data point unchanged since the 92nd
+  cycle (stalled at 2026-12-06).
+
+### 113.9 Net effect, recommendation, and carry-forward
+
+**No category-1, -3 or -4 issue found this cycle.** The one standing
+open item (112.3's corroboration-mechanism gap during the Lloyd's List
+pause) is confirmed, by direct re-check, to remain theoretical rather than
+live — reported explicitly per the brief's instruction, not left silent.
+**Recommendation: no model or methodology change.** The evidence that would
+change this: (a) a second independent, primary source corroborating
+UKMTO's "data verification, not decline" explanation for the 19th weekly
+report (would resolve 112.1 either way); (b) a genuinely new UKMTO/MARAD
+reading, from origin or a working secondary route, before the ~99th-cycle
+deep retry; (c) Lloyd's List resuming before "the new year" as stated; (d)
+EIA's 4Q26 release (not due until ~February 2027, per the standing EIA
+cadence — not something to wait on for other work).
+
+**Carry-forward priority order for the next cycle (99th):**
+
+1. **UKMTO/MARAD deep retry is now due (~99th cycle)** — run the fuller
+   deep-retry technique (not just the ordinary 403 check) per the existing
+   ~5-cycle cadence.
+2. Retry Tehran Times directly (still `503`, second consecutive cycle on
+   the identical URL).
+3. Watch for UKMTO's 20th weekly report (~18 December) — the real test of
+   whether 161 is a stable new baseline, a continuing decline, or an
+   artifact, and whether a second source independently reports UKMTO's own
+   explanation.
+4. Re-run the IMF PortWatch ArcGIS query next cycle (this cycle's two
+   attempts were tool-rate-limited, not a content result either way).
+5. Continue watching for any new, confirmed, opposite-direction primary
+   signal before Lloyd's List's stated "new year" return — per 113.1, this
+   is the condition that would make 112.3's still-theoretical gap concrete.
