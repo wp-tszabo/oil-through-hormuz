@@ -12939,3 +12939,205 @@ cadence — not something to wait on for other work).
 5. Continue watching for any new, confirmed, opposite-direction primary
    signal before Lloyd's List's stated "new year" return — per 113.1, this
    is the condition that would make 112.3's still-theoretical gap concrete.
+
+## 114. KR6 cycle — 2026-12-16 (99th cycle): UKMTO/MARAD deep retry due and run (still blocked, no new route); IMF PortWatch tier-3 stall RESUMED with a directionally interesting divergence from UKMTO; two new numeric-anchor angles tried and closed; Tehran Times still blocked; no model change (type (c))
+
+**Delivery type: (c).** Brief: re-probe EIA/OPEC fresh; check for a new
+UKMTO/MARAD/Lloyd's List corroborating reading relevant to section 112.3's
+reversion-corroboration gap, and whether that gap has actually arisen; check
+IMF PortWatch tier-3 (last cycle 429'd); check whether Tehran Times is now
+readable; find one new licence-cleared input/calibration improvement or
+record an evidenced reason why not; recommend a model action.
+
+### 114.1 EIA and OPEC — re-confirmed unchanged, release-date conflation re-checked and still correctly avoided
+
+Direct fetch of `eia.gov/outlooks/steo/report/energysecurity/article.php`:
+**`3Q26` occurs 21 times, `4Q26` occurs 0 times**, Table 4 (Hormuz) and
+Table 2 (chokepoints) both end at 3Q26. A follow-up fetch isolated **two
+distinct release-date strings on the same page**: the parent STEO's own
+header line now reads "Release Date: December 8, 2026 | ... | Next Release
+Date: January 12, 2027" (the routine monthly STEO refresh), while the
+**Global Energy Security Data supplement's own release date, on its own
+line directly above the "Global Energy Security Data" heading, is still
+"November 16, 2026"** — unchanged. This re-confirms the anchor is still
+3Q26 and that the supplement has not quietly been re-dated under the
+parent STEO's refresh (the same conflation risk flagged at the 113th
+cycle). **OPEC MOMR** (`opec.org/opec_web/en/publications/202.htm`):
+`HTTP 402` this cycle (Cloudflare-shaped block; prior cycles alternated
+402/403, same tool/proxy-side signature) — **51st consecutive cycle
+blocked.**
+
+### 114.2 UKMTO/MARAD deep retry (due this cycle per the 98th cycle's carry-forward) — still blocked, no new route found
+
+Ran the fuller deep-retry technique, not just the ordinary check: direct
+fetch of `ukmto.org/` (`403`) and `maritime.dot.gov/content/maritime-advisories`
+(`403`), plus two alternate routes tried for the first time this cycle —
+a Google cache fetch (`webcache.googleusercontent.com/search?q=cache:ukmto.org`,
+`403`) and `gov.uk/government/news/ukmto-weekly-update` (`404`, page does
+not exist at that path). **No working route to either origin found.** A
+web search (not a direct fetch) surfaced the same 19th weekly report
+already logged at the 97th cycle (161/70/91, week of 3-9 Dec) as still the
+newest — **no 20th weekly report yet**, consistent with the ~18 December
+expected cadence (today is the 16th, two days early). A MARAD-specific
+search surfaced advisory 2026-004 (Persian Gulf/Strait of
+Hormuz/Gulf of Oman) still listed as the active one, with a stated
+auto-expiry of 9 September 2026 that has already passed without a found
+replacement or extension notice — **this is a reachability gap, not a new
+reading**, flagged honestly rather than treated as confirmation either way.
+
+### 114.3 IMF PortWatch (tier-3) — the stall confirmed RESUMED, 7 new days of data through 2026-12-13, with a directionally interesting divergence from UKMTO's reported decline
+
+Re-ran the documented ArcGIS query directly (not through the WebFetch tool,
+which had rate-limited twice last cycle; a direct `curl` against
+`https://services9.arcgis.com/weJ1QsnbMYJlCHdG/ArcGIS/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query`
+with `where=portname='Strait of Hormuz'`, `outFields=date,portname,n_total`,
+`orderByFields=date DESC`, `resultRecordCount=20`, `f=json` succeeded this
+time). **Result: rows now run through 2026-12-13** — 7 days of genuinely
+new data past the 2026-12-06 stall that had held for 6 consecutive cycles
+(92nd-97th). Historical rows 2026-11-24 through 2026-12-06 in this read are
+consistent with the prior stalled reading (not independently diffed
+byte-for-byte this cycle, but no visible discontinuity at the join).
+
+**New rows:** 12-07=8, 12-08=1, 12-09=12, 12-10=1, 12-11=1, 12-12=2,
+12-13=1 (`n_total`, PortWatch's own daily count field, methodology and
+units undocumented by IMF beyond the field name — this is NOT a transit
+count in UKMTO's sense and the magnitudes are not comparable in absolute
+terms).
+
+**A reproducible, directionally-stated comparison, held to the same
+caution as the 113.5 analyst-house comparison:** summing PortWatch's
+`n_total` for the exact calendar week UKMTO's 19th weekly report covers
+(3-9 December: 6+0+2+2+8+1+12 = **31**) against the preceding week
+(26 Nov-2 Dec: 2+3+2+3+7+1+1 = **19**) shows PortWatch's own daily-count
+series **rising ~63% week-on-week for the same window UKMTO reported a
+~39% drop (263->161)**. **This is tier-3 data and cannot move the gate or
+any published figure under GOVERNANCE.md's rules — reported here strictly
+as internal validation, not as a fact that moves anything.** Stated
+plainly rather than overclaimed: PortWatch's `n_total` is very likely a
+different measured quantity than UKMTO's "verified transits" (the daily
+magnitudes, 0-12, are an order of magnitude below UKMTO's ~23/day average
+and the counting method is undocumented), so this is not a clean
+apples-to-apples refutation of UKMTO's reported decline. But it is at
+least weakly **consistent with, not contradicting, UKMTO's own stated
+explanation** (per the 97th cycle's finding) that the 161 figure "largely
+reflected improvements in data verification rather than a corresponding
+sudden decline in shipping activity" — an independent, differently-sourced
+daily series shows no drop in the same window. **Recommendation: log this
+as a tier-3 validation data point (done, here and in signal-log.md), do
+not treat it as confirmation of UKMTO's explanation (one tier-3 source
+against one tier-2 source's self-caveat does not meet the two-independent-
+source bar either), and do not change the band-gate's holding state.** The
+112.1 holding call (97th cycle) stands: the 161 reading is still not being
+treated as a qualifying trigger, and nothing here newly qualifies it or
+unqualifies it either.
+
+### 114.4 Tehran Times — still blocked, third consecutive cycle, same URL and failure signature
+
+Direct fetch of `tehrantimes.com/news/533048/` returned `HTTP 503` again.
+No Wayback Machine fallback is available in this tool (`web.archive.org`
+fetch attempts error out at the tool level, not as a content block). No
+progress reading UKMTO's "verification not decline" explanation
+first-hand; the Gulf News general statement already logged (113.2) remains
+the closest corroboration, still not specific to the 3-9 December reading.
+
+### 114.5 Lloyd's List and MSCIO — pause still holding, nothing new
+
+Lloyd's List Intelligence's blog re-fetched directly: 3 December remains
+the newest "Strait of Hormuz Brief," restating "The Strait of Hormuz and
+Red Sea Briefs will return in the new year," attributed to the Maritime
+Intelligence Unit "pausing research over the holiday period." **The 112.3
+scenario (an opposite-direction trigger firing during this pause) has
+still not arisen** — same conclusion as the 98th cycle, independently
+re-checked rather than carried forward on assumption. MSCIO not
+independently re-checked this cycle (no new finding to report either way;
+not prioritized this cycle given the deep-retry and PortWatch items took
+priority).
+
+### 114.6 Standing mandate: two new numeric-anchor angles tried, both closed as dead ends
+
+Per the standing instruction to try a genuinely new angle rather than
+repeat exhausted searches: (1) **EIA's own International Energy Statistics**
+(`eia.gov/international`) was checked specifically for a non-annual,
+country-level crude *export* series for Gulf producers, distinct from the
+STEO/GPCI production series already in use — the specific URL guessed
+(`.../annual-crude-and-lease-condensate-exports`) 404'd, and a web search
+confirmed EIA's own monthly-cadence international series are United
+States-destination/export-focused (Table 3.31-style), not foreign-producer
+export series; this is consistent with, not a reversal of, the already-
+logged finding (methodology.md ~line 3003) that EIA's bulk `INTL.txt` file
+carries Gulf-producer crude export series at **annual-only** cadence.
+**Closed, same cadence dead-end.** (2) **Fujairah (UAE) weekly oil
+inventory data (FEDCom/FOIZ)** was checked as a genuinely different kind
+of proxy signal (stockpile levels, not export/transit volume, but weekly
+cadence and UAE-sourced) — found to be **exclusively distributed by S&P
+Global Platts** since its 2017 launch (press.spglobal.com's own
+announcement), i.e. a paid-tier commercial product, not freely
+redistributable; Phase 1 rules this out on the same "no paid data" basis
+as every other paid-tier candidate already logged. **Closed.** (3) Kuwait's
+Central Statistical Bureau trade statistics were spot-checked and found to
+be annual-PDF only, same dead end as GASTAT/GCC-Stat/JODI/UN Comtrade/IEA.
+**No new source class opened this cycle.** The free-tier numeric-anchor
+search remains, as of the 74th cycle and every re-confirmation since
+including this one, reasonably exhausted under current reachability.
+
+### 114.7 "Always show a current estimate" check
+
+`site/data/hormuz.json` read directly and matches the CEO's stated state
+exactly: `for_date` **2026-12-15**, point **10.2**, band **[9.1, 19.1]**,
+anchor **3Q26**, `horizon_days` **76** of **92**, `extrapolated: null`,
+`suppressed: false`, regime **"disrupted"/"local"**, `regime_qoq_pct`
+**78.4**, band-gate `active: false`. Current, non-blank, within the tested
+horizon, not extrapolated. No category-1 finding.
+
+### 114.8 Required summary for this cycle's KR6 brief
+
+- **Current prediction and band:** point **10.2**, band **[9.1, 19.1]**,
+  `for_date` 2026-12-15, horizon 76/92 days, not extrapolated — unchanged
+  from the 98th cycle.
+- **New signals logged this cycle:** IMF PortWatch's resumed tier-3 series
+  through 2026-12-13, with the directionally-stated (not confirming)
+  divergence from UKMTO's reported decline (114.3, `signal-log.md`); the
+  EIA release-date disambiguation re-confirmed (114.1); the UKMTO/MARAD
+  deep-retry's two new negative routes tried (114.2); two new numeric-anchor
+  dead ends (114.6).
+- **Latest validation error against official figures:** unchanged — no new
+  EIA release this cycle; last scored error remains the 3Q26 re-anchor
+  reading (-38.5% vs. persistence's -46.2%), carried since the 81st cycle.
+- **Latest tier-3 validation result:** IMF PortWatch — **successfully
+  re-verified this cycle** (direct `curl`, not WebFetch), stall resumed,
+  7 new days through 2026-12-13; see 114.3 for the comparison and its
+  explicit caveats.
+
+### 114.9 Net effect, recommendation, and carry-forward
+
+**No category-1, -3 or -4 issue found this cycle.** The 112.3 gap remains
+confirmed theoretical, not live. **Recommendation: no model or methodology
+change.** The PortWatch divergence in 114.3 is logged as a useful internal
+validation data point consistent with (not proof of) UKMTO's own
+"verification not decline" explanation — it does not meet the bar to
+promote that explanation to a confirmed fact, and tier-3 data cannot move
+the gate regardless. The evidence that would change this cycle's
+recommendation: (a) a second independent, primary source corroborating
+UKMTO's explanation for the 19th weekly report; (b) UKMTO's 20th weekly
+report (~18 December, 2 days out) showing whether 161 is a stable new
+baseline, a continuing decline, or an artifact; (c) Lloyd's List resuming
+before "the new year" as stated; (d) EIA's 4Q26 release (not due until
+~February 2027).
+
+**Carry-forward priority order for the next cycle (100th):**
+
+1. **UKMTO's 20th weekly report is due ~18 December** — the most direct
+   test available of whether the transit decline continues, stabilizes, or
+   reverses, and whether a second source independently reports UKMTO's own
+   verification-methodology explanation.
+2. Retry Tehran Times directly (still `503`, third consecutive cycle on
+   the identical URL) — consider this effectively exhausted as a direct-read
+   route if a 4th consecutive identical failure occurs; the Gulf News
+   partial corroboration (113.2) is the practical ceiling without it.
+3. Re-run the IMF PortWatch ArcGIS query next cycle via direct `curl`
+   (worked this cycle after WebFetch was rate-limited last cycle) to
+   confirm whether the resumption holds or stalls again.
+4. MSCIO not independently re-checked this cycle — resume the routine
+   check next cycle.
+5. UKMTO/MARAD deep retry (just run) not due again for ~5 cycles
+   (~104th), absent new evidence the block has changed.

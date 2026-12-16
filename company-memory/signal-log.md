@@ -1088,3 +1088,30 @@ against CENTCOM's or UKMTO's. Research's call whether the recurrence/
 escalation pattern of these claims (five statements in nine days) is
 itself a regime signal worth tracking, separate from any individual
 claim's truth value, which this blog does not assess.
+
+## 2026-12-16 (99th cycle) entries
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| n/a (re-confirmation) | EIA Global Energy Security Data Hormuz supplement re-fetched directly: `4Q26` occurs 0 times, `3Q26` occurs 21 times, supplement's own release date still "November 16, 2026" (distinguished explicitly, on the same page, from the parent STEO's own "Release Date: December 8, 2026" header — routine monthly STEO refresh, not a new Hormuz-supplement release). OPEC MOMR re-checked directly: still blocked (`402`, Cloudflare-shaped, same tool/proxy signature as prior 403s), 51st consecutive cycle. | EIA (direct read, both release-date strings isolated); OPEC (fetch attempted, blocked) | High (EIA); N/A (OPEC, block confirmed) | Re-confirmed unchanged | No |
+| n/a (deep retry, due this cycle) | UKMTO/MARAD deep retry run: origin (`ukmto.org`, `maritime.dot.gov/content/maritime-advisories`) both still `403`; two new alternate routes tried for the first time — Google cache (`403`) and `gov.uk/government/news/ukmto-weekly-update` (`404`, no such page) — neither works. No new UKMTO reading beyond the already-logged 19th weekly report (161/70/91, 3-9 Dec); UKMTO's 20th report not yet due (~18 Dec expected). A MARAD-specific search found advisory 2026-004 still listed as "Active" despite a stated auto-expiry (9 Sept 2026) that has already passed, with no replacement/extension found — a reachability gap, not a new reading, flagged honestly. | ukmto.org, maritime.dot.gov (fetch attempted, all blocked); web search (no newer primary content found) | N/A — all blocked | Block re-confirmed, no new route | No |
+| through 2026-12-13 (new rows; prior stall held 2026-11-24 through 2026-12-06) | **IMF PortWatch tier-3 stall RESUMED**: direct `curl` against the documented ArcGIS endpoint (WebFetch had rate-limited twice last cycle) returned 7 new days of `n_total` for Strait of Hormuz: 12-07=8, 12-08=1, 12-09=12, 12-10=1, 12-11=1, 12-12=2, 12-13=1. Summing PortWatch's own daily count for the exact week UKMTO's 19th weekly report covers (3-9 Dec: 31) vs. the preceding week (26 Nov-2 Dec: 19) shows a ~63% rise in PortWatch's series for the same window UKMTO reported a ~39% drop (263->161). **Tier-3 only — cannot move the gate or any published figure.** Units/methodology undocumented by IMF beyond the field name; magnitudes (0-12/day) are far below UKMTO's ~23/day average, so this is not a clean apples-to-apples refutation, but it is at least weakly consistent with (not confirmation of) UKMTO's own "verification not decline" explanation for the 161 figure. | IMF PortWatch ArcGIS endpoint (`services9.arcgis.com/.../Daily_Chokepoints_Data/FeatureServer/0/query`, queried directly via `curl`) | N/A — tier-3 validation use only | Directly re-queried, new data confirmed | No — informational/validation only, per GOVERNANCE.md's tier-3 rules; does not change the 112.1 holding call on the 19th UKMTO report |
+| 3-9 December 2026 (carry-forward, third consecutive cycle) | Tehran Times' specific article (`tehrantimes.com/news/533048/`) returned `HTTP 503` again on direct fetch; no Wayback Machine fallback available in this tool. UKMTO's own "verification not decline" explanation for the 161-transit reading remains unread first-hand for a third consecutive cycle. | Tehran Times (fetch attempted, blocked) | N/A — not read | Not confirmed | No |
+| 3 December 2026 (re-confirmed 16 Dec) | Lloyd's List Intelligence's holiday pause re-confirmed still holding on direct re-fetch: 3 December remains the newest "Strait of Hormuz Brief," restating it "will return in the new year," attributed to the Maritime Intelligence Unit "pausing research over the holiday period." The 112.3 scenario (opposite-direction trigger during the pause) has still not arisen. | [Lloyd's List Intelligence](https://www.lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026) (fetched directly) | High | Re-confirmed directly | No |
+| n/a (standing-mandate angle, closed) | Two new numeric-anchor angles tried this cycle and closed: (1) EIA's own International Energy Statistics has no non-annual Gulf-producer crude *export* series (only annual, confirming the already-logged `INTL.txt` finding; the specific monthly series found are US-destination-focused, not foreign-producer); (2) Fujairah (UAE) weekly oil inventory data (FEDCom/FOIZ) is exclusively distributed by S&P Global Platts since its 2017 launch — a paid-tier product, Phase 1 rules it out regardless of its weekly cadence; (3) Kuwait's Central Statistical Bureau trade statistics are annual-PDF only. No new source class opened. | EIA international data pages (fetch/search); press.spglobal.com 2017-01-17 FEDCom launch announcement (search); Kuwait CSB (search) | N/A — negative findings | Confirmed dead ends | No |
+
+## Net reading from this cycle's signals (2026-12-16)
+
+The UKMTO/MARAD deep retry (due this cycle) found no new route and no new
+reading; the 20th UKMTO weekly report is not yet due (~18 Dec). The
+headline development is IMF PortWatch's tier-3 stall resuming with 7 new
+days through 2026-12-13 — its own daily series rises, not falls, over the
+same week UKMTO reported a sharp drop, which is weakly consistent with (not
+confirmation of) UKMTO's own verification-methodology caveat, logged
+strictly as tier-3 internal validation per GOVERNANCE.md, not as a fact
+that moves the gate. EIA and OPEC re-confirmed unchanged. Tehran Times
+blocked a third consecutive cycle. Lloyd's List's pause re-confirmed
+holding; the 112.3 gap remains theoretical, not live. Two new
+numeric-anchor angles (EIA international series, Fujairah/FEDCom) plus one
+repeat spot-check (Kuwait CSB) were tried and closed as dead ends. No model
+or methodology change recommended this cycle.
