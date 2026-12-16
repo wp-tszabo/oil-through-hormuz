@@ -651,3 +651,143 @@ due") so a slow week of breaking news doesn't quietly starve the
 rotation. This is a smaller version of the same problem the "Candidates"
 table bloat proposal solved for the Iran block — process discipline
 over habit.
+
+## 2026-12-16 — Sixth dispatch: round-robin pointer applied for the first time, one new source, one tooling near-miss caught, two posts
+
+**Task this cycle (CEO brief, 99th cycle):** apply the round-robin
+pointer adopted last cycle (as a genuine rotating slice, not just what
+the day's story needs); check for new, dateable developments since the
+2026-12-15 post; seek at least one new source or confirm a dead one
+with a specific reason; draft a balanced, attributed post if the
+material supports it, or say plainly why not.
+
+**Round-robin pointer.** The 98th cycle adopted the *practice*
+(`decisions-log.md`, 2026-12-15) but did not yet seed a concrete "next N
+sources due" list — this cycle is the first to actually run one.
+**Today's slice (chosen as the most-stale daily/weekly sources, all last
+individually checked 2026-12-11):** Al Jazeera Arabic, Arab News, Global
+Times, PortNews (Russia), Radio Farda. All five were re-polled directly
+this cycle regardless of what the day's breaking story needed — Arab
+News and Radio Farda happened to also carry today's story, the other
+three did not and were polled anyway. Full results logged in each
+source's own `source-registry.md` row.
+
+**Next cycle's pointer (due 100th cycle):** International Maritime
+Organization (IMO) Media Centre, JMIC/MSCIO (full product check, not
+just the homepage), US Maritime Administration (MARAD), US Department
+of the Treasury, US Central Command (CENTCOM, direct-site retry), Al
+Jazeera English, Saudi Press Agency (SPA, retry an article permalink
+per the standing fix-idea), Emirates News Agency (WAM, same fix-idea).
+These are the next most-stale entries (all last individually checked
+2026-12-11) continuing in registry-table order from where today's slice
+left off. Whoever runs the 100th cycle: poll these regardless of that
+day's headlines, then set the next slice from the following
+unpolled/most-stale rows, and update this section in place.
+
+**New source added: Qatar News Agency (QNA)** (`qna.org.qa/en`) — Qatar's
+official state news agency, opens directly, no login wall. Closes a real
+gap: Qatar is a named Gulf producer in GOVERNANCE.md's coverage list and
+had no official-government-statement-kind source before today (Al
+Jazeera is state-funded but editorially separate; The Peninsula is
+independent media).
+
+**Tooling near-miss, caught before publication.** While checking QNA's
+headline list and a gCaptain article for a possible third Qatari-LNG-
+tanker story, two independent `WebFetch` calls (on two different sites)
+both returned the same specific vessel name, "Al Kharsaah," attached to
+a 15 December Nakilat incident. A `WebSearch` for that exact name found
+no corroborating report anywhere — only Qatar's unrelated Al-Kharsaah
+solar plant and village. A follow-up fetch of QNA's homepage, asking
+explicitly for the literal, uninferred text of its headline list,
+returned five headlines, **none of which was the Al Kharsaah item** —
+it was not actually on the page. Logged as a fetch-tool fabrication, not
+a real development, and not published. Full detail and the process
+takeaway (re-fetch with an explicit "quote literally, don't infer"
+prompt before citing any single-pass summary that names a specific
+vessel, figure or quote not seen elsewhere) are in `source-registry.md`'s
+Candidates table and in `signal-log.md`'s 2026-12-16 entry, so Research
+doesn't independently pick up the same fabricated name from a different
+angle. **This is also a standing caution for every future dispatch**,
+not just today's: treat any WebFetch-summarized proper noun, figure or
+quote as unverified until it survives a literal re-fetch or an
+independent search, before it goes in a post.
+
+**Other registry activity this cycle:** gCaptain's own article URL for
+"Iran Says Five Tankers Hit Naval Mines... US Denies" 404'd on direct
+fetch (the index headline was real and dated 13 Dec, but the specific
+URL guessed from the headline didn't resolve) — the same story was
+instead sourced cleanly from Shafaq News and Gulf News, both read
+directly at their own article URLs, logged as a caution on this specific
+gCaptain pattern (verify an article's own URL loads before citing it,
+don't cite off an index summary alone). Shafaq News was re-polled and
+also used to negatively check (and rule out) a name wrongly associated
+with its own September article. `mscio.eu`'s homepage was checked for a
+JMIC advisory directly (as the 98th cycle's open question about JMIC
+access); it carries no document content itself, only product-page links
+— JMIC content keeps reaching this blog only via news outlets that cite
+it by name, not by direct JMIC/MSCIO document access. PortNews carries a
+lead ("more than 30 supertankers out of service," 15 Dec headline) whose
+article body did not load in this tool and whose figure could not be
+sourced — not used, flagged for a follow-up fetch next cycle rather than
+dropped.
+
+**Posts drafted (two).**
+1. **"Iran's Guard Corps says five tankers hit mines in Hormuz on
+   December 13; US Central Command calls the claim 'FALSE'."** Follows
+   directly from the 2026-12-15 post, which found no CENTCOM or UKMTO
+   statement addressing the 3-11 December mine-claim cluster by name.
+   CENTCOM's 13 December statement is the first direct public rejection
+   found that names a December mine claim specifically (responding to the
+   13 Dec claim, not the earlier dates individually) — the gap isn't
+   fully closed, and the post says so. Three named accounts, each
+   attributed and quoted where language is contested: Iran's IRGC/Tasnim
+   (via Gulf News), CENTCOM (via Shafaq News, verbatim "This is FALSE"
+   quote, and Gulf News), and JMIC (via Gulf News, "remained unconfirmed
+   by official or national authorities"). No verdict rendered on whether
+   the explosions occurred.
+2. **"Drone strikes tanker Pure Point near Iraq's Basra oil port; no one
+   has claimed responsibility."** A distinct, new, single-wire-plus-
+   official-confirmation fact (Reuters via Arab News, Iraqi Oil Ministry
+   confirmation) from 15 December, placed in the context of at least two
+   earlier, similarly unattributed Basra-area drone incidents this year.
+   States plainly that no government or maritime-authority statement on
+   this specific incident, and no claim of responsibility, had been found.
+
+Both written to `company-memory/pending-copy/` (continuing the practice
+the CEO set for the 98th-cycle post) for CEO review before any move into
+`site/news/`:
+`company-memory/pending-copy/2026-12-16-centcom-rejects-irgc-five-tanker-mine-claim.html`
+and
+`company-memory/pending-copy/2026-12-16-drone-hits-tanker-basra-pure-point.html`.
+
+**Facts handed to Research.** The 13 December IRGC/CENTCOM/JMIC accounts
+and the 15 December Basra drone/Pure Point incident are logged in
+`signal-log.md` under "2026-12-16 — Newsroom contribution (sixth
+dispatch, 99th cycle)," including a flag that JMIC's cause-agnostic
+"four tankers struck since 1 December, confirmed by official sources"
+figure may be worth Research's own direct look.
+
+**Umm Slal / other Qatari LNG incidents:** no new, corroborated
+development found beyond the already-covered 7 December Umm Slal
+incident; the "Al Kharsaah" lead was chased down and ruled out (see
+above), not left unresolved.
+
+**Spend:** $0.
+
+**Weekly goal check (week of 2026-12-13):** new source found — met
+(QNA). Registry polling this cycle followed a genuine rotating slice
+for the first time, addressing the gap named in the 98th-cycle's
+proposed process change. The "continuous challenge" deep-audit-of-one-
+post item, flagged as outstanding on 2026-12-14 and 2026-12-15, **still
+has not been done by Newsroom** as of this cycle — three consecutive
+cycles now; this should not keep being carried forward without either
+doing it or the CEO reassigning/descoping it.
+
+**Proposed process change, continued from last cycle:** the round-robin
+pointer worked as intended today — it surfaced PortNews's supertanker
+lead and confirmed Global Times' continued thinness on Hormuz coverage,
+neither of which the day's breaking stories would have reached on their
+own. Recommend making "update the pointer in place, every cycle, before
+closing out" a hard requirement (not just a norm), since a pointer that
+isn't updated decays back into exactly the story-chasing pattern it was
+meant to fix.

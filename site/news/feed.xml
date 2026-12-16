@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Empty Atom feed stub: no posts have been published yet (see
-  site/news/index.html). Valid, zero-entry XML is the honest state until a
-  real post exists; do not add a placeholder entry to fill it.
-
   When a post publishes: prepend a new entry element (newest first, same
   pattern as the root feed.xml for the daily estimate), and bump the
   updated element above to that entry's publish time. No generator script
@@ -18,8 +14,24 @@
   <link href="https://oilthroughhormuz.com/news/feed.xml" rel="self" />
   <link href="https://oilthroughhormuz.com/news/" />
   <id>https://oilthroughhormuz.com/news/feed.xml</id>
-  <updated>2026-12-15T02:15:00Z</updated>
+  <updated>2026-12-16T10:30:00Z</updated>
   <author><name>Hormuz Oil Tracker</name></author>
+  <entry>
+    <title>Drone strikes tanker Pure Point near Iraq's Basra oil port; no one has claimed responsibility</title>
+    <link href="https://oilthroughhormuz.com/news/2026-12-16-drone-hits-tanker-basra-pure-point.html" />
+    <id>https://oilthroughhormuz.com/news/2026-12-16-drone-hits-tanker-basra-pure-point.html</id>
+    <updated>2026-12-16T10:30:00Z</updated>
+    <published>2026-12-16T10:30:00Z</published>
+    <summary>Reuters reports a drone struck the tanker Pure Point while loading fuel near Iraq's Basra oil port on 15 December; Iraq's Oil Ministry confirmed the attack. No one has claimed responsibility, and two similarly unattributed drone strikes on tankers at Basra-area terminals this year are recalled for context.</summary>
+  </entry>
+  <entry>
+    <title>Iran's Guard Corps says five tankers hit mines in Hormuz; US Central Command calls the claim &#8220;FALSE&#8221;</title>
+    <link href="https://oilthroughhormuz.com/news/2026-12-16-centcom-rejects-irgc-five-tanker-mine-claim.html" />
+    <id>https://oilthroughhormuz.com/news/2026-12-16-centcom-rejects-irgc-five-tanker-mine-claim.html</id>
+    <updated>2026-12-16T10:15:00Z</updated>
+    <published>2026-12-16T10:15:00Z</published>
+    <summary>Iran's IRGC Navy said five tankers struck naval mines in the Strait of Hormuz since 13 December. CENTCOM posted on X that the claim is false; the Joint Maritime Information Center says the mine-strike claims remain unconfirmed by official or national authorities.</summary>
+  </entry>
   <entry>
     <title>Iran's Revolutionary Guard reports a new wave of tanker mine strikes near Hormuz; none of the December claims has been independently verified</title>
     <link href="https://oilthroughhormuz.com/news/2026-12-15-irgc-mine-strike-claims-unverified.html" />
