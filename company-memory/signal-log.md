@@ -1135,3 +1135,46 @@ what is contested and what has not been corroborated. Research's call
 whether the JMIC-cited "four tankers struck since 1 December, confirmed by
 official sources" figure (cause-agnostic) is worth a direct look at JMIC's
 own published assessment, separate from the unconfirmed mine-cause claims.
+
+## 2026-12-17 (100th cycle) entries
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| n/a (re-confirmation) | EIA Global Energy Security Data Hormuz supplement re-fetched directly: `4Q26` occurs 0 times, `3Q26` occurs 21 times, supplement's own release date still "November 16, 2026" (distinguished from the parent STEO's unrelated "December 8, 2026" monthly refresh). OPEC MOMR re-checked directly: still blocked (`403`, Cloudflare `cf-ray` present), 52nd consecutive cycle. | EIA (direct read); OPEC (fetch attempted, blocked) | High (EIA); N/A (OPEC, block confirmed) | Re-confirmed unchanged | No |
+| n/a (the flagged "real test" for this cycle) | UKMTO's 20th weekly report has **not yet published** as of 17 December. Direct fetch of `ukmto.org` still `403`; multiple web searches for a 20th report or any reading covering 10-16 December found nothing newer than the already-logged 19th report (161 transits, 3-9 Dec). Expected cadence (~18 Dec) means it is at most one day away, not yet due. | ukmto.org (fetch attempted, blocked); web search (no newer content found) | N/A | Honest negative — report does not yet exist, not a block artifact | No |
+| through 2026-12-13 (no change from 99th cycle) | IMF PortWatch tier-3 re-queried via direct `curl`: the 20 most recent rows are **identical to the 99th cycle's read** — newest row still 2026-12-13 (`n_total`=1). No new days this cycle, meaning last cycle's "stall resumed" was a one-time 7-day catch-up, not a live daily feed; too early to call a new stall (one flat cycle vs. the earlier six). | IMF PortWatch ArcGIS endpoint (queried directly via `curl`) | N/A — tier-3 validation use only | Re-queried, no change | No |
+| 14 December 2026 | UKMTO advisory 241-26: a tanker leaving the Strait of Hormuz was struck by an unknown projectile ~11nm northeast of Limah, Oman at 00:05 GMT, catching fire on its starboard side; no casualties reported; attribution unestablished. | [Gulf News](https://gulfnews.com/world/mena/unknown-projectile-strikes-tanker-near-oman-as-hormuz-tensions-persist-1.500782692), [SCMP](https://www.scmp.com/news/world/middle-east/article/3359666/tanker-set-ablaze-after-hit-projectile-strait-hormuz-region), [safety4sea](https://safety4sea.com/ukmto-reports-attack-on-tanker-vessel-off-oman/), [Newsquawk](https://www.newsquawk.com/headlines/ukmto-says-it-received-a-report-of-an-incident-11nm-northeast-of-limah-oman-in-which-a-tanker-was-struck-by-unknown-projectile-which-caused-a-fire-onboard), [gCaptain](https://gcaptain.com/tanker-struck-by-projectile-near-hormuz-sparking-fire/) (all read directly, headline/summary level) | High — primary source (UKMTO's own advisory) quoted consistently across at least five independent outlets | Primary source, multiply corroborated | No — qualitative incident, consistent with the already-elevated "disrupted"/"local" regime classification already in effect; not a transit/flow number |
+| 6-9 December 2026 (unconfirmed lead) | United Against Nuclear Iran (UANI, advocacy group) claimed U.S.-facilitated Hormuz transits hit a "new single-report campaign high" of 138 over a 96-hour window (~34.5/day). Direct fetch of UANI's own page returned `403`; no second source found repeating the specific figure. | UANI (`unitedagainstnucleariran.com/node/46657`, fetch attempted, blocked); web search summary only | Low-medium — single advocacy-source claim, not independently verified first-hand | Not confirmed — one source, not primary/official | No — logged as an explicit unconfirmed lead per the standing confirmation rule, not a fact |
+| ~9 December 2026 (unconfirmed context, not new) | CENTCOM reportedly said ~4,500 commercial vessels have transited the Strait under U.S. protection "in recent months" (a cumulative campaign count, not a weekly rate), per gCaptain's direct coverage of the statement. Does not confirm or deny the specific 3-9 December transit rate. | [gCaptain](https://gcaptain.com/centcom-says-4500-ships-have-transited-hormuz-under-u-s-military-protection/) (read via search summary; CENTCOM's own page `centcom.mil/MEDIA/PUBLIC-RELEASES/Article/4522490/` returned `403` on direct fetch) | Medium-high for the underlying CENTCOM statement; read via secondary coverage only, not confirmed first-hand | Primary-attributed but not independently fetched; a long-run cumulative figure, not specific to the window in question | No — recorded so it is not independently rediscovered and overweighted next cycle |
+| n/a (re-touch, no new finding) | JODI-Oil's data-availability page re-checked: latest month available is September 2026, posted 19 November 2026 (~7-week lag). JODI's licence rejection (`jodidata.org/terms-of-use.aspx`, "All such rights are reserved") was not re-read and stands unchanged — this is a cadence re-confirmation only, not a re-opening of the licence question. | jodidata.org/oil/ (read directly) | N/A | Re-confirmed, no licence change | No |
+
+## Net reading from this cycle's signals (2026-12-17)
+
+EIA and OPEC re-confirmed unchanged (52nd consecutive OPEC block). UKMTO's
+20th weekly report — flagged last cycle as "the real test" — has not yet
+published; reported as an honest negative, not a block, since the expected
+cadence puts it at most one day out. IMF PortWatch's tier-3 series shows no
+new days past 2026-12-13, meaning last cycle's apparent "resumption" was a
+one-time 7-day catch-up rather than a live feed resuming; flagged for a
+repeat check next cycle rather than assumed either way. One new, highly
+corroborated tier-2 incident (the 14 December Limah/Oman tanker attack) is
+logged but does not move the model — it is consistent with the regime
+already in effect. Two unconfirmed leads (UANI's 138-transit claim, a
+secondhand CENTCOM cumulative count) are recorded explicitly as leads, not
+facts, per the standing two-independent-source/one-primary confirmation
+rule. No model or methodology change recommended this cycle.
+
+## 2026-12-17 — Newsroom contribution (100th cycle)
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| 14 December 2026 (reported 15 Dec) | Qatar Gas Transport Company (Nakilat) said its gas carrier *Al Kharsaah* was struck by an "unidentified object" while transiting the Strait of Hormuz on 14 December; no crew injured. Al Jazeera's report called it the third Qatari-gas-carrier incident in recent weeks (after *Glasgow*, 2 Dec, and *Umm Slal*, 7 Dec). | [Al Jazeera](https://www.aljazeera.com/news/2026/12/15/qatar-lng-gas-carrier-hit-by-unidentified-object-in-strait-of-hormuz) (15 Dec, read directly, cross-checked with a second literal re-fetch and the AMP mirror — all three independently returned the identical vessel spelling "Al Kharsaah") | Medium — single outlet/single company statement; the specific vessel name could not be found in any other outlet or in QNA's own headline list as of 17 Dec | Not independently confirmed by a second source | No — qualitative incident; flagged below against the same-day UKMTO report Research already logged |
+| n/a (cross-reference, not a new fact) | This cycle's own Research entry above (14 Dec, UKMTO advisory 241-26, Limah/Oman, 00:05 UTC, five outlets) and the Al Kharsaah/Nakilat report above are both dated 14 December but neither source reviewed states whether they describe the same vessel or two separate incidents. Flagging explicitly so Research doesn't double-count or silently merge them. | n/a | n/a | Unresolved | No |
+
+Used as the basis for one post drafted this cycle:
+`company-memory/pending-copy/2026-12-17-nakilat-al-kharsaah-hit-hormuz-ukmto-separate-tanker.html`.
+The post states plainly that the link between the two reports is
+unconfirmed. Research's call whether the Al Kharsaah detail needs its own
+confirmation pass before (if ever) it would be regime-relevant — the
+already-logged Limah advisory is the load-bearing, well-corroborated fact,
+not the vessel name.
