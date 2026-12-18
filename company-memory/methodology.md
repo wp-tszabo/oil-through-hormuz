@@ -13294,3 +13294,221 @@ resuming before "the new year"; (e) EIA's 4Q26 release (~February 2027).
 4. MSCIO not independently re-checked for two cycles running — resume.
 5. UKMTO/MARAD deep retry not due again until ~104th cycle absent new
    evidence the block has changed.
+
+## 116. KR6 cycle — 2026-12-18 (101st cycle): EIA/OPEC reconfirmed unchanged (53rd OPEC block); UKMTO's 20th weekly report still not found; MSCIO's missed check resumed and found a genuinely new edition (unchanged threat picture); PortWatch tier-3 flat for a 2nd consecutive cycle past 12-13; two new single-sourced leads found and held, not promoted; no model change (type (c))
+
+**Delivery type: (c).** Brief: re-fetch EIA/OPEC directly; check specifically
+whether UKMTO's 20th weekly report has now published (flagged overdue-or-
+imminent last cycle); re-run IMF PortWatch; resume the MSCIO check skipped
+last cycle; retry Tehran Times; continue the input-widening mandate; give a
+clear recommendation.
+
+### 116.1 EIA and OPEC — re-fetched directly, both unchanged
+
+**EIA** (`eia.gov/outlooks/steo/report/energysecurity/article.php`, direct
+`curl`): **`3Q26` occurs 21 times, `4Q26` occurs 0 times**, "Release Date:
+November 16, 2026" verbatim on the supplement's own line. **OPEC MOMR**
+(`opec.org/opec_web/en/publications/202.htm`): `HTTP 403` (Cloudflare
+`cf-ray` present) — **53rd consecutive cycle blocked.**
+
+### 116.2 UKMTO's 20th weekly report — still not found, now at the edge of its own expected cadence
+
+Direct fetch of `ukmto.org` still `403`. Multiple targeted web searches for
+a 20th weekly report, for any reading covering 10-16 or 11-18 December, and
+for general Hormuz news dated 2026-12-18 found **nothing newer than the
+already-logged 19th weekly report** (161 transits, 3-9 Dec). Today is the
+18th — the expected ~18 December cadence noted at the 98th/99th/100th
+cycles means it may simply not be indexed by search yet rather than not
+published; this is reported as an honest negative, not a block, same as
+the 100th cycle's finding but now one day later with still nothing found.
+**Carried forward again, now overdue by the company's own estimate of its
+cadence — the single highest-priority check for the 102nd cycle.**
+
+A related, not-yet-independently-confirmed detail surfaced via search this
+cycle: a search-engine summary (not a direct read — Tehran Times remains
+blocked, see 116.4) attributes to the same 19th-report coverage two new
+numeric claims not previously logged: (a) UKMTO logging "two incidents in
+the Strait and six in the Gulf of Oman" during the 3-9 December window, and
+(b) a separate US count (**NCAGS, 189 facilitated transits for the same
+week, 94% matched to AIS/vessel reporting**) alongside UKMTO's 161. Neither
+claim was found in a second, independently-reachable source this cycle (a
+follow-up search specifically for "NCAGS 189" returned nothing matching).
+**Held as an unconfirmed lead, not logged as a fact** — same evidentiary
+problem as the already-open "verification not decline" quote (111.1/112.1):
+it traces to a single blocked source via a search paraphrase. If it holds
+up on a future direct read, a ~28-vessel gap between UKMTO's verified count
+and a comparable US facilitated-transit count for the identical week would
+be a useful, already-dated data point on how much of UKMTO's own "minimum
+verified" caveat matters in practice — flagged for the next time Tehran
+Times is readable, not promoted now.
+
+### 116.3 IMF PortWatch (tier-3) — re-queried directly, flat for a 2nd consecutive cycle past 2026-12-13
+
+Re-ran the documented ArcGIS query via direct `curl`. Result: the 20 most
+recent rows are **identical to the 99th and 100th cycles' reads** — newest
+row still `2026-12-13` (`n_total`=1), same values 12-07 through 12-12 (8,
+1, 12, 1, 1, 2). **No new days this cycle, 2nd consecutive cycle at this
+cap** after the 99th cycle's one-time 7-day catch-up. This is now the same
+shape as the earlier 6-cycle stall at 2026-12-06 in its early stages —
+still too early (2 of the prior stall's 6 cycles) to call a confirmed
+re-stall, but reported honestly as flat rather than assumed to be a live
+daily feed. **No change to the 114.3 validation reading** (tier-3 only,
+cannot move the currently-inactive gate).
+
+### 116.4 MSCIO — the skipped check resumed; a genuinely new weekly edition found, threat picture unchanged
+
+The 100th cycle's carry-forward flagged that MSCIO had gone two cycles
+without an independent re-check. Resumed this cycle: `mscio.eu` homepage
+`HTTP 200` (direct `curl`); the document folder itself still does not
+render through this tool (`403` on `mscio.eu/media/documents/` as an
+index), but **direct, dated-filename `curl` requests against the
+already-established naming pattern found a genuinely new edition**:
+`MSCIO_ATALANTA_WEEKLY_REPORT_04_DEC-11_DEC.pdf` (`HTTP 200`), one edition
+newer than the `27_NOV-04_DEC.pdf` last confirmed at the 97th/98th cycles.
+Two further filename guesses for an 11-18 December edition (`404`) confirm
+04-11 Dec is still the newest as of this cycle.
+
+**Read directly (`pdftotext`).** Threat levels **unchanged**: SEVERE in the
+Strait of Hormuz, SUBSTANTIAL in the Arabian Gulf, MODERATE in the Gulf of
+Oman (same as every prior Atalanta edition on file). 10 total VRA incidents
+this week (8 Attack, 1 Piracy, 1 Suspicious Activity); Strait of
+Hormuz/Gulf of Oman section lists seven dated alerts 4-8 December (ALERT
+201/26-UPDATE 01 through 207/26), including two specifically in the Strait
+of Hormuz itself (ALERT 206/26, 7 Dec, unknown-projectile attack; ALERT
+207/26, 7 Dec, LNG tanker fire ~9NM northeast of Khasab, Oman — a different
+vessel/date from the already-logged 14 December Limah advisory and the 14
+December Al Kharsaah/Nakilat report). Guidance language is verbatim
+unchanged from prior editions on file ("maritime security environment
+remains highly volatile," blockade/attack rationale identical). **This is
+a genuinely new, directly-read primary-adjacent source confirming the
+regime classification's qualitative picture (elevated incident rate,
+unchanged threat levels) has not shifted** — consistent with, not a change
+to, the model's existing "disrupted"/"local" classification. Logged in
+`signal-log.md`.
+
+### 116.5 Tehran Times — still blocked, now on a connection-level failure rather than the prior `503`
+
+Direct `curl` to the specific article URL returned `HTTP 000` with an
+agent-proxy error (`ws_closed_mid_exchange` — the tunnel closed before the
+exchange completed), not the `503` seen on the four prior consecutive
+cycles. A `WebFetch` retry on a guessed full-slug URL also returned `503`.
+**Still cannot read UKMTO's own "verification not decline" explanation
+first-hand — 5th consecutive cycle unreadable, now with two distinct
+failure signatures observed rather than one repeat.** No Wayback Machine
+fallback available in this tool, as previously noted. Per the 99th cycle's
+own carry-forward note ("if still blocked, treat as effectively exhausted
+for direct-read purposes and rely on secondary coverage only"), this is now
+past that threshold — recommend formally downgrading Tehran Times to the
+"rely on secondary coverage, stop re-attempting the direct fetch every
+cycle" status for this specific article, while still permitting a retry if
+a *new* Tehran Times URL surfaces on a different story.
+
+### 116.6 Two new single-sourced leads found via the general news sweep, neither promoted
+
+A new publisher not previously logged, IndustryWeek's recurring "Strait of
+Hormuz Watch" weekly snapshot (dated 2026-12-15, read directly), was found
+and checked against the confirmation rule:
+
+1. **"Between Dec. 3 and Dec. 15, [UKMTO] has reported nine vessel attacks"
+   and "UKMTO has recorded 24 total alerts in the Strait of Hormuz over the
+   last 30 days" (up from 19).** Both figures are attributed to UKMTO by
+   the page but sourced only to IndustryWeek's own aggregation; a targeted
+   second search for either figure found no second outlet repeating them.
+   **Single-sourced — held as a lead, not logged as a fact.**
+2. **A claim that Iranian FM Araghchi "has submitted a two-day plan for
+   reopening the strait to the U.S.," which the page presents as a new
+   December development** (attributed to Africanews/AP), requiring the US
+   to "honor its previous commitments from the June Memorandum of
+   Understanding." A follow-up search found only the same two-day-plan
+   proposal already reported from 2 November through 29 November (Rudaw,
+   29 Nov: "the proposal... remains on the table"), with no second outlet
+   independently dating a new submission to mid-December specifically.
+   **This is flagged as a specific risk, not just an unconfirmed lead:**
+   IndustryWeek's page may be restating Araghchi's standing "still on the
+   table" position as if it were a fresh December event, which would be a
+   dating error in IndustryWeek's own copy, not a new fact. **Not logged as
+   a new diplomatic development.** If this is picked up anywhere on the
+   site, it must not be presented as a new December submission without a
+   second source independently confirming the date — doing so would risk
+   the same "overstating what the evidence supports" category-4 shape as
+   the already-flagged UKMTO caveat, just on the diplomatic rather than the
+   numeric side.
+
+Neither item changes the model or the regime classification; both are
+recorded in `signal-log.md` as explicit leads.
+
+### 116.7 Standing input-widening mandate: the MSCIO find counts as this cycle's delivery under option (2)
+
+Per the standing proprietary-methodology mandate (add a cleared input, OR
+improve calibration, OR record a specific evidenced reason neither was
+possible), this cycle's concrete delivery is **116.4**: resuming a skipped
+routine check surfaced a genuinely new primary-adjacent reading (not a new
+source class, but new data from an already-cleared-for-citation publisher)
+that positively confirms, rather than merely fails to contradict, the
+model's current qualitative regime read. No new licence-cleared *numeric*
+anchor was found this cycle; the standing free-tier bucket-1 exhaustion
+finding (74th cycle and every re-confirmation since) is not re-litigated
+here since no new angle was tried on that specific front this cycle.
+
+### 116.8 "Always show a current estimate" check
+
+`site/data/hormuz.json` read directly: `for_date` **2026-12-16**, point
+**10.2**, band **[9.1, 19.1]**, anchor **3Q26**, `horizon_days` **77** of
+**92**, `extrapolated: null`, `suppressed: false`, regime
+**"disrupted"/"local"**, `regime_qoq_pct` **78.4**, band-gate
+`active: false`. Matches the CEO's pre-cycle figure exactly. Current,
+non-blank, within the tested horizon, not extrapolated. **No category-1
+finding.**
+
+### 116.9 Required summary for this cycle's KR6 brief
+
+- **Current prediction and band:** point **10.2**, band **[9.1, 19.1]**,
+  `for_date` 2026-12-16, horizon 77/92 days, not extrapolated — unchanged
+  since the 93rd-cycle reversion.
+- **New signals logged this cycle:** the new MSCIO Atalanta edition
+  (04-11 Dec, 116.4, threat levels unchanged); two new single-sourced leads
+  from IndustryWeek's "Strait of Hormuz Watch" (116.6, neither promoted,
+  one flagged as a possible mis-dated restatement of an old diplomatic
+  proposal); the NCAGS-189/two-incidents detail surfaced via search summary
+  only (116.2, unconfirmed, not logged as fact); Tehran Times now 5
+  consecutive cycles unreadable, recommend downgrading its retry priority.
+- **Latest validation error against official figures:** unchanged — no new
+  EIA release this cycle; last scored error remains the 3Q26 re-anchor
+  reading (-38.5% vs. persistence's -46.2%), carried since the 81st cycle.
+- **Latest tier-3 validation result:** IMF PortWatch re-queried directly;
+  **no new days past 2026-12-13**, flat for a 2nd consecutive cycle after
+  the 99th cycle's 7-day catch-up — too early to call a confirmed re-stall
+  (2 of the prior stall's 6 cycles) but reported honestly.
+
+### 116.10 Net effect, recommendation, and carry-forward
+
+**No category-1 or -3 issue found this cycle.** One **pre-emptive
+category-4 flag** per 116.6 item 2: if IndustryWeek's "new two-day plan
+submission" framing is picked up by Newsroom or the CEO, it must not be
+presented as a confirmed new December event without independent
+corroboration of the date — the evidence found this cycle is consistent
+with it being a restatement of Iran's standing (since November) position,
+not a new submission. **Recommendation: no model or methodology change.**
+The one test that could change the band-gate's holding state — UKMTO's
+20th weekly report — still has not published as of this cycle's checks,
+now at the edge of (today) or past (if the cadence is interpreted as
+"by the 18th") its own expected window.
+
+**Carry-forward priority order for the next cycle (102nd):**
+
+1. **UKMTO's 20th weekly report is now overdue by the company's own
+   estimate of its cadence** — check immediately on multiple angles (direct
+   origin, search, MSCIO's next Atalanta edition, which sometimes cites
+   UKMTO figures).
+2. Re-run the IMF PortWatch ArcGIS query to see whether it resumes past
+   12-13 for a 3rd consecutive flat cycle (which would start to look like a
+   genuine re-stall) or picks up new days.
+3. Tehran Times: per 116.5, treat as exhausted for direct-read purposes
+   unless a new URL for a different story surfaces; do not keep re-trying
+   the identical blocked URL every cycle without a reason to expect a
+   different result.
+4. If UKMTO's 20th report does publish, check it specifically against the
+   NCAGS-189 and "two incidents in Strait/six in Gulf of Oman" claims
+   surfaced this cycle (116.2) for a second, independent angle on both.
+5. UKMTO/MARAD deep retry not due again until ~104th cycle absent new
+   evidence the block has changed.

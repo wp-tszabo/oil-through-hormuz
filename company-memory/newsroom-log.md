@@ -981,3 +981,106 @@ awareness: a named vessel + a specific date, attached to a true general
 claim ("this is the Nth incident"), is exactly the shape of detail most
 worth a second, literal re-read of the source text before it goes in a
 draft, even when the surrounding sentence is accurate.
+
+## 2026-12-18 (101st cycle, eighth dispatch)
+
+**Sources polled.** Followed the day's breaking story rather than a cold
+round-robin slice, since a major, multi-outlet development surfaced early:
+Reuters-sourced reports (via Al Jazeera and gCaptain) that Iran hit at
+least eight oil tankers in 24 hours, a wartime record, and the separate
+sinking of the tanker *Lilac* off Djibouti on 16 December. Polled and
+logged in `source-registry.md`: Al Jazeera English (new liveblog/article
+items), gCaptain (three relevant items, all article URLs opened cleanly
+this time), Press TV (two IRGC-statement articles, with exact article
+URLs extracted as literal hrefs from the homepage rather than guessed —
+this worked cleanly, unlike guessed-ID attempts on other Iranian outlets),
+Iran International, Khaleej Times, The Peninsula (Qatar), Dawn, US
+Treasury (re-polled, no Iran-sanctions release since 8 Dec, list unchanged
+since 17 Dec), CENTCOM (re-polled direct site and a specific article URL,
+both still HTTP 403; no CENTCOM statement on today's claims found via
+search either, direct or secondary — a real, stated gap, not silence
+read as agreement).
+
+**New source added:** **The National** (UAE, Abu Dhabi — owned by
+International Media Investments, a UAE-government-linked holding company,
+editorially distinct from WAM) — opens directly, no paywall or login
+wall. Closes a gap between the UAE's fully independent voices (Gulf News,
+Khaleej Times) and its blocked state agency (WAM): The National sits
+between the two in ownership and needs that distinction stated plainly
+when cited, same as Al Jazeera's "state-funded but editorially separate"
+label.
+
+**Oman Observer retried** per the fix proposed in yesterday's
+continuous-challenge audit (the 2026-12-11 DNS failure might have been
+transient). Result: a *different* failure this time — the fetch tool
+itself reported the host as outside this session's allowed network
+domains and advised against retrying similar hosts. This reads as an
+environment/session-level restriction, not a confirmed site-side block,
+so it's flagged for the CEO/Build rather than written off — a different
+session might reach it.
+
+**Iran state-media standing block.** Tasnim, Yonhap, IRNA and Mehr are all
+on monthly retry (next due ~mid-January 2027) and were not retried this
+cycle; Fars remains on normal cadence but also wasn't retried today, since
+cycle time went to the breaking story and new-source search instead —
+carried forward, not abandoned.
+
+**Two posts drafted**, both held in `company-memory/pending-copy/` for
+CEO review:
+
+1. `2026-12-18-reuters-eight-tankers-record-day-iran-navy-mines-violators.html`
+   — Reuters' (via Al Jazeera and gCaptain) "at least eight tankers in 24
+   hours" report, with its named incidents (Fujairah/*Ocean Loyalty*,
+   *Mulberry*/Saudi Arabia, Basra drones, *Lilac*/Djibouti), set next to
+   Iran's IRGC Navy statement (via Press TV) describing four tankers
+   striking naval mines while "violating" its rules and declaring a "new
+   phase" of Hormuz management. The real editorial point here is a framing
+   contrast, not a numbers dispute: Western wire language calls these
+   Iranian "hits"/"attacks," Iran's own state broadcaster calls them mines
+   hitting rule-breakers, and the piece states plainly that neither source
+   says whether the IRGC's four-tanker mine claim is inside or separate
+   from the eight-tanker Reuters count. No CENTCOM/US/Gulf-state response
+   to either account was found.
+2. `2026-12-18-lilac-tanker-djibouti-india-search-missing-crew.html` — a
+   dedicated piece on the *Lilac* sinking, since it carries genuinely new,
+   separately-attributed detail beyond post 1's brief mention: UKMTO's own
+   warning (250-26), India's Ministry of External Affairs statement and
+   navy search involvement (12 Indian nationals aboard, two feared
+   missing), and an explicit, unresolved discrepancy between Djibouti's
+   port authority (four missing) and the Djibouti presidency as cited by
+   Reuters (seven missing). Flagging the overlap with post 1 openly: both
+   posts cover the *Lilac* incident at different levels of detail: the
+   CEO may reasonably choose to run only one, or both, since they serve
+   different reader questions (the broader pattern vs. this one ship's
+   casualties).
+
+**Correction made.** A residual fabricated detail — "Glasgow, 2 Dec,"
+left in `signal-log.md`'s 2026-12-17 Newsroom entry from before the CEO's
+same-day catch-and-fix on the *published* post — was found on review this
+cycle and corrected in place in `signal-log.md`, with a dated note
+explaining what changed and why, so the error doesn't propagate into
+Research's reading even though it was already fixed in the post itself.
+
+**Facts handed to Research:** see `signal-log.md`'s 2026-12-18 "Newsroom
+contribution" entry (the eight-tanker Reuters report, the *Lilac*
+sinking/casualty discrepancy, and the IRGC's four-tanker mine/"new phase"
+claim).
+
+**Spend:** $0.
+
+**Weekly goal check (week of 2026-12-13).** New source found: met (The
+National). Registry coverage: story-driven today rather than round-robin,
+a deliberate trade-off given the scale of the day's news — the round-robin
+slice resumes next cycle. Posts: 2 drafted, both substantial and
+multi-sourced, no padding.
+
+**Proposed process note this cycle.** Today's Press TV retrieval worked
+cleanly because the article URLs were extracted as literal hrefs from the
+already-open homepage, rather than guessed from an ID pattern (which is
+what has failed repeatedly for KUNA, SPA and WAM). Recommend treating
+"extract the literal href from an already-open index/homepage" as the
+standing first move for any JS-shell or guess-prone source, before trying
+a guessed article ID — it has now worked twice (Al Jazeera's `/where/iran/`
+on 2026-12-16/17, Press TV today) and failed zero times, versus guessed
+IDs which have a near-100% failure rate in this registry's own history
+(KUNA, SPA, WAM).

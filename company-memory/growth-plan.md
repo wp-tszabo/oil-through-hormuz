@@ -3668,3 +3668,154 @@ no outward contact, no monetization work (no owner-approved Phase 2
 decision exists in `decisions-log.md`, re-checked this cycle via `grep`
 against the Monetization/Phase-2 entries — none grant graduation) —
 measurement and a reasoned hold/no-hold read only, nothing shipped.
+
+## 34. 101st cycle (2026-12-18): in-progress week's day-5 mark (9) is now the weakest of any comparable week on file; `/sources.html` and `/news` both flat for a third straight cycle; hold continues, target miss read reinforced
+
+GoatCounter read directly with `GOATCOUNTER_API_TOKEN`: `stats/total` with
+an explicit `start=2026-09-28&end=2026-12-18` range (confirmed this is
+needed — a no-range call to this endpoint returns only a recent ~9-day
+window, as prior cycles already found) for the cumulative headline and the
+full day-by-day series; `stats/hits?limit=20` over the same explicit range
+(confirmed `more: false`) for the exhaustive per-path breakdown, with each
+path's own daily series inspected directly rather than only its total;
+`stats/locations` for 2026-12-17 through 2026-12-18 to confirm the two
+newest days are genuine zeros, not a reporting gap.
+
+**Headline numbers.**
+
+- **Cumulative total: 231 hits**, 2026-09-28 through 2026-12-18 (today
+  partial). **Unchanged from last cycle's reading (also 231, taken
+  2026-12-17 while that day was itself still partial).** 2026-12-17 has
+  now fully closed and added exactly **zero** hits — confirmed two ways:
+  the day-by-day series shows `2026-12-17: 0`, and `stats/locations` for
+  2026-12-17 through 2026-12-18 returns an empty stats array (`"stats":
+  [], "more": false`), consistent with zero hits recorded on either day,
+  not a missing-data artefact. 2026-12-18 (today) also reads 0 so far.
+  This is the first fully-closed zero-hit day since 2026-12-03 (noted in
+  the 87th cycle as "the first one in several weeks" at the time).
+- **Exhaustive per-path breakdown (every path with ≥1 hit, confirmed
+  `more: false`, sums exactly to 231): `/` 213, `/sources.html` 8,
+  `/history.html` 8, `/news` 1, `/strait.html` 1.** **Identical, path for
+  path and count for count, to last cycle's breakdown.** Nothing moved
+  anywhere on the site in the 24 hours since the last reading. `/faq.html`
+  still does not appear anywhere in the breakdown — zero cumulative hits,
+  25 days since launch (2026-11-23).
+- **No weekly close happened this cycle.** The week of 2026-12-07 is final
+  at 23 (unchanged, re-confirmed from the daily series: 3+3+4+2+5+4+2=23).
+  The week starting 2026-12-14 is now 5 of 7 days in: 12-14=3, 12-15=3,
+  12-16=3, 12-17=0, 12-18 (today, partial)=0 — **running total 9**,
+  identical to last cycle's day-4 total (also 9); day 5 added nothing
+  (matches GoatCounter's own server-computed `"weekly": 9` field on the
+  2026-12-14 bucket).
+- **Trailing 4-week total: still 100** (29+33+15+23 for the closed weeks
+  of 2026-11-16, -23, -30 and 12-07) — **unchanged from last cycle**,
+  since no new week has closed. Trailing 4-week average ≈25/week.
+
+**Day-5 comparison, run fresh this cycle against every comparable week's
+own raw daily series (not carried forward):**
+
+| Week starting | Day 1-5 hits | Day-5 running total | Eventual close |
+|---|---|---|---|
+| 2026-11-16 | 15,2,3,2,0 | 22 | 29 |
+| 2026-11-23 | 16,8,1,1,1 | 27 | 33 |
+| 2026-11-30 | 2,2,6,0,1 | 11 | 15 (lowest closed week) |
+| 2026-12-07 | 3,3,4,2,5 | 17 | 23 |
+| **2026-12-14 (this week)** | **3,3,3,0,0** | **9** | not yet closed |
+
+**This week's day-5 mark (9) is now the weakest of any of the last five
+weeks, including the weakest-eventual-close week on file (11-30, which
+still had 11 by day 5).** Two consecutive closed zero-days (12-17, 12-18
+partial) are driving it — every prior week's day-4/day-5 stretch had at
+least one nonzero day in it. This is a new low on this specific metric,
+not a restatement of last cycle's "9 through 4 days" reading: last cycle
+caught day 4 (12-17) only as a partial 0; it is this cycle that confirms
+day 4 closed at 0 for real and that day 5 (today) is also tracking at 0 so
+far.
+
+**Against the ≥180-by-2027-01-04 target:** three weekly closes remain
+(2026-12-14, -21, -28, closing on -20, -27 and 2027-01-03 respectively,
+all three inside the trailing window read on 2027-01-04 alongside the
+already-closed week of 12-07). Reaching 180 from here still needs those
+three to average **(180−23)/3 ≈ 52.3/week** — unchanged arithmetically
+from the last several cycles, since no week has closed to move it — but
+the *qualitative* evidence this cycle is more adverse than any prior
+reading: the one week currently in progress is tracking at its weakest-yet
+trajectory (9 through day 5, against a 33/week historical maximum and a
+15/week historical minimum-at-close), reinforcing rather than complicating
+the miss read.
+
+**Phase 2 evaluation threshold: no change.** Trailing 4-week average
+≈25/week (100/4) against the ~1,000/week threshold set in `okrs.md` (76th
+cycle, §7) — still ~40x below it, unchanged from last cycle.
+
+**Checking `/sources.html` and `/news` — this cycle's actual finding on
+point 3 of the brief.** Both paths are **completely unchanged for a third
+straight cycle (99th, 100th, 101st)**: `/sources.html` still exactly 8
+cumulative hits, `/news` still exactly 1 hit, ever (the 2026-12-12 hit,
+unchanged). Checked each path's own daily series directly for the newest
+days (2026-12-09 through 2026-12-18) to confirm this isn't a stale
+breakdown: `/sources.html` reads 0,0,0,1,1,1,0,0,0,0 across that window
+(the three 1s on 12-12/13/14 already on file from the 96th-98th cycles);
+`/news` reads 0,0,0,1,0,0,0,0,0,0 across the same window (the single
+12-12 hit, already on file). Neither path has received a single new visit
+since 2026-12-14. Seven news-blog posts have now shipped (per `okrs.md`'s
+G6 line, the seventh went live 2026-12-17, PR #69) with still exactly one
+hit, ever, anywhere under `/news`, and zero on any individual post page —
+this extends the readership-null pattern already noted in the 98th-100th
+cycles to a seventh post with no change.
+
+**Point 4 of this cycle's brief — does anything reopen the 92nd-cycle
+hold, per its own bar (a genuine traffic spike or a newly-met
+pre-committed condition)? No.**
+
+- The trailing 4-week arithmetic is unchanged (no week closed) — nothing
+  new to react to.
+- The in-progress week's trajectory moved, but in the adverse direction —
+  a new low on the day-5 comparison, not a spike.
+- `/sources.html` and `/news` are both completely flat for a third
+  straight cycle — the opposite of a spike or a newly-met condition.
+- Two consecutive closed/partial zero-hit days (12-17, 12-18) are
+  unremarkable on their own at this traffic volume (other zero/near-zero
+  days appear throughout the series, e.g. 2026-11-20, 2026-12-03), but
+  combined with the day-5 comparison above they are the most adverse
+  single data point this plan has logged in several cycles.
+
+**Point 5 — any new, $0, in-scope, non-monetization growth idea that is
+genuinely new (not a repeat)?** None found. The two previously surfaced
+but unshipped ideas (a repeated "what the range means" callout; a parallel
+`history.html` FAQ pointer) remain candidates, not recommendations, for
+the same reasons the 91st-100th cycles gave — and this cycle's evidence
+(a site-wide quiet two days, not a localized failure on any one page)
+gives no reason to believe either would move the current trajectory. No
+new action is proposed.
+
+**Recommendation: continue holding the ≥180-by-2027-01-04 target as a
+likely miss, per the standing 92nd/96th-100th cycle reads — reinforced,
+not merely restated, this cycle.** The in-progress week's day-5 mark (9)
+is now below every comparable week's own day-5 mark on file, including
+the weakest-eventual-close week (11-30, day-5 mark 11). With two of three
+remaining weekly closes still ahead and the one already in progress
+tracking at a new low, nothing in today's numbers offers a genuine reason
+to revisit the hold in either direction (no sudden spike to react to, no
+pre-committed condition newly met). Restating the standing suggestion for
+the owner/CEO's post-2027-01-04 conversation, since nothing this cycle
+moves it: treat a miss as close to already settled, not wait for the date
+to say so for the first time, and weigh explicitly that seven news-blog
+posts have produced no measured readership uptick on `/news` itself when
+discussing whether "more content" is the right lever going forward.
+
+**For next cycle, concretely:** (1) report the week-of-2026-12-14 close
+once it happens (2026-12-20, 2 days out) and the resulting trailing-4-week
+total (dropping the 29-hit week of 11-16, adding whatever this week closes
+at — current trajectory, 9 through day 5, suggests well under 23 unless
+days 6-7 add an unusually large amount); (2) keep watching `/sources.html`
+for whether the flat reading extends to a fourth cycle or a new hit
+appears; (3) keep watching `/news` for its first hit on any individual
+post page, or its first second hit on the index, now after seven posts
+with zero readership signal on either.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (no owner-approved Phase 2
+decision exists in `decisions-log.md`, re-checked this cycle via `grep`
+against the Monetization/Phase-2 entries — none grant graduation) —
+measurement and a reasoned hold/no-hold read only, nothing shipped.
