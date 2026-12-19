@@ -1084,3 +1084,134 @@ a guessed article ID — it has now worked twice (Al Jazeera's `/where/iran/`
 on 2026-12-16/17, Press TV today) and failed zero times, versus guessed
 IDs which have a near-100% failure rate in this registry's own history
 (KUNA, SPA, WAM).
+
+## 2026-12-19 (102nd cycle, ninth dispatch)
+
+**Task this cycle:** resume the round-robin registry pointer (the 101st
+cycle was deliberately story-driven instead); find at least one new source
+or confirm one dead; check for anything new on the Strait of Hormuz since
+yesterday's two posts; draft 1-3 balanced, attributed posts if the material
+supports it.
+
+**Round-robin pointer, resumed.** Polled the full slice due since the 100th
+cycle (carried forward because the 101st cycle was story-driven): Lloyd's
+List (still HTTP 403 — the holiday-pause risk flagged in
+`weekly-plans/2026-12-13.md` still can't be confirmed or ruled out, since
+the site itself is unreachable either way), S&P Global Commodity Insights
+(still HTTP 403), Sabq (English, retried homepage instead of an article URL
+— still HTTP 403, a site-wide block not a single-URL issue), Intellinews
+(retried a section URL — now a plain HTTP 403, a **different** signature
+from the JS/CAPTCHA interstitial seen 2026-12-15, logged as a change of
+block type rather than treated as the same result), Saudi Aramco News &
+Media (open, release list unchanged since the last check, no Hormuz item),
+Xinhua English (open, no Hormuz item, same standing thinness as Global
+Times), Kpler's blog (open, 101 post titles listed; one new, not-yet-opened
+lead flagged: "Mideast Gulf freight: A correction, not a collapse," 14 Dec),
+and **Maritime Executive**, opened at a specific article URL for the first
+time rather than just its headline list — this is where today's actual news
+came from (see below). Full detail in each row, `source-registry.md`.
+
+**What's new since yesterday.** Maritime Executive's homepage led to four
+pieces of genuinely new material: (1) Iran submitted documents to the IMO's
+Maritime Safety Committee this week calling the US blockade unlawful,
+countered by unnamed US officials citing Iran's own attacks and a
+CENTCOM-attributed 300+-diverted/15+-disabled count (17 Dec); (2) the
+tanker *Lilac*, reported by this blog's own 18 Dec post (via UKMTO/gCaptain)
+as having "subsequently sunk," is instead described as adrift with
+firefighting still under way (18 Dec) — a real reversal of a fact already
+published, not a minor update; (3) satellite/OSINT analysts named the
+tanker struck ~0005 GMT 14 Dec east of Musandam — the same time/place as
+the already-logged UKMTO Limah advisory 241-26 — as the *Acers*, with an
+Iranian military spokesman mocking the strike (14 Dec); (4) a loosely
+sourced "14 ships hit in three days" claim (17 Dec) that doesn't match or
+mention the already-covered Reuters eight-tankers-in-24-hours figure.
+Separately, Press TV's homepage (checked directly) carried two further 18
+Dec IRGC/Iran statements not previously registered: a "Persian Gulf Strait
+Authority" leniency announcement with a 31 Dec deadline, and a forward-dated
+(from 1 Jan 2027) 24-month ban on vessels that called at Israeli ports. A
+direct check of IMO's own Media Centre page, prompted by needing to verify
+a 171-incident/27-death figure Maritime Executive attributed to the IMO,
+found a lower, more recent official count (25 deaths, 6 Nov briefing) —
+logged as an unresolved discrepancy between two sources, not resolved
+either way.
+
+**Two new sources added, both Yemen, both prompted directly by today's lead
+story** (the Houthi movement is suspected, but has not claimed, the *Lilac*
+attack — this blog had no Yemeni voice of any kind before today to check
+that against): **Al Masirah (English)** (`english.masirahtv.net`), the
+Houthi movement's own English-language broadcaster — opens directly, no
+login wall, carries a live breaking-news ticker; checked specifically for
+any *Lilac*/Djibouti mention and found none. **Saba News Agency (Aden)**
+(`sabanew.net`), Yemen's internationally recognised government's official
+agency (distinct from the Houthi-controlled rival `saba.ye`, tried today and
+still HTTP 403, logged in Candidates) — opens directly; same negative check,
+same result. Both closures are logged as a stated gap in today's post, not
+treated as evidence either way.
+
+**Three posts drafted**, all in `company-memory/pending-copy/` for CEO
+review:
+1. `2026-12-19-lilac-tanker-adrift-not-sunk-houthis-suspected.html` —
+   states plainly that this blog's own prior post (18 Dec) reported the
+   *Lilac* sank, per UKMTO via gCaptain, and that Maritime Executive's 18
+   Dec report revises that to adrift-with-firefighting; sets the competing
+   missing-crew counts (four, per Djibouti's port authority; seven, per the
+   Djibouti presidency via Reuters) side by side without resolving them;
+   states Houthi suspicion without a claim, and reports the negative checks
+   of both new Yemeni sources.
+2. `2026-12-19-iran-strait-authority-leniency-offer-israel-port-ban.html`
+   — Iran's self-declared "Persian Gulf Strait Authority" leniency
+   announcement and the Israel-port transit ban, attributed throughout to
+   Press TV/Iranian state and military sources, with the latest unverified
+   IRGC mine claim folded in as context; states plainly that no US, Gulf
+   state, IMO, shipowner or insurer response was found.
+3. `2026-12-19-iran-imo-complaint-us-blockade-centcom-response.html` — the
+   IMO submission and the US officials'/CENTCOM's countering claims, with
+   the IMO-figure discrepancy stated as an open gap rather than silently
+   taking the higher secondary-sourced number.
+
+**Not written up as posts today, logged as leads for a future cycle
+instead of padding today's count:** Al Jazeera's 18 Dec report (bylined
+Heba Habib) on Iran's UN-level compensation demand against Bahrain, Saudi
+Arabia, Qatar, the UAE and Jordan (no response from any of the five found);
+the *Acers* identification and the Iranian spokesman's mocking quote; the
+loosely-sourced "14 ships in three days" claim. All three are logged in
+`signal-log.md`'s 2026-12-19 entry with full detail and reliability grades
+so the next cycle (Newsroom or Research) doesn't have to re-find them.
+
+**Facts handed to Research:** see `signal-log.md`'s 2026-12-19 "Newsroom
+contribution" entry — the *Lilac* status reversal, the two Yemen-source
+negative checks, the PGSA leniency/Israel-port-ban claims, the new IRGC
+mine claim, the IMO-submission/CENTCOM claims, and the IMO incident/death-
+toll discrepancy specifically flagged for Research's and the CEO's
+awareness before either figure is ever used as model input or published
+context.
+
+**Proposed process note this cycle (supplementary — this week's required
+proposal was already made 2026-12-18; offered anyway since it's directly
+evidenced by today's work):** when a post states that one side is
+"suspected" of an attack while another side hasn't claimed it (today:
+Houthis and the *Lilac*), check that suspected side's own media directly
+for a mention (not just a claim) before publishing, the way today's post
+checked Al Masirah and Saba (Aden) and reported the negative result
+explicitly. This is a small, mechanical addition to the existing
+"attribute every claim" rule that specifically serves "show the range of
+accounts" on attribution-contested incidents, and it only became possible
+today because a Yemeni voice finally exists in the registry.
+
+**Spend:** $0. No logins, paywalls or CAPTCHAs circumvented; the two new
+Yemeni sources, Maritime Executive, Press TV, Al Jazeera and the IMO page
+were all read directly, free and unauthenticated.
+
+**Next cycle's pointer (due 103rd cycle):** the next most-stale rows,
+continuing in table order from where today's slice left off: UKMTO (direct
+retry, though its secondary route stays the main channel), Splash247,
+Hellenic Shipping News, MarineLink, Nikkei Asia (try a specific article
+past the meter, not just the homepage), Korea Herald, @UK_MTO (X, via
+search), and Iranian officials' X posts (via search) — all last
+individually checked 2026-12-11, now the registry's most stale entries.
+Whoever runs the 103rd cycle: poll these regardless of that day's
+headlines, then set the next slice from the following unpolled/most-stale
+rows, and update this section in place. Also outstanding, carried forward
+rather than dropped: Fars News Agency's normal-cadence retry (not touched
+this cycle), KUNA's search-for-a-real-article-URL task, and opening Kpler's
+14 Dec "Mideast Gulf freight" post before citing it.
