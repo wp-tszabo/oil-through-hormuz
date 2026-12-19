@@ -13512,3 +13512,212 @@ now at the edge of (today) or past (if the cadence is interpreted as
    surfaced this cycle (116.2) for a second, independent angle on both.
 5. UKMTO/MARAD deep retry not due again until ~104th cycle absent new
    evidence the block has changed.
+
+## 117. KR6 cycle — 2026-12-19 (102nd cycle): EIA/OPEC/STEO reconfirmed unchanged (54th OPEC block); UKMTO's 20th weekly report still not found, now past its own expected cadence; IMF PortWatch flat for a 3rd consecutive cycle; CENTCOM's "170 redirected" blockade figure newly confirmed (2 independent outlets) as tier-2 colour; prior-cycle confirmation-tracking error on the "2 Strait/6 Gulf of Oman incidents" fact corrected; no model change (type (c))
+
+**Delivery type: (c).** Brief: re-probe EIA/OPEC/STEO, UKMTO/MARAD, IMF
+PortWatch, Lloyd's List directly; check specifically whether UKMTO's 20th
+weekly report has now published; continue tier-2 signal reading; recommend
+a model action or give an evidenced reason for none.
+
+### 117.1 EIA and STEO — re-fetched, unchanged; direct `curl` to EIA newly blocked today (infra, not data)
+
+Direct `curl` to `eia.gov/outlooks/steo/report/energysecurity/article.php`
+returned a new failure mode this cycle: `HTTP 403` with an Akamai
+`errors.edgesuite.net` reference ID, on both a bare and a browser-UA
+request — EIA's own edge network, not the agent proxy, and a different
+signature from any prior EIA block on file. **Worked around via `WebFetch`**,
+which read the page successfully: release date **"November 16, 2026"**
+verbatim, Table 4 Hormuz **3Q26 = 9.1** mb/d, Table 2 also shows 3Q26 = 9.1,
+**no 4Q26 anywhere**. `eia.gov/outlooks/steo/` (parent STEO) confirms release
+date **December 8, 2026**, forecast completed December 3, next release
+**January 12, 2027** — unchanged from 117.1's own prior-cycle readings, no
+new Table 3d month beyond the `202611` last-historical-month already loaded
+(`site/data/hormuz.json` → `production_source.last_historical_month`).
+**OPEC MOMR**: direct `curl` and `WebFetch` both blocked (`403`/`402`
+respectively, Cloudflare-shaped) — **54th consecutive cycle blocked.**
+**No change to any cleared input.** The new EIA curl-block signature is
+flagged for the next cycle to watch (3rd distinct failure signature on EIA
+direct-curl access in recent cycles: clean 200, then Akamai 403) — not
+itself a finding, since `WebFetch` still reaches the same content.
+
+### 117.2 UKMTO's 20th weekly report — still not found, now past the company's own ~18 December cadence estimate
+
+Direct fetch of `ukmto.org` still `403` (Cloudflare). Multiple fresh,
+differently-worded web searches (for a "20th" report, for "week ending"
+December coverage, for general Hormuz news dated 18-19 December) all
+returned nothing newer than the already-logged **19th weekly report** (161
+transits, 70 outbound/91 inbound, 3-9 Dec, published 11 Dec). Today is the
+19th — one day past the company's own ~18 December cadence estimate (the
+19th report published on a Friday, 11 Dec; the following Friday was 18
+Dec). **This is now a genuine overdue reading, not merely "at the edge" as
+framed in the 100th/101st cycles.** No evidence either way on *why*: could
+be a genuine publication gap (plausible given UKMTO's own 19th-report
+caveat about data-verification changes), a search-indexing lag, or the
+block simply hiding a report that exists. Checked MSCIO's Atalanta series
+as an alternate route (sometimes cites UKMTO figures): no edition newer
+than the already-logged 04-11 Dec report found (tried three plausible
+11-18 Dec filename patterns, all `404`; homepage reachable, `200`).
+**Carried forward again — the single highest-priority check for the 103rd
+cycle, now with "genuinely overdue" rather than "at the edge" as the
+framing.**
+
+### 117.3 IMF PortWatch (tier-3) — re-queried directly, flat for a 3rd consecutive cycle past 2026-12-13
+
+Corrected the query this cycle (a first attempt used the wrong field name,
+`chokepoint` instead of the documented `portname`, and the API returned a
+400 error rather than silently succeeding — caught and fixed before
+drawing any conclusion from it). The correct, documented query
+(`portname='Strait of Hormuz'`, `outFields=date,portname,n_total`,
+`orderByFields=date DESC`, `resultRecordCount=20`, `f=json` against
+`https://services9.arcgis.com/weJ1QsnbMYJlCHdG/ArcGIS/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query`)
+returned the same 20 rows as the 115th and 116th cycles, byte-identical:
+newest row still **2026-12-13** (`n_total`=1), 12-07 through 12-12 unchanged
+(8, 1, 12, 1, 1, 2). **3rd consecutive cycle at this cap**, after the 99th
+cycle's one-time 7-day catch-up. The prior stall at 2026-12-06 ran 6 cycles
+before catching up; this is half that, so **still too early to call a
+confirmed re-stall**, but the pattern is now closer to "probably a genuine
+multi-day ingestion lag recurring" than to noise. **Tier-3 only — cannot
+move the gate or the published figure.** No change to the 114.3 validation
+reading.
+
+### 117.4 Lloyd's List — re-confirmed directly, holiday pause still holds
+
+Direct fetch of the 3 December Hormuz Brief page again: no newer edition,
+page still states the Hormuz and Red Sea Briefs "will return in the new
+year," no firm date given. Unchanged from the 112th/116th cycles' reads.
+
+### 117.5 UKMTO/MARAD and Tehran Times — no new attempt, per standing carry-forward decisions
+
+Per the 116th cycle's explicit recommendation (116.5), Tehran Times was
+**not** re-tried on the identical blocked URL this cycle (5 consecutive
+cycles of `503`/connection failure is past the company's own "treat as
+exhausted" threshold; no new Tehran Times URL surfaced this cycle to
+justify a fresh attempt). UKMTO/MARAD's deep multi-route retry (Google
+cache, alternate domains) is not due again until ~104th cycle absent new
+evidence the block has changed; the routine origin check (117.2) still ran
+and still shows `403`.
+
+### 117.6 Tier-2 signal sweep: CENTCOM's "170 vessels redirected" figure newly confirmed; a richer single-sourced JMIC/CENTCOM roundup found; one prior-cycle confirmation-tracking error corrected
+
+**New confirmed fact.** CENTCOM's own 11 December X post states **170
+commercial vessels have been redirected** under the ongoing blockade.
+Read directly in two independent outlets reporting the identical figure
+from the same primary statement: [Gulf News, 11 Dec](https://gulfnews.com/world/mena/strait-of-hormuz-crisis-us-redirects-170-ships-as-blockade-of-iran-continues-1.500780736)
+("The latest update from US Central Command (CENTCOM) says 170 commercial
+vessels have been redirected") and [Shafaq News](https://www.shafaq.com/en/World/CENTCOM-US-diverted-170-ships-under-Iran-blockade)
+(same count, same attribution). This clears the confirmation bar (one
+primary/official source, CENTCOM, independently reported by two outlets)
+and is logged as fact in `signal-log.md`. It is contextual/qualitative —
+blockade enforcement activity, not a flow-volume measurement — and does
+not move the model.
+
+**New single-sourced roundup, not promoted.** A separate [Gulf News
+article, last updated 13 Dec](https://gulfnews.com/world/mena/us-iran-blockade-how-risky-is-the-strait-of-hormuz-gulf-shipping-threat-levels-revealed-1.500782368),
+citing JMIC and CENTCOM, gives several figures not found in any second
+outlet this cycle: 219 regional incidents since 1 March; four tankers
+struck in the Strait since 1 December; six Iranian attacks in the Gulf of
+Oman between 22 Nov-6 Dec; a ~138 vessels/day 2025 baseline through
+Hormuz; **95 US-facilitated transits from 10-12 December (~32/day)**; 182
+commercial vessels stationary at anchorages east of the strait; and,
+specifically for 11 December, CENTCOM figures of 170 redirected / 7
+disabled / 2 boarded (the redirected figure is independently confirmed per
+above; disabled/boarded are not). **Held as single-sourced leads**, not
+facts, except the already-confirmed 170 figure. One analytically
+interesting but still-qualitative cross-check: ~32/day against a ~138/day
+baseline is a ~77% shortfall, in the same range as UKMTO's independently
+reported "~80% below pre-war levels" — two differently-constructed metrics
+(a facilitated-transit count vs. UKMTO's verified-transit count) landing
+in a similar band, which is modest corroboration of the qualitative
+severity of the disruption, not a numeric anchor (different units, not a
+production or export series, single-sourced for the 32/day figure itself).
+
+**Correction to prior-cycle confidence tracking.** The 101st cycle
+(116.2/signal-log line ~1188) logged "UKMTO recorded two incidents in the
+Strait and six in the Gulf of Oman" as an *unconfirmed* lead, sourced only
+to a search-engine paraphrase of a blocked Tehran Times page. This was a
+regression: the identical figure (6 Gulf of Oman / 2 Strait / 0 Gulf, for
+the same 3-9 Dec window) was already independently confirmed two cycles
+earlier via **direct reads** of Press TV and Anadolu/aNews (signal-log
+line ~1005, ~99th/100th cycle), which this cycle's fresh direct re-fetch of
+both of those same two outlets reconfirms verbatim. **This specific figure
+is, and has been since the 99th/100th cycle, a confirmed fact, not a
+lead** — the 116th cycle's "unconfirmed" framing was in error. No new
+information results from this; it is a bookkeeping correction, logged so a
+future cycle does not re-run the same confirmation check from scratch. The
+**NCAGS "189 facilitated transits, 94% AIS-matched"** half of that same
+116.2 entry remains genuinely unconfirmed (no second source found this
+cycle either; the new 95-facilitated/32-per-day figure from 117.6 above is
+a different window and a different single source, not independent
+corroboration of the specific 189 figure).
+
+### 117.7 Standing input-widening mandate
+
+No new licence-cleared *numeric* anchor found this cycle. The free-tier
+producer-export-series search is not re-run from scratch this cycle (no
+new angle identified since the standing 74th-cycle exhaustion finding);
+this cycle's concrete work went into (a) correctly re-deriving the
+PortWatch query after catching a self-introduced field-name error, and (b)
+confirming a new tier-2 blockade-enforcement fact. Per the mandate's own
+terms, two verified findings (117.1-117.5's reconfirmations plus 117.6's
+new confirmed fact) are reported rather than a speculative new source name.
+
+### 117.8 "Always show a current estimate" check
+
+`site/data/hormuz.json` read directly: `for_date` **2026-12-17**, point
+**10.2**, band **[9.1, 19.1]**, anchor **3Q26**, `horizon_days` **78** of
+**92**, `extrapolated: null`, `suppressed: false`, regime
+**"disrupted"/"local"**, band-gate `active: false`. Matches the CEO's
+pre-cycle figure exactly. Current, non-blank, within the tested horizon,
+not extrapolated. **No category-1 finding.**
+
+### 117.9 Required summary for this cycle's KR6 brief
+
+- **Current prediction and band:** point **10.2**, band **[9.1, 19.1]**,
+  `for_date` 2026-12-17, horizon 78/92 days, not extrapolated — unchanged
+  since the 93rd-cycle reversion.
+- **New signals logged this cycle:** CENTCOM's "170 vessels redirected" (11
+  Dec), now confirmed by two independent outlets (117.6); a single-sourced
+  JMIC/CENTCOM roundup (219 incidents since 1 March, 4 tankers struck in
+  Hormuz since 1 Dec, ~138/day 2025 baseline, 95 facilitated transits 10-12
+  Dec, 182 vessels stationary east of the strait, 7 disabled/2 boarded)
+  held as leads; a bookkeeping correction promoting the "2 Strait/6 Gulf of
+  Oman incidents" figure from "unconfirmed" back to its correct "confirmed"
+  status (117.6); NCAGS-189 still unconfirmed.
+- **Latest validation error against official figures:** unchanged — no new
+  EIA release this cycle; last scored error remains the 3Q26 re-anchor
+  reading (-38.5% vs. persistence's -46.2%), carried since the 81st cycle.
+- **Latest tier-3 validation result:** IMF PortWatch re-queried directly
+  (after fixing a self-caught query error); **no new days past
+  2026-12-13**, flat for a **3rd consecutive cycle** — not yet called a
+  confirmed re-stall (half the length of the prior 6-cycle stall) but
+  reported honestly as a pattern worth watching rather than noise.
+
+### 117.10 Net effect, recommendation, and carry-forward
+
+**No category-1, -3 or -4 issue found this cycle.** **Recommendation: no
+model or methodology change.** The evidence that would change this
+recommendation is unchanged from the 115th/116th cycles' framing: (a)
+UKMTO's 20th weekly report, whichever direction it points — now genuinely
+overdue rather than merely due; (b) a 4th consecutive flat IMF PortWatch
+cycle, which would start to make a renewed tier-3 stall a real pattern
+worth separately flagging to the CEO as a reachability note (not a model
+input either way); (c) OPEC's MOMR becoming reachable; (d) Lloyd's List
+resuming; (e) EIA's 4Q26 release (~February 2027).
+
+**Carry-forward priority order for the next cycle (103rd):**
+
+1. **UKMTO's 20th weekly report is now genuinely overdue** — check
+   immediately, multiple angles, and if still absent consider whether this
+   itself (an apparent multi-week gap in a previously-weekly series) is
+   worth a dedicated, better-sourced search rather than the same query
+   wording repeated.
+2. Re-run the IMF PortWatch query (using the corrected `portname` field
+   confirmed working this cycle) to see whether a 4th consecutive flat
+   cycle makes the re-stall pattern worth a standalone flag.
+3. If a new Tehran Times URL on a different story surfaces, it may be
+   tried; do not re-attempt the same blocked URL without reason.
+4. If UKMTO's 20th report does publish, check it against the still-open
+   NCAGS-189 lead and the new 95-facilitated-transit figure for a second
+   independent angle on both.
+5. UKMTO/MARAD deep multi-route retry not due again until ~104th cycle.
