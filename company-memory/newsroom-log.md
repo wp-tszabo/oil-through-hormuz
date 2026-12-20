@@ -1215,3 +1215,142 @@ rows, and update this section in place. Also outstanding, carried forward
 rather than dropped: Fars News Agency's normal-cadence retry (not touched
 this cycle), KUNA's search-for-a-real-article-URL task, and opening Kpler's
 14 Dec "Mideast Gulf freight" post before citing it.
+
+## 2026-12-20 (103rd cycle, tenth dispatch)
+
+**Task this cycle:** continue the round-robin registry pointer in table
+order from where the 102nd cycle left off (UKMTO direct retry, Splash247,
+Hellenic Shipping News, MarineLink, Nikkei Asia, Korea Herald, @UK_MTO via
+search, Iranian officials' X posts via search), plus the outstanding Fars
+News retry, KUNA real-article-URL search, and opening Kpler's 14 Dec
+"Mideast Gulf freight" post; check the three carried-forward leads
+(Al Jazeera compensation demand, the *Acers* identification, "14 ships in
+three days") for new developments; draft 1-3 posts if the material
+supports it.
+
+**Registry slice polled, full detail in `source-registry.md`'s 2026-12-20
+entry.** UKMTO: direct retry, still HTTP 403 (third confirmed block).
+Splash247: homepage still open with dated headlines, but a specific
+article URL (both a homepage-guessed one and the real one found via
+search) returned HTTP 403 on direct fetch — a new, narrower finding that
+the homepage isn't blocked but individual articles are; downgraded to
+headline-level access pending a fix. Hellenic Shipping News: open, no
+Hormuz-specific headline at check time. MarineLink: open on retry after
+one timeout; gave a working secondary route to UKMTO advisory text (15,
+16 Dec items). Nikkei Asia: searched for a specific December article per
+the standing instruction; none found in several related queries, so even
+the meter itself couldn't be tested — fourth consecutive cycle with zero
+usable Nikkei content. Korea Herald: open, still no Hormuz item, third
+consecutive negative check. @UK_MTO (X) and Iranian officials' X posts:
+both searched again; no December 2026 post found by either, only
+pre-December items resurfaced — logged as a continuing dead end via this
+route, with December Iranian-official statements instead reaching this
+blog through Press TV/Al Jazeera's own reporting of briefings, not X
+directly. Fars News Agency: a fifth distinct URL pattern tried, still
+HTTP 503 — fourth consecutive cycle with the identical signature, treated
+as a standing block with only passive search-monitoring from here. KUNA:
+a `site:kuna.net.kw`-style search for a real article URL, third
+consecutive cycle with the same negative result (every hit a third party
+citing KUNA, not a KUNA page) — recommend the next cycle try a genuinely
+different method rather than repeat this search pattern. Kpler's 14 Dec
+"Mideast Gulf freight" post: opened directly, gave a dated, attributed
+Hormuz crude-clearance figure (7.5 Mb/d, week to 12 Dec, roughly half the
+13.5 Mb/d pre-war baseline it cites) and VLCC-freight figures, now logged
+in the registry's Active row and handed to Research via `signal-log.md`.
+
+**New source added:** Cyprus Mail (Cyprus, independent media) — opened
+directly via a specific article URL found through search; gave the most
+detailed single-outlet account of a named vessel's ownership, flag and P&I
+insurer found in the registry to date, and closes a standing gap (no
+Cypriot voice existed before today). Full detail in `source-registry.md`'s
+Active sources table.
+
+**Carried-forward leads, checked for developments.** The Al Jazeera
+compensation-demand lead cleared up on direct read: Al Jazeera's 18
+December article (bylined Heba Habib) is a renewal of an April 2026 demand,
+carrying a fresh quote from Foreign Ministry spokesperson Esmaeil Baghaei
+("We will not let this matter go, and they must pay compensation"); no
+response from Bahrain, Saudi Arabia, Qatar, the UAE or Jordan was found in
+that article or in a fresh search this cycle. The *Acers* identification
+lead cleared the blog's own attribution bar: Cyprus Mail (read directly),
+Maritime Executive (read directly), and Greek Reporter/Greek City Times
+(read via search index after both returned HTTP 403 on direct fetch) all
+independently name the same vessel with matching ownership/flag/incident
+detail, even though Iran's mine claim stays unlinked to it by name
+everywhere checked. The "14 ships in three days" claim was checked again;
+no second source found, still a single-sourced lead not used in a post.
+
+**What's new since yesterday, beyond the carried-forward leads.** Al
+Jazeera's 19 December explainer on Iran's IRGC statement that it will
+watch ship-to-ship oil transfers "with greater sensitivity" carried a rich
+set of differing flow-level figures (UKMTO, CENTCOM, Reuters, the Wall
+Street Journal, Kpler, Windward, Xeneta) that disagree depending on metric
+and source — used as today's main post. A 20 December Al Jazeera live blog
+surfaced an unconfirmed, undated, no-detail IRGC claim of four tankers hit
+by mines and a "greater risk" warning from Iran's top military commander,
+Ali Abdollahi; this was **not** written up as a post — too thin (no time,
+no location, no confirmation, no CENTCOM response, and no dated statement
+from Abdollahi found anywhere else) — and is logged as a lead for the next
+cycle instead.
+
+**Three posts drafted**, all in `company-memory/pending-copy/` for CEO
+review:
+1. `2026-12-20-irgc-ship-to-ship-transfers-flow-estimates-diverge.html` —
+   Iran's IRGC statement on ship-to-ship transfers plus the diverging
+   UKMTO/CENTCOM/Reuters/WSJ/Kpler/Windward/Xeneta flow and transit
+   figures Al Jazeera's 19 Dec report cited, with no verdict on which
+   figure is right and explicit note that no US/CENTCOM response to the
+   mine claim was reported.
+2. `2026-12-20-acers-tanker-named-abandoned-musandam-iran-mine-claim-unlinked.html`
+   — resolves the carried-forward *Acers* lead: names the vessel per four
+   independent outlets, states UKMTO's own advisory did not name it, and
+   states plainly that no outlet links Iran's mine claim to this vessel
+   specifically and no owner/manager/flag-state or UKMTO statement
+   confirming the identity had been published at the time of writing.
+3. `2026-12-20-iran-renews-compensation-demand-five-arab-states-silent.html`
+   — resolves the carried-forward compensation-demand lead: Baghaei's
+   renewed demand, the April-2026 origin, two independent analysts'
+   assessments (not official statements), and the stated absence of any
+   response from the five named states.
+
+**Facts handed to Research:** see `signal-log.md`'s 2026-12-20 "Newsroom
+contribution" entry — Kpler's 7.5 Mb/d Hormuz-clearance figure, the
+UKMTO-174-transit/US-209-transit figures and the Windward/Xeneta attack
+counts, the *Acers* vessel-identity confirmation, Baghaei's renewed
+compensation demand, and the thin 20 Dec four-tanker/Abdollahi lead —
+all with reliability grades and the explicit note that none of these move
+the model this cycle.
+
+**Proposed process note this cycle.** Splash247 today showed a pattern
+worth naming as a standing check: a source's homepage being open does
+**not** imply its individual article URLs are open too (Splash247's
+homepage gave clean, dated headlines; both a homepage-guessed article URL
+and the actual article URL found via search returned HTTP 403). This is
+the mirror image of the KUNA/SPA/WAM "JS-shell homepage, guessed-ID
+article" failure mode already in the registry's history, and of the
+Press TV/Al Jazeera "article URLs work, homepage didn't need to" success
+documented in recent cycles. Recommend the registry's access column
+distinguish homepage-level from article-level access explicitly for every
+source going forward (not just when a discrepancy is found), since both
+directions of mismatch have now occurred and either one silently breaks a
+future citation if assumed rather than checked each time.
+
+**Spend:** $0. No logins, paywalls or CAPTCHAs circumvented. Greek City
+Times and Greek Reporter were read via WebSearch's indexed snippets, not
+by direct page fetch, after both returned HTTP 403 — disclosed as such in
+the post's own source list, consistent with "read, don't scrape" (search
+is a reading method) and with being transparent about the access method
+used for each citation.
+
+**Next cycle's pointer (due 104th cycle):** continue the round-robin from
+the next most-stale rows (the ones not touched in this slice or the
+102nd's): Lloyd's List (still unreachable, holiday-pause status
+unconfirmable either way), S&P Global Commodity Insights, Sabq (English),
+Intellinews, and the wire-service/tool-side-failure group (Reuters, AP,
+BBC, Kyodo, NHK World) — all worth a fresh direct retry to see if the
+tool-side failure has lifted. Also retry KUNA with a genuinely different
+method (its own Arabic search function, not another `site:` query) and
+Fars News Agency with a mirror-domain search (the approach that worked for
+Press TV, not yet tried for Fars). Follow up on today's thin 20 December
+IRGC four-tanker/Abdollahi lead if any confirming detail (time, location,
+CENTCOM response) surfaces.
