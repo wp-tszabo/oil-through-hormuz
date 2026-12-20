@@ -44,9 +44,27 @@
   </url>
   <url>
     <loc>https://oilthroughhormuz.com/news/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://oilthroughhormuz.com/news/2026-12-20-iran-renews-compensation-demand-five-arab-states-silent.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://oilthroughhormuz.com/news/2026-12-20-acers-tanker-named-abandoned-musandam-iran-mine-claim-unlinked.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://oilthroughhormuz.com/news/2026-12-20-irgc-ship-to-ship-transfers-flow-estimates-diverge.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://oilthroughhormuz.com/news/2026-12-19-iran-imo-complaint-us-blockade-centcom-response.html</loc>
