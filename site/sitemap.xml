@@ -44,9 +44,27 @@
   </url>
   <url>
     <loc>https://oilthroughhormuz.com/news/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://oilthroughhormuz.com/news/2026-12-21-irgc-two-more-mine-claims-19-20-december.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://oilthroughhormuz.com/news/2026-12-21-basra-drone-strikes-sht2-ophelia1-third-incident.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://oilthroughhormuz.com/news/2026-12-21-rubio-80-percent-normal-ukmto-80-percent-below-prewar.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://oilthroughhormuz.com/news/2026-12-20-iran-renews-compensation-demand-five-arab-states-silent.html</loc>

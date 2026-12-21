@@ -13921,3 +13921,205 @@ PortWatch resuming past 2026-12-13.
 5. If UKMTO's 20th report does publish, check it against the still-open
    NCAGS-189 lead and the 117.6 95-facilitated-transit figure for a second
    independent angle on both.
+
+## 119. KR6 cycle — 2026-12-21 (104th cycle): UKMTO's 20th weekly report still not found (now 3+ days overdue, 4th consecutive cycle flagging it); IMF PortWatch flat for a 5th consecutive cycle; a second MSCIO "next-in-sequence" filename found and confirmed mis-dated (2025, not 2026); the UKMTO/MARAD deep multi-route retry re-run per carry-forward, no new route found; no model change (type (c))
+
+**Delivery type: (c).** Brief: independently re-fetch EIA/STEO, OPEC, UKMTO/
+MARAD (including the deep multi-route retry due this cycle), IMF PortWatch,
+Lloyd's List; check specifically whether UKMTO's 20th weekly report has
+published and whether Lloyd's List has resumed; continue the tier-2 sweep;
+recommend a model action or an evidenced reason for none.
+
+### 119.1 EIA/STEO and OPEC — re-fetched directly, unchanged
+
+Bare `curl` (no User-Agent header) to
+`eia.gov/outlooks/steo/report/energysecurity/article.php` returned `HTTP 200`
+this cycle (79,158 bytes) — the Akamai-edge `403` seen with a UA string on
+the last two cycles reproduced again when a UA was sent
+(`curl -A "Mozilla/5.0"` → `403`, 432-byte body), confirming the block is
+UA-conditioned rather than a general origin block. Read the full page
+directly (not via `WebFetch` this time): release date **"November 16,
+2026,"** Table 4 Hormuz **3Q26 = 9.1** mb/d (series 2Q25-3Q26: 21.1, 21.4,
+21.6, 15.0, 5.1, 9.1), Table 2 companion chokepoints **3Q26 Hormuz = 9.1**
+(matches Table 4), **no 4Q26 column anywhere** on the page. Parent
+`eia.gov/outlooks/steo/` (also bare `curl`, `HTTP 200`): Release Date
+**December 8, 2026**, Forecast Completed December 3, 2026, **Next Release
+Date January 12, 2027** — unchanged. **OPEC MOMR**: direct `curl` to
+`opec.org/opec_web/en/publications/202.htm` returned `HTTP 403`; `WebFetch`
+to the same URL returned `HTTP 402` — **56th consecutive cycle blocked**,
+same Cloudflare-shaped signature as every prior cycle since the 53rd. No
+change to any cleared input. (Noted for the record: this cycle's EIA bare-UA
+success plus the confirmed UA-conditioned block is new information about
+*why* the Akamai 403 appeared the last two cycles — not itself a finding
+about the data, which is unchanged.)
+
+### 119.2 UKMTO's 20th weekly report — still not found; now a 4th consecutive cycle flagging it as overdue
+
+Direct fetch of `ukmto.org` still `HTTP 403` (Cloudflare). Two freshly-worded
+web searches (one for a "20th" report / "week 20" coverage, one for general
+Hormuz news dated 19-21 December) both returned nothing newer than the
+already-logged **19th weekly report** (161 transits, 70 outbound/91 inbound,
+3-9 Dec, published 11 Dec). Today is the 21st — **3 days past** the
+company's own ~18 December cadence estimate, the 4th consecutive cycle
+(101st-104th) in which this specific check has come back negative. One
+search result surfaced a phrase ("UKMTO's December 18 weekly overview")
+inside a search engine's own synthesized summary, not inside any indexable
+article; chased directly via two further targeted searches
+("UKMTO 'December 18' weekly overview," "UKMTO transits 'outbound' 'inbound'
+December 17") and found **no primary document or article actually dated or
+covering 10-16/17 December** — every citable result still resolves to the
+19th report's own 11 December figures. Treated as a search-synthesis
+artifact, not a sighting, and not logged as a fact. **No evidence either way
+on cause** (publication gap vs. indexing lag vs. the standing block hiding a
+real report) — same honest-negative framing as the 101st-103rd cycles, now
+one cycle further overdue.
+
+### 119.3 UKMTO/MARAD deep multi-route retry (due this cycle per 118.11 carry-forward) — re-run, no new route found
+
+Per the 102nd cycle's carry-forward item 3, the deep multi-route retry was
+due again this cycle. Tried: `ukmto.org` origin (`403`, unchanged);
+`maritime.dot.gov/content/maritime-advisories` (MARAD origin, `403`,
+unchanged — the same block as every prior cycle, not a new signature);
+`gov.uk/government/news/ukmto-weekly-update` (`404`, unchanged — confirms
+again there is no such page, not that it is blocked). No new alternate route
+was identified or attempted this cycle beyond repeating the three already on
+file (origin, MARAD, gov.uk) — the Google-cache route tried in the 95th
+cycle (also `403`) was not retried, since nothing suggests Google's cache
+policy for this domain has changed. **Verdict: block re-confirmed on all
+three known routes, no new route found.** This retry is not due again until
+the evidence changes (a new routing idea) or roughly the 110th cycle on the
+existing ~8-cycle cadence, whichever comes first.
+
+### 119.4 A second MSCIO "next-in-sequence" filename found, fetched, and confirmed mis-dated — same failure mode as 118.3, now a repeatable pattern worth naming explicitly
+
+Following the same filename-guessing approach that worked (accidentally) in
+the 103rd cycle, six candidate MSCIO Atalanta weekly-report filenames were
+tried directly against `mscio.eu/media/documents/`. Five 404'd; one —
+`MSCIO_ATALANTA_WEEKLY_REPORT_19_DEC-_25_DEC.pdf` — returned `HTTP 200`
+(1.3MB, 9 pages). Fetched and read in full: every page header reads **"WEEK
+19TH DEC TO 25TH DEC 2025"** (not 2026) — confirmed internally throughout
+(piracy statistics chart spans "Nov 2023 - Dec 2025," the incident log's
+newest entry is dated "07 NOV" with no year marker consistent with late
+2025, "Total Incidents 0," pure Gulf-of-Aden/Somalia piracy content, zero
+Strait-of-Hormuz content). **Verdict: checked and correctly rejected, not
+used** — identical failure mode to 118.3 (the 12-18 Dec file). **Pattern now
+confirmed twice in two consecutive cycles**: MSCIO appears to host a
+full prior-year (2025) archive at filename patterns indistinguishable from
+what a live 2026 edition would use, which means guessing filenames by
+pattern from this publisher is **not a reliable discovery method** — every
+hit must have its in-document date read before being treated as new data,
+and a filename-pattern "hit" is weak evidence, not a finding, until that
+check is done. Recorded explicitly so a future cycle does not spend time
+re-deriving this lesson from scratch, and so "a file at the expected next
+filename returned 200" is never read as a positive signal on its own.
+
+### 119.5 IMF PortWatch (tier-3) — re-queried directly, flat for a 5th consecutive cycle
+
+Re-ran the documented query (`portname='Strait of Hormuz'`,
+`outFields=date,portname,n_total`, `orderByFields=date DESC`,
+`resultRecordCount=20`, `f=json`) directly against the ArcGIS endpoint.
+Result: newest row still **2026-12-13** (`n_total`=1), 12-04 through 12-12
+unchanged (0, 1, 1, 6, 1, 2, 2, 1, 12, 1, 1, 2 — byte-for-byte consistent
+with the 118th cycle's read, modulo the longer row window returned this
+time). **5th consecutive cycle at this cap** (101st-104th + the 100th
+cycle's own crossing), extending the re-stall the 118th cycle (118.4)
+already confirmed. **Tier-3 only — cannot move the gate or the published
+figure.** Continues to support 118.11's reachability finding: PortWatch's
+practical update cadence this quarter has been roughly one real refresh per
+4-6 cycles, not daily, which bears on how much near-term validation weight
+it can carry regardless of today's non-result.
+
+### 119.6 Lloyd's List — re-confirmed directly, holiday pause still holds
+
+Direct fetch of the 3 December Hormuz Brief page again: identical text,
+"The Maritime Intelligence Unit is pausing research over the holiday
+period... The Strait of Hormuz and Red Sea Briefs will return in the new
+year," no firm date given, no newer edition listed in "Related content."
+Unchanged from the 109th/112th/116th-118th cycles' reads.
+
+### 119.7 Tier-2 signal sweep: no new confirmed fact found this cycle
+
+Two freshly-worded searches for Hormuz/Iran shipping news dated 19-21
+December returned nothing newer than material already logged in the 103rd
+cycle's Newsroom dispatch (the Al Jazeera "ship-to-ship transfers" and
+"compensation demand" pieces, the Acers tanker identification, and the
+20 December live-blog IRGC mine claim already held as an unconfirmed lead
+per signal-log.md). No new numeric transit, flow, or incident figure
+surfaced. The general incident drumbeat (tanker strikes, IRGC statements)
+continues at the same qualitative level already on record and is not
+re-logged. **No new tier-2 entry filed this cycle** beyond the MSCIO
+rejection (119.4), which is logged as a checked-and-rejected non-fact, not
+a signal.
+
+### 119.8 Standing input-widening mandate
+
+No new licence-cleared *numeric* anchor found or attempted this cycle; the
+free-tier producer-export-series search remains exhausted per the standing
+74th-cycle finding. This cycle's concrete work went into (a) independently
+reconfirming the standing EIA/OPEC/UKMTO/Lloyd's List state with a bare-UA
+EIA fetch that both succeeded and explained the prior two cycles' Akamai
+403s (119.1), (b) running the UKMTO/MARAD deep multi-route retry due this
+cycle and finding no new route (119.3), and (c) catching and rejecting a
+second mis-dated MSCIO document, which upgrades 118.3 from a one-off catch
+to a confirmed, repeatable publisher-side gotcha worth naming explicitly
+(119.4) so future cycles don't waste time rediscovering it.
+
+### 119.9 "Always show a current estimate" check
+
+`site/data/hormuz.json` read directly: `model.estimate.for_date`
+**2026-12-19**, point **10.2**, band **[9.1, 19.1]**, `anchor_period`
+**3Q26**, `horizon_days` **80** of **92**, `extrapolated` **null**,
+`suppressed` **false**. Incremented by exactly one day from the 103rd
+cycle's reading (`for_date` 2026-12-18 → 2026-12-19), consistent with the
+daily refresh bot's normal cadence. Current, non-blank, within the tested
+horizon, not extrapolated. **No category-1 finding.**
+
+### 119.10 Required summary for this cycle's KR6 brief
+
+- **Current prediction and band:** point **10.2**, band **[9.1, 19.1]**,
+  `for_date` 2026-12-19, horizon 80/92 days, not extrapolated — unchanged
+  since the 93rd-cycle reversion.
+- **New signals logged this cycle:** none promoted to confirmed-fact status.
+  A second mis-dated 2025 MSCIO document checked and correctly rejected
+  (119.4), now establishing this as a repeatable publisher-side pattern
+  rather than a one-off. A search-synthesis artifact ("UKMTO's December 18
+  weekly overview") chased and found not to correspond to any real document
+  (119.2).
+- **Latest validation error against official figures:** unchanged — no new
+  EIA release this cycle; last scored error remains the 3Q26 re-anchor
+  reading (-38.5% vs. persistence's -46.2%), carried since the 81st cycle.
+- **Latest tier-3 validation result:** IMF PortWatch re-queried directly;
+  **no new days past 2026-12-13, now a 5th consecutive flat cycle** —
+  extends the re-stall confirmed in 118.4. Reachability finding only; does
+  not move the gate or the published figure.
+
+### 119.11 Net effect, recommendation, and carry-forward
+
+**No category-1, -3 or -4 issue found this cycle.** **Recommendation: no
+model or methodology change** (type (c)). The evidence that would change
+this recommendation is unchanged in kind from the 115th-118th cycles'
+framing: (a) UKMTO's 20th weekly report, whichever direction it points —
+now 3 days / 4 cycles overdue; (b) OPEC's MOMR becoming reachable; (c)
+Lloyd's List resuming; (d) EIA's 4Q26 release (~February 2027); (e) IMF
+PortWatch resuming past 2026-12-13.
+
+**Carry-forward priority order for the next cycle (105th):**
+
+1. **UKMTO's 20th weekly report, now 4 cycles overdue** — check immediately,
+   multiple angles. If still absent, consider whether the company should
+   explicitly flag to the CEO (as a reachability note, not a model input)
+   that an apparent multi-week gap in a previously-weekly series is itself
+   now a noteworthy fact about UKMTO's publication cadence, separate from
+   whatever figure eventually appears.
+2. Re-run the IMF PortWatch query; if it resumes, compare the catch-up
+   values against the gap for directional signal, as the 90th cycle did for
+   the first stall, and as instructed for the second stall in 118.11(b).
+3. Do not re-attempt filename-guessing against MSCIO without reading the
+   in-document date before treating any hit as new data (119.4) — and do not
+   re-fetch the two now-confirmed-stale filenames (12-18 Dec, 19-25 Dec)
+   without a reason.
+4. UKMTO/MARAD deep multi-route retry not due again until ~110th cycle
+   absent a new routing idea.
+5. If UKMTO's 20th report does publish, check it against the still-open
+   NCAGS-189 lead and the 117.6 95-facilitated-transit figure for a second
+   independent angle on both.
