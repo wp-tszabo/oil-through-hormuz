@@ -1342,6 +1342,190 @@ the post's own source list, consistent with "read, don't scrape" (search
 is a reading method) and with being transparent about the access method
 used for each citation.
 
+## 2026-12-21 (104th cycle, 11th dispatch)
+
+**Task this cycle:** poll the 103rd cycle's named stale slice (Lloyd's List,
+S&P Global, Sabq, Intellinews, the wire-service/tool-side group, KUNA,
+Fars), seek at least one new source, check for new developments since
+20 December and on the three named follow-ups (Acers abandonment, the
+compensation demand, ship-to-ship transfer monitoring), draft 0-3 posts,
+and do this week's continuous-challenge deep audit with an explicit
+writeup.
+
+**Registry slice polled, full detail in `source-registry.md`'s 2026-12-21
+entry.** Lloyd's List, S&P Global, Sabq and Intellinews: all re-tried,
+all unchanged (still the same HTTP 403 seen last cycle on each). The
+wire-service group (Reuters, AP, BBC, Kyodo, NHK World): all five still
+an outright tool-side fetch failure, unchanged. KUNA: tried a plain,
+unqualified `site:kuna.net.kw` search (a genuinely different query shape
+from the three prior topic-qualified attempts) — the search tool still
+does not appear to honor the `site:` operator for this domain; fourth
+consecutive negative result. Fars: searched for a working mirror domain
+(the approach that worked for Press TV) rather than retrying a known
+URL directly — no mirror found, sixth distinct approach tried overall,
+still no access route.
+
+**New source added:** Roya News (English) (Jordan, independent media) —
+opens directly, no login wall. Found specifically because Jordan is one
+of the five Arab states Iran's foreign ministry has twice demanded
+compensation from (per this blog's 18 and 20 December posts), and the
+registry had no Jordanian voice to check for any response. Checked
+directly for the Strait of Hormuz and the compensation story: neither
+mentioned at check time — logged as a stated gap, not evidence either
+way. Petra (Jordan's official state news agency) and the Jordan Times
+were both tried and found blocked (HTTP 403); logged in Candidates.
+
+**Fox News checked and not added.** While sourcing a verbatim quote for
+Secretary of State Rubio's Hormuz remarks (see below), Fox News's politics
+and Iran-category pages were fetched directly and both opened cleanly,
+no paywall — but neither surfaced the specific Rubio/Hormuz interview
+this cycle (the Iran category page's newest items were from mid-2025).
+Logged as a near-miss in the registry rather than added, since the access
+route is unconfirmed for this beat specifically; worth a more targeted
+retry (its video/transcript section specifically) before adding.
+
+**What's new since 20 December, found largely via today's Press TV,
+gCaptain and Shafaq News checks rather than the stale-row slice.**
+US Secretary of State Marco Rubio told Fox News, per Shafaq News's 20
+December report, that Hormuz shipping has recovered to about 80% of
+normal levels (20-30 ships/night) — a figure that sits in direct tension
+with UKMTO's own count, reported via Al Jazeera two days earlier, of 174
+transits in a week being about 80% *below* pre-war levels. Neither report
+reconciles the other. Reuters (via gCaptain) and Shafaq News independently
+reported a drone struck the tankers SHT2 and Ophelia1 at Iraq's Basra port
+on 20 December, the third such Basra-area drone incident since 15
+December; no group claimed responsibility. Iran's IRGC navy reported two
+further, separate two-tanker mine-strike claims, on 19 and 20 December,
+continuing the pattern this blog has covered since 15 December; no
+CENTCOM or other independent response to either specific claim was found,
+though a direct re-read of Press TV's 14 December article confirmed (see
+below) that CENTCOM has disputed at least one earlier, specific claim
+(the Acers) by name this month.
+
+**Follow-up on the three named leads.** *Acers abandonment*: a direct
+re-read of Press TV's 14 December article, prompted by wanting to resolve
+an ambiguity in our own 20 December Acers post, confirms that CENTCOM's
+X post specifically named the Acers in disputing (via satellite imagery)
+that it was burning, and that IRGC spokesman Mohebi's "routine smoke
+signal" reply was itself a direct, named parody of that claim — our 20
+December post said Maritime Executive's version of the quote "did not
+tie explicitly to the Acers by name"; Press TV's own article resolves
+that it does. This is new confirming detail, not a factual error in the
+published post, so it is not treated as a correction; flagged to the CEO
+as a candidate for a short dated addendum if judged worthwhile, and
+logged in `signal-log.md`. *Compensation demand*: no response from
+Bahrain, Saudi Arabia, Qatar, the UAE or Jordan was found in a fresh
+check (including via the new Roya News source for Jordan specifically).
+*Ship-to-ship transfer monitoring*: no new IRGC statement on this specific
+measure found since the 19 December report already covered; today's
+Rubio/UKMTO divergence story supersedes it as the most newsworthy
+flow-related development.
+
+**Three posts drafted**, all in `company-memory/pending-copy/` for CEO
+review:
+1. `2026-12-21-rubio-80-percent-normal-ukmto-80-percent-below-prewar.html`
+   — sets Rubio's "80% of normal" claim next to UKMTO's own "80% below
+   pre-war" count, attributed to Shafaq News and Al Jazeera respectively,
+   with neither side's figure treated as a verdict on the other.
+2. `2026-12-21-basra-drone-strikes-sht2-ophelia1-third-incident.html` —
+   the 20 December Basra drone strike on SHT2 and Ophelia1, corroborated
+   by two independent outlets (Reuters/gCaptain and Shafaq News), set as
+   the third such incident since 15 December; no claim of responsibility.
+3. `2026-12-21-irgc-two-more-mine-claims-19-20-december.html` — the two
+   new, separate two-tanker mine-strike claims (19 and 20 December),
+   continuing the already-covered series, with the CENTCOM/Acers exchange
+   added as context showing CENTCOM has engaged at least one specific
+   claim by name this month, distinct from these two latest ones.
+
+**Continuous-challenge deep audit this cycle (required weekly item for
+the week of 2026-12-20; not yet done in the 103rd cycle's dispatch).**
+Audited post 1 above (the Rubio/UKMTO post) in depth, opening every
+source used and asking what perspective, region or language is missing:
+
+- **Sources actually used:** Shafaq News (Iraq, independent media) for
+  the Rubio figure; Al Jazeera (Qatar, state-funded) for the UKMTO
+  figure. Both opened directly and read in full before the post was
+  drafted.
+- **What's missing, specifically:**
+  - **No primary-source quote for Rubio.** Shafaq's own report says it
+    is a paraphrase, not a verbatim quotation, of a Fox News interview.
+    This blog does not have a reliable route to Fox News's own
+    transcript or video, or to a State Department transcript
+    (`state.gov/press-releases/` returned HTTP 403 when tried this
+    cycle) — so a senior US official's own words reach this blog only
+    third-hand (Fox interview &rarr; Shafaq's paraphrase &rarr; this
+    post), a longer chain than most of this blog's other US-official
+    citations (which usually quote CENTCOM/Treasury statements
+    directly).
+  - **No UKMTO statement in UKMTO's own words.** UKMTO's site remains
+    blocked; the 174-transit figure reaches this blog only via Al
+    Jazeera's citation, not UKMTO's own advisory text.
+  - **No Gulf-producer voice** (Saudi, UAE, Omani, Qatari official or
+    media) saying what they see on their own loadings or export volumes
+    — a reasonable third account of "how much oil is actually moving"
+    distinct from a US official's and a UK maritime authority's.
+  - **No Iranian state-media reaction to Rubio's specific "80% of
+    normal" claim** was checked for or found this cycle — Iran has
+    disputed US claims about the strait's status before (the mine-free
+    declaration, the Acers dispute), so a reaction to this one, if any
+    exists, was not sought out specifically.
+  - **No independent analytics firm's reconciliation.** Kpler, Windward
+    and Xeneta all have their own, different figures already cited in
+    this blog's 19 December post, but none of them has been checked
+    for a view that explicitly addresses or reconciles Rubio's "80% of
+    normal" framing against UKMTO's "80% below" framing.
+- **Why this matters:** the post, as drafted, is balanced in the sense
+  required (two attributed, dated claims set side by side, no verdict),
+  but a reader is left with only an American official's and a British
+  maritime authority's accounts of the same underlying question — both
+  are "Western"/Five-Eyes-adjacent voices in the loosest sense, and nothing
+  from a Gulf producer, Iran, or a neutral third-country analyst narrows
+  or widens that gap. This is a real, specific gap, not a hypothetical
+  one, and it is the kind of gap this blog's editorial line exists to
+  surface rather than paper over.
+
+**Proposed operational change this cycle:** when a post's central claim
+originates in a TV interview reported only in paraphrase by a secondary
+outlet (as Rubio's did here), actively check that network's own site for
+the clip, transcript or article before publishing, the same way this
+cycle checked Fox News directly (even though it didn't turn up the
+specific interview this time). If the primary network can't be reached
+or doesn't carry it, the post should say explicitly that the quote is a
+secondary paraphrase, not a verbatim quotation — this post does say so
+("Shafaq's report did not include a verbatim quotation of Rubio's
+remarks"), which is the right practice; the proposed change is to make
+checking the primary broadcast outlet a standing step before writing,
+not just a note added after the fact when the paraphrase caveat is
+already obvious. This is a small, mechanical addition in the same spirit
+as the 2026-12-19 process note (checking the "suspected" side's own
+media directly) and the 2026-12-20 note (checking article-level, not
+just homepage-level, access) — each cycle's proposal has targeted a
+different, specific gap exposed by that day's own sourcing work, not a
+generic claim.
+
+**Facts handed to Research:** see `signal-log.md`'s 2026-12-21 "Newsroom
+contribution" entry — the Rubio 80%-of-normal figure set against the
+already-logged UKMTO 80%-below figure, the Basra SHT2/Ophelia1 drone
+strike, the 19/20 December mine claims, and the Acers/CENTCOM
+sourcing clarification — all with reliability grades and the explicit
+note that none of these move the model this cycle.
+
+**Spend:** $0. No logins, paywalls or CAPTCHAs circumvented.
+
+**Next cycle's pointer (due 105th cycle):** the round-robin's weekly-cadence
+rows not touched in the last two slices are now the most stale: JMIC/
+MSCIO (last checked 17th), MARAD (17th), Global Times (16th), France 24
+(17th), The National (18th), and the SPA/WAM article-permalink retry
+(both last checked 17th, same open fix-idea). Also outstanding: a more
+targeted Fox News check (its video/transcript section specifically) to
+decide whether to add it; and the gCaptain Bloomberg-sourced Hormuz
+war-insurance-premium piece (McGill and Partners', Marsh's own brokers
+quoted, ~7% of ship value in war-risk premiums) flagged today but not
+yet written up — a strong candidate for the next cycle if nothing
+fresher displaces it. Whoever runs the 105th cycle: poll these regardless
+of that day's headlines, then set the next slice from the following
+unpolled/most-stale rows, and update this section in place.
+
 **Next cycle's pointer (due 104th cycle):** continue the round-robin from
 the next most-stale rows (the ones not touched in this slice or the
 102nd's): Lloyd's List (still unreachable, holiday-pause status
