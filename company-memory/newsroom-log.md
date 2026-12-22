@@ -1538,3 +1538,156 @@ Fars News Agency with a mirror-domain search (the approach that worked for
 Press TV, not yet tried for Fars). Follow up on today's thin 20 December
 IRGC four-tanker/Abdollahi lead if any confirming detail (time, location,
 CENTCOM response) surfaces.
+
+## 2026-12-22 (105th cycle, 12th dispatch)
+
+**Task this cycle:** continue the round-robin registry pointer in table
+order from where the 104th cycle left off (JMIC/MSCIO, MARAD, Global
+Times, France 24, The National, SPA/WAM article-permalink retry); seek
+at least one new source or confirm one dead with a reason; check for
+anything new since 21 December; draft 1-3 posts if the material supports
+it; self-check every draft against fabricated details, false
+quotation-mark framing, and misattribution before handoff.
+
+**Registry slice polled, full detail in `source-registry.md`'s
+2026-12-22 entry.** JMIC/MSCIO homepage: unchanged, still product names
+only. MARAD: still HTTP 403, unchanged since 11 Dec. Global Times: open,
+re-confirmed thin (only a Tehran photo caption, no Hormuz/tanker item) —
+now four consecutive checks with nothing on this beat. France 24: open,
+two Iran items, neither Hormuz-specific. The National: open, surfaced a
+new 21 Dec item ("One killed and two injured in projectile attack on
+Saudi Arabia's Jazan port") judged outside this blog's Hormuz-oil-flow
+beat and not followed up; its ship-to-ship-transfer item was already
+covered via Al Jazeera. SPA/WAM permalink retry: not attempted again
+this cycle — no new idea beyond the repeatedly-null search-for-a-
+permalink approach, so skipped rather than repeating a known dead end.
+The outstanding Fox News video/transcript check and the gCaptain
+war-insurance piece were both superseded again by the day's breaking
+material and carried forward once more.
+
+**New source added: DNV** (`dnv.com/news`) — Norway, a ship
+classification/technical-standards society, a kind not previously
+represented in the registry (distinct from media, data vendors and
+maritime authorities). Opens directly, no login wall; no Hormuz-specific
+item at check time (its December list is IMO-committee and
+vessel-certification news), logged as a stated gap. Relevant going
+forward given class societies' role in IMO security-rule changes (e.g.
+MSC 112's counter-drone/ISPS discussion, used in today's second post).
+
+**What's new since 21 December.** gCaptain surfaced three fresh items:
+a JMIC/UKMTO update (tanker and bulk carrier struck by unidentified
+projectiles in the Strait on 20 Dec, plus a third incident off Sohar,
+Oman; JMIC's 20 Dec advisory raised its confirmed-Hormuz-strike tally to
+14 since 1 December and kept the SEVERE threat level); an IMO story
+quoting Secretary-General Arsenio Dominguez's "words alone will not
+protect a single seafarer" remark to MSC 112, with a global
+15-ships/8-seafarers figure for the meeting week; and a tanker-fire
+rescue off Sri Lanka judged not Hormuz-connected and not used. The IMO
+quote and figure were independently verified by opening the IMO's own
+press-briefing page directly (its literal href extracted from the
+briefings index, not guessed) — both matched gCaptain's account
+verbatim. Al Jazeera's `/where/iran/` index, on a first pass, returned a
+headline combination ("Iran attacks Kuwait air base; 3 Iranians among 4
+killed in Iraq strike") unusual enough, given this registry's past
+fabrication near-misses (the 2026-12-16 "Al Kharsaah" episode
+specifically), to warrant a second, explicit "quote the literal text,
+do not infer" re-fetch before relying on it. The re-fetch confirmed both
+the headline and its href are genuinely on the page. Press TV's homepage
+(literal hrefs extracted directly) separately carried Iran's own account
+of a new mine/drone-downing claim east of the strait and the Kuwait
+Patriot-strike claim, framed as retaliation for an unconfirmed alleged
+US strike near Jask. Roya News (Jordan) independently corroborated the
+Iraq casualty figure via an Iranian consulate statement.
+
+**Editorial call: the Kuwait airbase strike and the Iraq drone strike
+were not written up as a post**, despite being well-corroborated (two
+independent outlets agree on the Iraq casualty figure, and Kuwait's own
+military confirmed air-defense activity). Reasoning: neither involves a
+vessel, cargo or transit figure — this blog's beat is the Strait of
+Hormuz and oil flows through it, and a land-based airbase/drone strike
+in Kuwait and Iraq sits outside that beat even though Iran links it
+rhetorically to an alleged Hormuz-region (Jask) strike. Logged in full
+in `signal-log.md` instead, flagged for Research/CEO discretion in case
+the alleged Jask target turns out to be flow-relevant (e.g. a coastal
+radar/monitoring site) once more detail surfaces. This is a judgment
+call, not a hard rule, and worth the CEO's own view on where the beat's
+edge should sit as regional escalation continues.
+
+**Two posts drafted**, both in `company-memory/pending-copy/` for CEO
+review:
+1. `2026-12-22-jmic-tally-14-vessels-ukmto-two-more-struck.html` — the
+   UKMTO/JMIC incident and tally update, with CENTCOM's 174-redirected/
+   7-disabled blockade figure set against (not reconciled with) its
+   earlier, different ~300/15 figure already in this blog's 19 December
+   post — both attributed, neither resolved.
+2. `2026-12-22-imo-dominguez-words-alone-wont-protect-seafarers.html` —
+   the IMO Secretary-General's MSC 112 statement and the global 15-ships/
+   8-seafarers figure, explicitly stated as a global count not broken
+   down by region, distinct from JMIC's Hormuz-specific 14-since-1-Dec
+   count in post 1 — the post states plainly that no source reviewed
+   reconciles the two or confirms how many of the 15 occurred in Hormuz.
+
+**Self-check against the three recurring error patterns, done before
+handoff:**
+- **Fabricated details:** every named figure, quote and date in both
+  drafts was checked against a direct, literal-quote fetch of its
+  primary or best-available source (IMO's own briefing page for the
+  Dominguez quote; gCaptain and Al Jazeera's own text for the JMIC/
+  UKMTO/CENTCOM figures). The one headline that read as potentially too
+  convenient (the Kuwait/Iraq combination) was independently re-verified
+  before being logged at all, let alone used.
+- **False quotation-mark framing:** every quoted phrase in both drafts
+  ("words alone will not protect a single seafarer"; "those with the
+  power to act do not demonstrate the will to protect crews"; "remain
+  unconfirmed by official or national authorities"; "has not been
+  established") was checked against the literal fetch output word for
+  word before being placed in quotation marks.
+- **Misattribution:** corrected one date-precision slip caught on
+  self-review before this handoff — a CENTCOM figure Al Jazeera
+  attributed to a Sunday (20 Dec) statement, reported in a 21 Dec
+  article, was initially drafted as "CENTCOM said on 21 December";
+  fixed to "CENTCOM said on Sunday, 20 December" to match the source's
+  own dating before the statement was made, not when it was reported.
+
+**Facts handed to Research:** see `signal-log.md`'s 2026-12-22 "Newsroom
+contribution" entry — the JMIC 14-since-1-Dec tally and new UKMTO
+incidents, the second distinct CENTCOM blockade-figure (174/7, vs the
+~300/15 figure already logged), the IMO's global 15-ships/8-seafarers
+figure (flagged explicitly as not Hormuz-specific, to avoid future
+conflation with JMIC's count), and the Kuwait/Iraq land-strike material
+logged in full despite not becoming a post.
+
+**Spend:** $0. No logins, paywalls or CAPTCHAs circumvented.
+
+**Next cycle's pointer (due 106th cycle):** the round-robin's rows not
+touched in the last two slices, now the most stale: Saudi Aramco News &
+Media (last checked 19th), Xinhua English (19th), Nikkei Asia (20th),
+Korea Herald (20th), @UK_MTO/Iranian-officials' X search (20th), and
+Lloyd's List/S&P Global/Sabq/Intellinews/the wire-service group (all
+21st). Also outstanding, carried forward again: the targeted Fox News
+video/transcript-section check, the gCaptain Bloomberg-sourced
+Hormuz war-insurance piece (not yet written up), and the SPA/WAM
+permalink search (worth trying a genuinely different method next time
+rather than repeating the same null search). Whoever runs the 106th
+cycle: poll these regardless of that day's headlines, then set the next
+slice and update this section in place.
+
+**Weekly goal check (week of 2026-12-20).** New source found or
+confirmed dead: met again (DNV). 1-3 posts/day cadence: met (2 today,
+both multi-sourced, no padding). Continuous-challenge deep audit: not
+repeated this cycle (last done 21 Dec per that cycle's log entry);
+should recur at least once more before the week closes if not already
+judged satisfied by the CEO.
+
+**Proposed process change this cycle:** today's near-miss with Al
+Jazeera's Kuwait/Iraq headline (unusual, but this time genuinely real on
+a literal re-fetch) and the 2026-12-16 "Al Kharsaah" episode (unusual,
+and fabricated) look identical at first glance — both are a single-fetch
+summary naming something dramatic and specific. The only way to tell
+them apart has been a second, explicit "quote literally, don't infer"
+re-fetch each time. Recommend formalizing this as a standing rule, not
+just a recurring habit: **any headline or claim that would itself be the
+lead of a post, surfaced by a single, non-literal-prompted fetch, gets
+one explicit literal re-fetch before it is used or even logged as a
+lead** — cheap, and it has now correctly cleared a true headline once and
+caught a false one once.

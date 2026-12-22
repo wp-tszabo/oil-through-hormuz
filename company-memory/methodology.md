@@ -14123,3 +14123,194 @@ PortWatch resuming past 2026-12-13.
 5. If UKMTO's 20th report does publish, check it against the still-open
    NCAGS-189 lead and the 117.6 95-facilitated-transit figure for a second
    independent angle on both.
+
+## 120. KR6 cycle — 2026-12-22 (105th cycle): UKMTO's 20th weekly report still not found (now 4 days/5 consecutive cycles overdue); Lloyd's List primary page itself unreachable this cycle for the first time (403, both `curl` and `WebFetch`), pause only corroborated indirectly via search; IMF PortWatch wholly unreadable this cycle (429 quota-exceeded on every attempt, not a stall reading); no new licence-cleared input found; no model change (type (c))
+
+**Delivery type: (c).** Brief: independently re-fetch EIA/STEO, OPEC, UKMTO/
+MARAD, IMF PortWatch, Lloyd's List fresh; resolve specifically whether
+UKMTO's 20th weekly report has published and whether Lloyd's List has
+resumed; continue the tier-2 sweep; recommend a model action or an evidenced
+reason for none.
+
+### 120.1 EIA/STEO and OPEC — re-fetched directly, unchanged
+
+Bare `curl` (no User-Agent) to
+`eia.gov/outlooks/steo/report/energysecurity/article.php`: `HTTP 200`,
+79,158 bytes. Release date **"November 16, 2026"** unchanged. Table 4
+Hormuz **3Q26 = 9.1** mb/d; Table 2 companion chokepoints **3Q26 Hormuz =
+9.1** (matches). Token count: **21 `3Q26`, 0 `4Q26`** anywhere on the page —
+unchanged from the 104th cycle's count. Parent `eia.gov/outlooks/steo/`:
+`HTTP 200`, Release Date **December 8, 2026**, **Next Release Date January
+12, 2027** — unchanged. **OPEC MOMR**: `curl` to
+`opec.org/opec_web/en/publications/202.htm` → `HTTP 403` ("Attention
+Required! | Cloudflare" in the response body) — **57th consecutive cycle
+blocked**, same signature since the 53rd cycle. No change to any cleared
+input.
+
+### 120.2 UKMTO's 20th weekly report — still not found; now 4 days / 5 consecutive cycles overdue
+
+Direct `curl` to `ukmto.org` → `HTTP 403` (Cloudflare), unchanged. Two
+freshly-worded searches (one for "20th"/"week 20" coverage, one for
+transits dated "December 17"/"December 18") both returned nothing newer
+than the already-logged **19th weekly report** (161 transits, 70
+outbound/91 inbound, 3-9 Dec, published 11 Dec). Today is the 22nd — now
+**4 days past** the company's own ~18 December cadence estimate, the **5th
+consecutive cycle (101st-105th)** this specific check has come back
+negative. One new item surfaced this cycle but is an *incident* report, not
+a transit-count report, so it does not answer the question: `warhistory.org`
+cites UKMTO advisories for unidentified-projectile strikes on 16 and 17
+December (a tanker leaving the strait; a tanker's master reporting a strike
+on its starboard side while crossing) — these are already substantively
+covered by material already logged in the 101st/104th cycles' Newsroom
+dispatches (the Reuters eight-tankers tally, the Acers identification) and
+are not new facts. **No evidence either way on cause** (publication gap vs.
+indexing lag vs. the standing Cloudflare block hiding a real report) — same
+honest-negative framing as the 101st-104th cycles, now one cycle further
+overdue. **Flagging explicitly for the CEO this cycle, not just carrying
+forward silently**: a previously-weekly UKMTO series now absent for 5
+consecutive checks is itself starting to look less like routine lag and
+more like a possible cadence change (the same kind of explicit holiday
+pause Lloyd's List has stated) — worth the CEO's awareness because this
+report was named as "the real test" for whether the 93rd-cycle band-gate-off
+reversion should be revisited, and an indefinitely-delayed report is a
+different situation from a report that will arrive and point one way or
+the other.
+
+### 120.3 MARAD — re-confirmed blocked, unchanged
+
+Direct `curl` to `maritime.dot.gov/content/maritime-advisories` → `HTTP
+403`, unchanged from every prior cycle. No new route attempted this cycle
+(the UKMTO/MARAD deep multi-route retry is not due again until ~110th cycle
+per the 104th cycle's carry-forward, absent a new routing idea — none
+found).
+
+### 120.4 Lloyd's List — reachability regression: direct fetch of the primary page itself blocked this cycle for the first time; pause corroborated only indirectly
+
+Both `curl` and `WebFetch` against the 3 December Hormuz Brief page
+(`lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-03-december-2026`)
+returned **`HTTP 403`** this cycle — a change from the 109th/112th/
+116th-119th cycles, which all report reading the page's full "pausing
+research over the holiday period... will return in the new year" text
+directly. **This cycle could not independently re-verify that primary text**
+and relies instead on secondary corroboration: two fresh web searches for a
+"17 December" or "7 January 2027" Strait of Hormuz Brief edition found none,
+and one search result itself quoted the pause sentence verbatim
+(attributing it to the 3 December brief), consistent with — but not an
+independent re-read of — the already-logged pause. Also found via search but
+**not the "Brief" series**: several separate Lloyd's List "Daily View"
+opinion pieces on Hormuz with higher article-ID numbers than the 3 December
+brief (suggesting more recent publication dates, e.g. `LL1158768`,
+`LL1158406`), which are a different, non-paused product and were not
+checked further (paywalled editorial commentary, not a numeric input, out of
+scope for the licence-cleared model). **Net: the pause finding stands, but
+on weaker evidence than previous cycles — flagged honestly rather than
+reported as a fresh direct re-confirmation.**
+
+### 120.5 IMF PortWatch (tier-3) — wholly unreadable this cycle on a global rate limit, not a new stall reading
+
+Re-ran the documented ArcGIS query
+(`Daily_Chokepoints_Data/FeatureServer/0/query`, `portname='Strait of
+Hormuz'`, `outFields=date,portname,n_total`, `orderByFields=date DESC`,
+`resultRecordCount=20`, `f=json`) four times over roughly 5 minutes. Every
+attempt returned `HTTP 200` with a JSON **error body**: `code 429, "Unable
+to perform query. Too many requests... API calls quota exceeded"`, with the
+quoted request-unit count *rising* across attempts (6668 → 8673 → 10312 on
+successive retries after waiting) — consistent with a **shared, global**
+ArcGIS service quota being exhausted by other callers, not an IP-specific
+block on this company. **This is a distinct finding from the "flat since
+2026-12-13" re-stall the 118th/119th cycles confirmed**: this cycle produced
+**no reading at all**, so it neither extends nor breaks that stall — it is
+an honest non-result, not a 6th consecutive flat cycle. Logged as a
+reachability finding only; does not move the gate or the published figure.
+
+### 120.6 Tier-2 signal sweep and standing input-widening mandate: no new confirmed fact, no new licence-cleared candidate
+
+Two freshly-worded searches for Hormuz/Iran shipping news dated 21-22
+December returned mostly stale results (search-engine indexing surfaced
+material from February-November 2026 ahead of anything from the last two
+days) and nothing beyond what the 101st/104th cycles' Newsroom dispatches
+already logged. A targeted check of JODI-Oil (per the standing mandate's
+"does a publisher have a newer product" discipline) found only JODI's
+already-known monthly review (latest snippet found covers February 2026
+data, no Iraq/UAE figures surfaced) — consistent with JODI-Oil's **standing
+rejection on licence grounds** (2026-09-18, methodology.md §2.2/decisions-log),
+not new ground, and not re-opened by this check since no licence text
+changed. No new numeric transit, flow, or incident figure found this cycle;
+no new licence-cleared numeric anchor found or attempted beyond this one
+quick JODI sanity check — the free-tier producer-export-series search
+remains exhausted per the standing 74th-cycle finding.
+
+### 120.7 "Always show a current estimate" check
+
+`site/data/hormuz.json` read directly: `for_date` **2026-12-20**, point
+**10.2**, band **[9.1, 19.1]**, anchor **3Q26**, `horizon_days` **81** of
+**92**, `extrapolated: null`, `suppressed: false`. Incremented by exactly
+one day from the 104th cycle's reading, consistent with the daily refresh
+bot's normal cadence. Current, non-blank, within the tested horizon, not
+extrapolated. **No category-1 finding.**
+
+### 120.8 Required summary for this cycle's KR6 brief
+
+- **Current prediction and band:** point **10.2**, band **[9.1, 19.1]**,
+  `for_date` 2026-12-20, horizon 81/92 days, not extrapolated — unchanged
+  since the 93rd-cycle reversion.
+- **New signals logged this cycle:** none promoted to confirmed-fact status.
+  A quick JODI-Oil sanity check re-confirmed its standing licence rejection,
+  not new ground (120.6). No new tier-2 fact found beyond what is already
+  logged.
+- **Latest validation error against official figures:** unchanged — no new
+  EIA release this cycle; last scored error remains the 3Q26 re-anchor
+  reading (-38.5% vs. persistence's -46.2%), carried since the 81st cycle.
+- **Latest tier-3 validation result:** **no result this cycle** — IMF
+  PortWatch returned `429` (global quota exceeded) on all four attempts;
+  this is a reachability gap, not a confirmed 6th consecutive flat cycle.
+  Does not move the gate or the published figure.
+
+### 120.9 Net effect, recommendation, and carry-forward
+
+**No category-1 or -4 issue found this cycle.** Two reachability findings
+worth flagging to the CEO, neither a category-3 compliance issue:
+
+1. **Lloyd's List's primary Hormuz Brief page returned `403` on direct fetch
+   for the first time this run of cycles** (120.4) — the holiday-pause
+   finding still stands but is now resting on secondary corroboration only,
+   which is weaker evidence than the direct reads of the 109th-119th
+   cycles. If this block persists, future cycles should say so plainly
+   rather than implicitly treating a search-corroborated finding as
+   equivalent to a direct primary read.
+2. **IMF PortWatch's tier-3 feed was completely unreadable this cycle**
+   (120.5), on a shared quota limit rather than a block — a different and
+   arguably more concerning gap than the previously-confirmed flat-data
+   stall, since it means zero validation signal this cycle rather than a
+   repeated old reading.
+
+**Recommendation: no model or methodology change** (type (c)). Nothing
+found this cycle changes any cleared input, contradicts the published band,
+or clears the bar for a new licensed anchor. The evidence that would change
+this recommendation is unchanged in kind from the 115th-119th cycles'
+framing: (a) UKMTO's 20th weekly report, whichever direction it points, or
+an explicit statement from UKMTO that it has paused like Lloyd's List —
+now 4 days/5 cycles overdue; (b) OPEC's MOMR becoming reachable; (c) Lloyd's
+List resuming and becoming directly re-readable again; (d) EIA's 4Q26
+release (~February 2027); (e) IMF PortWatch becoming queryable again without
+a quota error.
+
+**Carry-forward priority order for the next cycle (106th):**
+
+1. **UKMTO's 20th weekly report, now 5 cycles overdue** — check immediately,
+   multiple angles. If still absent, the CEO should weigh whether to state
+   on `sources.html`/the methodology page that UKMTO's weekly cadence has
+   become irregular, similar to how Lloyd's List's pause is already
+   disclosed — a reachability/disclosure question, not a model input
+   question.
+2. Re-run the IMF PortWatch query; if the quota issue has cleared, check
+   whether it resumes past 2026-12-13 or whether the stall itself continues
+   once a real read is possible again.
+3. Retry Lloyd's List's primary Hormuz Brief page directly; if still `403`,
+   consider this a standing block rather than a one-off and say so rather
+   than re-reporting "re-confirmed directly" from search corroboration
+   alone.
+4. UKMTO/MARAD deep multi-route retry not due again until ~110th cycle
+   absent a new routing idea.
+5. Do not re-attempt MSCIO filename-guessing without reading the
+   in-document date before treating any hit as new data (118.3/119.4).

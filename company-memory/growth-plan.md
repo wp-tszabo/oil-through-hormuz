@@ -4329,3 +4329,126 @@ no outward contact, no monetization work (no owner-approved Phase 2
 decision exists in `decisions-log.md`, re-checked this cycle via `grep`
 against the Monetization/Phase-2 entries — none grant graduation) —
 measurement and a reasoned hold/no-hold read only, nothing shipped.
+
+## 38. 105th cycle (2026-12-22): cumulative 239 (+1, a first-ever Bing-referred hit); trailing 4-week total unchanged at 87 pending the week-of-12-21 close; hold re-ratified with a corrected, tighter arithmetic check; no new $0 idea found
+
+GoatCounter read directly with `GOATCOUNTER_API_TOKEN`: `stats/total` with
+`start=2026-09-28&end=2026-12-22` for the cumulative headline and full
+daily series; `stats/hits` with the same range and `limit=20` (confirmed
+`more: false`) for the per-path breakdown; `stats/toprefs` and
+`stats/locations` for the in-progress week (2026-12-21 through today) to
+classify the day's new hit. The `stats/total` call returned GoatCounter's
+"Not found" error page on the first attempt despite a 200-equivalent
+response — the same transient issue logged in several prior cycles
+(104th included) — and succeeded on an identical retry; not investigated
+further since it again resolved on retry.
+
+**Headline numbers.**
+
+- **Cumulative total: 239 hits**, 2026-09-28 through 2026-12-22 (today,
+  Tuesday). Up from 238 at the 104th cycle's reading — a +1 landing on
+  2026-12-21 (Monday).
+- **Exhaustive per-path breakdown (every path with ≥1 hit, confirmed
+  `more: false`, sums exactly to 239): `/` 221, `/sources.html` 8,
+  `/history.html` 8, `/news` 1, `/strait.html` 1.** The entire +1 landed
+  on `/` (220→221); every other path is byte-for-byte unchanged from the
+  104th cycle. `/faq.html` still has zero cumulative hits.
+- **Week of 2026-12-21 (Monday through Sunday 2026-12-27) is now open,
+  2 of 7 days elapsed: daily series so far 1, 0 = 1 hit.** Five days
+  remain (12-23 through 12-27); this week's close will be read next
+  cycle. The 2026-12-14 week's close (16, from daily series 3,3,3,0,4,2,1)
+  is unchanged and re-confirmed this cycle from the retried `stats/total`
+  pull — matches the 104th cycle's reading exactly.
+- **Trailing 4-week total: still 87 (33+15+23+16), unchanged from the
+  104th cycle.** No week has closed since the last reading, so the
+  rolling window hasn't moved; it next moves when the week of 2026-12-21
+  closes (2026-12-27).
+- **Phase 2 evaluation threshold: no change.** Trailing 4-week average
+  still ≈21.75/week (87/4) against the ~1,000/week threshold — ~46x below.
+
+**The day's new hit, classified.** `stats/toprefs` for 2026-12-21–22
+returns a single referrer: `www.bing.com`, count 1. `stats/locations` for
+the same range returns a single country: Sweden, count 1 — consistent
+with one hit, matching the day's `/` total. This is the **first-ever
+Bing-referred hit on record in this plan** (prior non-direct referrers
+seen at any volume: `duckduckgo.com`, `chatgpt.com`, `kagi.com`). Logged
+as a factual note, not a trend: n=1, and the pattern across this plan's
+history has consistently been single-hit appearances from a new referrer
+without repeat (the 2026-12-13 `sources.html` hit is the closest parallel)
+rather than a channel gaining sustained volume. Does not change any
+reading above.
+
+**Checking `/sources.html` and `/news` for a new, genuinely independent
+hit — this cycle's point 2.** Both unchanged from the 104th cycle
+(`/sources.html` 8, `/news` 1) — confirmed via the exhaustive per-path
+breakdown above. Nothing new to classify by session/location since
+neither total moved. The last genuinely independent `/sources.html` hit
+on file remains the single 2026-12-13 one, now 9 days old with no repeat.
+
+**Does the hold stand, or is there genuine reason to revisit it — this
+cycle's point 3, with a corrected arithmetic check.** The hold stands,
+and on a tighter calculation than the 104th cycle's approximation. The
+104th cycle framed the gap as needing the two remaining weeks to "roughly
+double the best week ever recorded" (≈66 combined, i.e. two 33-hit
+weeks). Redoing this precisely using the actual rolling-window mechanics:
+the trailing-4-week window that will be in force at the target date
+(2027-01-04, a Monday) is composed of the weeks of 2026-12-07 (23),
+2026-12-14 (16), 2026-12-21 (unknown, closes 12-27), and 2026-12-28
+(unknown, closes 2027-01-03) — the weeks of 2026-11-23 (33) and
+2026-11-30 (15) will both have rolled out by then. So reaching 180
+requires: 23 + 16 + w(12-21) + w(12-28) ≥ 180, i.e. **w(12-21) + w(12-28)
+≥ 141.** Compared against every consecutive two-week pair this 5-week
+history has actually produced — 29+33=62, 33+15=48, 15+23=38, 23+16=39 —
+the best pair ever seen is 62, and 141 is **more than double even that
+best-ever pair**, not merely double the single best week (33). The
+104th cycle's "double the best week" framing understated the actual gap;
+the corrected number makes the miss read firmer, not softer. Nothing this
+cycle — the +1 landing on `/` via a one-off new referrer, two fully flat
+secondary pages, an unmoved trailing total — offers any basis to revisit
+in the hopeful direction, and nothing suggests revising the target number
+itself before its stated date (2027-01-04), for the same reason given
+every prior cycle: revising under visible pressure, before the deadline,
+risks the "quietly lower the bar once it looks hard" pattern GOVERNANCE.md
+warns against.
+
+**Is there a genuinely new, $0, in-scope growth action to propose this
+cycle? None found, checked plainly rather than skipped.** Beyond
+re-checking the two standing not-recommended candidates (a repeated
+"what the range means" callout across `strait.html`/the FAQ; a parallel
+`history.html` FAQ pointer — still not recommended for the same reasons
+as the 91st-104th cycles), this cycle additionally checked the site's
+basic technical-SEO surface for any unaddressed gap: `site/robots.txt`
+and `site/sitemap.xml` both already exist, `robots.txt` correctly points
+to the sitemap, and `site/feed.xml` is already live — no low-hanging,
+unshipped discoverability fix found there either. No new idea to propose.
+
+**Looking ahead to the 2027-01-04 CEO/owner conversation — this cycle's
+point 5.** With the target now essentially certain to miss (needing
+141 combined hits across the two remaining weeks against a historical
+weekly range of 15-33 and a best-ever two-week pair of 62), the
+conversation at close should cover, concretely:
+
+1. **Accept the organic ceiling.** This site's $0, no-outreach channels
+   (search engines, AI-assistant citations, occasional direct links) have
+   produced a stable 15-33 hits/week band across 5 closed weeks with no
+   upward trend — if anything a recent drift toward the low end. A
+   realistic next target should be set against this band, not against a
+   number that assumed growth this series hasn't shown.
+2. **More content alone is unlikely to be the lever.** 15 news posts are
+   now live and `/news` still shows exactly 1 cumulative hit ever (the
+   index page, 2026-12-12) — zero hits on any individual post page, zero
+   second hit on the index. The content-volume experiment has a large
+   enough sample now to read as flat, not under-tested.
+3. **The one lever with plausible step-change potential is distribution
+   (a posting persona),** which is explicitly gated on owner+CEO agreement
+   per GOVERNANCE.md and has not been authorized. This cycle does not
+   recommend a decision on it — only flags it as the realistic alternative
+   to accepting the ceiling, for the owner and CEO to weigh at close with
+   full knowledge that the $0/no-outreach path has now been tried across
+   multiple content and cross-link ideas without moving the trend.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (no owner-approved Phase 2
+decision exists in `decisions-log.md`, re-checked this cycle via `grep`
+against the Monetization/Phase-2 entries — none grant graduation) —
+measurement and a reasoned hold/no-hold read only, nothing shipped.
