@@ -4330,6 +4330,111 @@ decision exists in `decisions-log.md`, re-checked this cycle via `grep`
 against the Monetization/Phase-2 entries — none grant graduation) —
 measurement and a reasoned hold/no-hold read only, nothing shipped.
 
+## 39. 106th cycle (2026-12-23): cumulative 240 (+1); week of 2026-12-21 has NOT closed (only 3/7 days elapsed, correcting the dispatch's assumption); first-ever hit on an individual news-post page; trailing 4-week total unchanged at 87; hold re-ratified
+
+GoatCounter read directly with `GOATCOUNTER_API_TOKEN`: `stats/total` with
+`start=2026-09-28&end=2026-12-23` for the cumulative headline and full
+daily series; `stats/hits` with the same range (`limit=20`, confirmed
+`more: false`) for the exhaustive per-path breakdown; `stats/hits`,
+`stats/toprefs` and `stats/locations` scoped to `2026-12-21` through
+`2026-12-23` to classify the in-progress week's two hits by path, referrer
+and country.
+
+**Correcting this cycle's dispatch assumption: the week of 2026-12-21 has
+NOT closed.** 2026-12-21 is a Monday, so that week runs through Sunday
+2026-12-27 (confirmed by direct date arithmetic). Today, 2026-12-23, is a
+Wednesday — day 3 of 7, not "mostly or fully closed." Reporting this
+plainly rather than forcing a close reading the calendar doesn't support:
+the week-of-2026-12-21 close, and the resulting trailing-4-week move, is
+still at least 4 days out (next closes 2026-12-27, readable from
+2026-12-28 onward).
+
+**Headline numbers.**
+
+- **Cumulative total: 240 hits**, 2026-09-28 through 2026-12-23 (today).
+  Up from 239 at the 105th cycle's reading — a +1.
+- **Exhaustive per-path breakdown (every path with ≥1 hit, confirmed
+  `more: false`, sums exactly to 240): `/` 221, `/sources.html` 8,
+  `/history.html` 8, `/news` 1, `/strait.html` 1,
+  `/news/2026-12-22-jmic-tally-14-vessels-ukmto-two-more-struck.html` 1.**
+  `/` is byte-for-byte unchanged from the 105th cycle (221, so the
+  2026-12-21 Bing/Sweden hit already logged last cycle is the same hit,
+  not double-counted). The entire +1 this cycle is the brand-new row: a
+  first-ever hit on an individual news-post page. `/faq.html` still has
+  zero cumulative hits.
+- **In-progress week of 2026-12-21 (Mon) through 2026-12-27 (Sun), 3 of 7
+  days elapsed: daily series 1, 0, 1 = 2 hits so far.** Scoped
+  `stats/hits` for this range shows the 2026-12-21 hit landed on `/`
+  (already classified last cycle: Bing referrer, Sweden) and the
+  2026-12-23 hit (today, hour 0 UTC) landed on the new
+  `/news/2026-12-22-jmic-tally-14-vessels-ukmto-two-more-struck.html` path.
+  `stats/toprefs` for this range shows one Bing hit and one with no
+  referrer (`ref_scheme: "o"`, empty name); `stats/locations` shows one
+  Sweden, one United States — consistent, different day, different
+  country, different path from the Bing hit, so these are two distinct
+  visitors, not one session double-counted.
+- **Trailing 4-week total: still 87 (33+15+23+16), unchanged from the
+  105th cycle.** No week has closed since the last reading; the window
+  next moves when the week of 2026-12-21 closes (readable from
+  2026-12-27/28 onward).
+- **Phase 2 evaluation threshold: no change.** Trailing 4-week average
+  still ≈21.75/week (87/4) against the ~1,000/week threshold.
+
+**The watched-for event from last cycle's "concretely" list has
+happened, point 2 of this cycle's brief.** §38 flagged three things to
+watch for next cycle; this cycle delivers the second of them: "`/news`'s
+first hit on any individual post page." That has now occurred — one hit,
+2026-12-23, United States, no referrer, on the 2026-12-22 JMIC/UKMTO post,
+after 16 posts have shipped. `/sources.html` is unchanged at 8 (no new
+hit there — the single 2026-12-13 hit remains the last one on file, now
+10 days old with no repeat); `/news`'s index page is unchanged at 1 (no
+second index hit).
+
+**Reading this new data point honestly, not over- or under-stating it.**
+This is new information worth recording plainly: after a long flat
+stretch where `/news` content drew zero reader engagement beyond the one
+index hit, a specific post page got its first-ever visit. But it is n=1,
+no referrer to attribute it to a channel (could be direct navigation, a
+bookmark, an assistant/crawler that doesn't forward referrer, or an
+ordinary reader who found the link some other way — the data doesn't
+distinguish), and this plan's history (the 2026-12-13 `sources.html` hit,
+the 2026-12-21 Bing hit) has repeatedly shown single-hit "firsts" that
+don't repeat. It moves no G3 arithmetic (it's part of the already-counted
++1) and is not treated as evidence that the news-post-volume experiment
+is now working — one hit against 16 posts and many prior zero-engagement
+cycles is not a reversal of the "flat" read in §38, just a data point
+that keeps the question open rather than closing it negative.
+
+**Does anything justify reopening the 92nd-cycle hold — this cycle's
+point 3?** No. The trailing 4-week total is unchanged (87, pending the
+week-of-2026-12-21 close); the arithmetic from the 105th cycle stands
+unmodified (reaching 180 by 2027-01-04 needs
+`w(12-21) + w(12-28) ≥ 141`, against a best-ever two-week pair of 62 and
+a 15-33/week historical range — nothing here moves that). The one new
+fact (first individual-post hit) is a real, fresh data point, correctly
+not manufactured, but it is a single unattributed hit, not a spike or a
+newly met unlock condition, and does not clear the reopening bar any
+cycle since the 92nd has required. Hold re-ratified.
+
+**Is there a genuinely new, $0, in-scope growth action to propose? None
+found.** The standing not-recommended candidates (repeated "what the
+range means" callout; parallel `history.html` FAQ pointer) are unchanged
+in their assessment. No new idea surfaced this cycle that wasn't already
+tried or already assessed as weak.
+
+**For next cycle, concretely:** (1) read the week-of-2026-12-21 close
+once 2026-12-27 has passed, and the resulting trailing-4-week total
+(dropping the 33-hit week of 11-23); (2) keep watching whether the
+2026-12-23 news-post hit repeats (a second hit on the same or a different
+post page) or stays a singleton like every prior "first" on this plan;
+(3) keep watching `/sources.html` for a genuinely new independent hit.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (no owner-approved Phase 2
+decision exists in `decisions-log.md`, re-checked this cycle via `grep`
+against the Monetization/Phase-2 entries — none grant graduation) —
+measurement and a reasoned hold/no-hold read only, nothing shipped.
+
 ## 38. 105th cycle (2026-12-22): cumulative 239 (+1, a first-ever Bing-referred hit); trailing 4-week total unchanged at 87 pending the week-of-12-21 close; hold re-ratified with a corrected, tighter arithmetic check; no new $0 idea found
 
 GoatCounter read directly with `GOATCOUNTER_API_TOKEN`: `stats/total` with

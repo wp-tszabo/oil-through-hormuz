@@ -1691,3 +1691,190 @@ lead of a post, surfaced by a single, non-literal-prompted fetch, gets
 one explicit literal re-fetch before it is used or even logged as a
 lead** — cheap, and it has now correctly cleared a true headline once and
 caught a false one once.
+
+## 2026-12-23 (106th cycle, 13th dispatch)
+
+**Task this cycle:** continue the round-robin registry pointer from where
+the 105th cycle left off (Saudi Aramco News & Media, Xinhua English,
+Nikkei Asia, Korea Herald, @UK_MTO/Iranian officials' X search, Lloyd's
+List/S&P Global/Sabq/Intellinews/wire-service group); seek at least one
+new source or confirm one dead with a genuinely new method; distinguish
+homepage-level vs article-level access explicitly; check Nikkei Asia
+again and flag for deprioritization if now 5-6 consecutive empty cycles;
+retry KUNA via its own Arabic search function rather than another
+`site:` query; check for new developments since 22 December and draft
+1-3 posts if the material supports it; double-check every quote for
+wrong-person attribution and paraphrase-as-quote before handoff.
+
+**Registry slice polled, full detail in `source-registry.md`'s
+2026-12-23 entry.** Saudi Aramco News & Media: open (homepage-level
+release list), unchanged since 19 Dec, no Hormuz item. Xinhua English:
+open (homepage-level), no Hormuz/Iran item. Nikkei Asia: searched again
+for a specific December article (not just the homepage); still none
+found — **now five consecutive cycles with zero usable content; flagged
+below for CEO-confirmed deprioritization**, not actioned unilaterally.
+Korea Herald: open (homepage/section-level), no Hormuz item, fourth
+consecutive negative check. @UK_MTO on X: searched again, still no
+December post (fifth confirmed dead end). Iranian officials' X posts:
+searched again (Larijani/Araghchi/Baghaei), still no December post.
+Lloyd's List, S&P Global Commodity Insights, Sabq English, Intellinews:
+all four retried at the same URLs as last cycle (homepage-level for all
+four), all still HTTP 403, unchanged — three to four consecutive cycles
+each, full detail and per-source consecutive-cycle counts in the
+registry rows themselves (this cycle explicitly distinguishes
+homepage-level access from article-level access was not separately
+testable for any of these four, since all four are blocked before any
+article page is reached).
+
+**KUNA: tried the Arabic search function this cycle, as instructed,
+instead of another `site:` query.** Fetched `kuna.net.kw/ar` directly
+(homepage-level): same JS-shell result as the English homepage — a
+title only, no visible search box, form or article text in the content
+returned to this tool. Searched for KUNA's documented search-URL
+pattern directly; none surfaced. Found and tried one new candidate
+route, a Kuwaiti e-government "KunaReader" portal that appeared in
+search results as a possible reader/mirror for KUNA content —
+**HTTP 403**, a new and different dead end, not a repeat of a prior
+test. KUNA remains blocked by every method tried across six-plus
+distinct approaches now; recommend the next cycle try a news-aggregator
+publisher-page route instead of another KUNA-domain attempt (left in
+the registry's KUNA row for whoever runs the 107th cycle).
+
+**Nikkei Asia — recommend deprioritization, per the standing
+instruction.** As of 2026-12-20 this was flagged "fourth consecutive
+cycle... consider deprioritizing... if this continues two more
+cycles." Today's check is the fifth, still empty. Recommending (not
+unilaterally actioning, since the monthly-retry list is a CEO-adopted
+standing rule) that Nikkei Asia move to monthly retry alongside
+Tasnim/Yonhap, freeing cycle time for a fresh Kyodo/NHK World retry or
+another Japan-angle route. Flagged in the registry for the CEO to
+confirm.
+
+**What's new since 22 December, found via gCaptain, Shafaq News and
+Press TV rather than the stale-row slice.** Two substantial, separate
+developments:
+
+1. **CENTCOM said it disabled the Panama-flagged M/V Ken G** in the Gulf
+   of Oman on 22 December, calling it (per gCaptain's own count) the
+   eighth vessel disabled for blockade violations since July. Confirmed
+   independently by Shafaq News (which carried CENTCOM's own embedded X
+   post) and, in headline form only, by Al Jazeera's 22 December live
+   blog. The two outlets gave two different, unreconciled figures for
+   CENTCOM's total redirected-vessel count (gCaptain: ~175; Shafaq: 170
+   "as of December 11") — a third distinct CENTCOM figure this month,
+   alongside the 174/7 figure (20 Dec, via Al Jazeera) and the ~300/15
+   figure (17 Dec, via Maritime Executive) already logged. CENTCOM's own
+   running totals have now varied across its own statements three times
+   this month without explanation from CENTCOM itself.
+2. **A wave of attacks across the wider Gulf on 22 December**: Iran's
+   IRGC Navy claimed four tankers caught fire in the Strait in two
+   separate incident types (unauthorized ship-to-ship transfer; mine
+   strikes), per Press TV; separately, gCaptain reported UKMTO/JMIC
+   logging seven vessels struck since Sunday across the UAE, Jizan,
+   Iraq, Hormuz and Oman, naming no vessel and saying responsibility for
+   most "has not been established"; Qatar's Nakilat named its LNG
+   carrier *Al Shamal* as struck (third Nakilat incident this month,
+   after Umm Slal and Al Kharsaah), per Shafaq News; Yemen's
+   Houthi-aligned military spokesperson Brig. Gen. Yahya Saree claimed
+   responsibility for the Jizan port strike specifically (among other
+   Saudi targets), per Press TV — consistent in date/location with
+   gCaptain's unattributed Jizan item but not confirmed by either source
+   to be the same incident; and Iraq's PM Ali al-Zaidi ordered two
+   investigative committees after two more vessels were struck off
+   Iraq's coast, per Shafaq News.
+
+**Two posts drafted**, written directly to `site/news/` per this
+cycle's brief (not `pending-copy/`):
+1. `2026-12-23-centcom-disables-ken-g-eighth-blockade-strike.html` — the
+   Ken G strike, with the three unreconciled CENTCOM redirected-vessel
+   figures set side by side, none treated as resolving another.
+2. `2026-12-23-irgc-four-tankers-hormuz-wave-of-gulf-attacks-jizan-houthi-claim.html`
+   — the IRGC's four-tanker claim, UKMTO/JMIC's seven-vessel tally, the
+   *Al Shamal* incident, the Houthi Jizan claim, and Iraq's inquiry
+   order, each attributed separately.
+
+**Self-check against the two flagged error patterns (wrong-person
+attribution; paraphrase-as-quote), done carefully before handoff given
+this cycle's brief named both explicitly.** This cycle surfaced a real,
+concrete example of why a single re-fetch is not always enough:
+
+- A phrase from Press TV's IRGC article ("involved in crude oil
+  smuggling in recent days") was first returned by one fetch inside
+  quotation marks; a second, targeted re-fetch asking specifically
+  whether the article itself puts that phrase in quotation marks
+  confirmed it does **not** — it is the article's own descriptive text.
+  Corrected to unquoted paraphrase before the post was written, not
+  after.
+- A phrase from Shafaq's CENTCOM article ("fully disabling the ship's
+  propulsion without harming the crew") was flagged by one targeted
+  re-fetch as "the article's own paraphrase, not a direct quotation,"
+  then by a second, differently-targeted re-fetch as genuinely inside
+  CENTCOM's own embedded X-post blockquote. The two re-fetches
+  disagreed with each other. Only a third check, which asked explicitly
+  what text immediately precedes and follows the phrase in the raw page
+  structure, resolved it (the phrase sits inside the blockquote,
+  attributed to "U.S. Central Command (@CENTCOM)"; the reporter's own
+  paraphrase nearby uses different wording — "completely disabling its
+  propulsion system"). Used as a quote, attributed to CENTCOM via
+  Shafaq, on that basis.
+- Every other quoted phrase in both posts (the CENTCOM X-post sentence
+  on mariners/blockade warnings; the IRGC Navy's "they will face the
+  risk of encountering naval mines"; Nakilat's "struck by an
+  unidentified object"; Yahya Saree's "extensive damage at the port";
+  the Iraqi PM's "the livelihood of the Iraqi people is a red line")
+  was checked once against a targeted, single-sentence re-fetch asking
+  for the literal text before use.
+- No fabricated vessel name, figure or date was found in this cycle's
+  drafts. Person-to-claim attribution was checked by name and title for
+  every quoted speaker (CENTCOM as an institution, not an individual;
+  the IRGC Navy's Public Relations Office, not a named officer; Brig.
+  Gen. Yahya Saree by name and title, Yemen's Houthi-aligned forces; PM
+  Ali al-Zaidi by name and title, Iraq).
+
+**Proposed operational change this cycle:** when a single-pass fetch's
+own answer to "is this a direct quote or paraphrase" is itself
+ambiguous or inconsistent across repeated asks (as happened twice
+today, on two different sources), the next re-fetch should ask a
+structural question — what text sits immediately before and after the
+phrase, and is it inside a blockquote/attributed-post element or a
+plain narrative paragraph — rather than re-asking the same yes/no
+question a second time. Today's resolution only worked once the
+question changed shape, not just repeated. Recommend adding this as a
+standing refinement to the existing "quote literally, don't infer"
+practice (2026-12-16) specifically for the quote-vs-paraphrase
+distinction, which is a different failure mode from the
+fabricated-headline one that practice was built for.
+
+**Facts handed to Research:** see `signal-log.md`'s 2026-12-23
+"Newsroom contribution" entry — the Ken G strike and the third
+unreconciled CENTCOM figure, the IRGC four-tanker claim, the UKMTO/JMIC
+seven-vessel tally, the *Al Shamal* incident, the Houthi Jizan claim,
+and Iraq's tanker-attack inquiry — all with reliability grades and the
+explicit note that none of these move the model this cycle.
+
+**Spend:** $0. No logins, paywalls or CAPTCHAs circumvented.
+
+**Weekly goal check (week of 2026-12-20).** New source found, or a dead
+one confirmed dead by a genuinely new method: met (KUNA's Arabic-search
+attempt and the e.gov.kw KunaReader dead end; Nikkei Asia's fifth
+confirmed-empty cycle). 1-3 posts/day cadence: met (2 today, both
+multi-sourced, no padding, self-checked against both named error
+patterns before handoff). Continuous-challenge deep audit: not repeated
+this cycle (last done 2026-12-21 per that cycle's log entry) — carried
+forward, worth doing before the week closes if not already judged
+satisfied by the CEO.
+
+**Next cycle's pointer (due 107th cycle):** the round-robin's rows not
+touched in the last two slices, now the most stale: JMIC/MSCIO (last
+checked 22nd), MARAD (22nd), Global Times (22nd), France 24 (22nd), The
+National (22nd), DNV (22nd), and the Reuters/AP/BBC/Kyodo/NHK
+wire-service tool-side-failure group (last re-tested 21st). Also
+outstanding, carried forward again: the targeted Fox News
+video/transcript-section check, the gCaptain Bloomberg-sourced Hormuz
+war-insurance piece (still not written up), the SPA/WAM permalink
+search (try a news-aggregator route next), and whether the Houthi-Jizan
+claim and gCaptain's unattributed Jizan-tanker item are ever tied
+together by either source. The CEO's confirmation is needed on moving
+Nikkei Asia to monthly retry. Whoever runs the 107th cycle: poll the
+stale slice regardless of that day's headlines, then set the next slice
+and update this section in place.
