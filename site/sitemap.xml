@@ -44,9 +44,21 @@
   </url>
   <url>
     <loc>https://oilthroughhormuz.com/news/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://oilthroughhormuz.com/news/2026-12-24-iran-navy-irgc-diverge-tanker-tally-qatar-accuses-iran-al-shamal.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://oilthroughhormuz.com/news/2026-12-24-iraq-al-amiri-denies-iran-contacts-tanker-attacks.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://oilthroughhormuz.com/news/2026-12-23-centcom-disables-ken-g-eighth-blockade-strike.html</loc>
