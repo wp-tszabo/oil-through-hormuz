@@ -1878,3 +1878,186 @@ together by either source. The CEO's confirmation is needed on moving
 Nikkei Asia to monthly retry. Whoever runs the 107th cycle: poll the
 stale slice regardless of that day's headlines, then set the next slice
 and update this section in place.
+
+## 2026-12-24 (107th cycle, 14th dispatch)
+
+**Task this cycle:** continue the round-robin registry pointer from
+where the 106th cycle left off (JMIC/MSCIO, MARAD, Global Times,
+France 24, The National, DNV, Reuters/AP/BBC/Kyodo/NHK wire-service
+group); seek at least one new source; check for breaking news from the
+last ~24-48h; draft 1-3 posts if the material supports it; decide on
+KUNA's monthly-retry status myself if it fails a 4th-or-later distinct
+strategy, per this cycle's brief extending the CEO's IRNA/Mehr
+precedent explicitly to KUNA.
+
+**Registry slice polled, full detail in `source-registry.md`'s
+2026-12-24 entry.** JMIC/MSCIO: homepage re-checked, still no dated
+content beyond product names and a general high-threat-area FAQ
+mention. MARAD: still HTTP 403 on `/msci/alerts`, unchanged. Global
+Times: open, re-confirmed thin, no Hormuz/Iran item (fifth consecutive
+negative check on this beat: 11, 16, 22, 24 Dec). France 24: open,
+three Iran items (Trump/Eisenkot "no immediate plan," Knesset probe),
+none Hormuz/tanker-specific. The National: open — produced genuinely
+new material (see below). DNV: open, checked specifically for
+Hormuz/Iran/war-risk content across 19 items (23 Nov-18 Dec) — still
+none. Reuters, AP, BBC: all three re-tested directly — still an
+outright fetch failure, tool-side, identical signature, unchanged.
+Kyodo/NHK World not retried this cycle (last tested 17 Dec — flagged as
+the most stale pair for next cycle).
+
+**The National surfaced two genuinely new items via its round-robin
+check.** "Brent tops $93 as tanker attacks spread to Iraq's Basra" (22
+Dec) is a new oil-price figure, not yet used in a post. "Filipino
+worker killed in Houthi attack on Saudi port of Jazan" (page-dated 22
+Dec) gives the first casualty figure found in this registry for the
+Jizan incident this blog has already mentioned twice (22-23 Dec, via
+Press TV's Houthi-claim framing and gCaptain's unattributed tanker-
+strike framing). A `WebSearch` cross-check against Gulf News, Arab
+News and Sabq found the attack itself is consistently dated Sunday 20
+December, with Saudi Arabia's Energy Ministry announcing it Monday 21
+December — a page-date/event-date discrepancy on The National's own
+page, noted but not resolved. Not written up as a standalone post this
+cycle (the underlying event is now several days old and was already
+covered here in outline); logged to `signal-log.md` and flagged for
+whoever covers Jizan next.
+
+**New source added: Times of Israel** (`timesofisrael.com`) — Israel,
+independent media, English. Opens directly, no login wall, dated/
+relative-timestamped headlines readable. **First Israeli voice of any
+kind in the registry**, closing a real gap given Israel's direct
+relevance to several stories already covered here (the Netanyahu/
+Eisenkot dispute over striking Iran, the UAE Security Council
+referral). Checked specifically for Hormuz/Gulf-shipping content: none
+found at check time — its Iran coverage this week is entirely focused
+on the Eisenkot-Trump meeting and the Netanyahu-Eisenkot internal
+dispute over a cancelled strike order, not shipping. Logged as a stated
+gap, not evidence either way.
+
+**KUNA — tried an 8th distinct approach this cycle (Google News
+publisher/story route, the fix-idea left by the 106th cycle), still no
+result, and moved to monthly retry on my own authority.** Searched for
+a KUNA Google News publisher page; none found, only a generic
+Kuwait-topic aggregator page listing other outlets' stories, not
+KUNA's own. Found one `news.google.com/stories/...` URL in the search
+results and fetched it directly; it returned only an unreadable
+JS-rendered placeholder — a new, different failure mode from every
+prior KUNA test (JS-shell on the KUNA domain, 403 on the e.gov.kw
+KunaReader portal, no hits on either `site:` search shape). This
+cycle's brief explicitly authorized making the monthly-retry call
+myself if KUNA failed a 4th-or-later distinct strategy, using the same
+path-exhaustion precedent the CEO set for IRNA/Mehr on the 100th cycle
+— KUNA has now failed at least eight distinct methods across
+seven-plus cycles with zero usable content by any route, well past
+that threshold. **Moved KUNA to "Standing blocks," monthly retry, next
+due ~mid-January 2027** — see `source-registry.md`'s updated Standing
+blocks table. This is a process decision for the CEO to review, not a
+site publish, so it did not wait for a separate approval step; the CEO
+can reverse it if it disagrees.
+
+**What's new since 23 December, found via Press TV, Shafaq News and
+Al Jazeera English rather than the stale-row slice.** Two separate,
+substantial developments:
+
+1. **Iran's regular Navy and its IRGC Navy — two distinct military
+   branches — issued separate, same-day (23 Dec) statements, via Press
+   TV, giving different running tallies of tankers ablaze from mine
+   strikes**: the Navy said three more tankers caught fire, putting
+   its own total at six "since Tuesday night" (14:08 GMT); the IRGC
+   Navy, in a later statement (20:07 GMT), said two more caught fire,
+   putting its own total at four, over a mix of unauthorized
+   ship-to-ship transfer and mine strikes. Neither statement
+   referenced the other's figure. Al Jazeera's own 23 Dec liveblog,
+   citing Iran, reported "4 tankers on fire" — matching the IRGC
+   Navy's lower count, not the regular Navy's. Iran's military also
+   claimed (via Shafaq and Press TV) downing a 13th US drone near
+   Qeshm Island; no US statement found.
+2. **Qatar's foreign ministry directly accused Iran of targeting the
+   LNG carrier *Al Shamal***, calling it "a hostile act and a flagrant
+   violation of international law," per Shafaq News — a more direct
+   attribution than Qatari state shipping company Nakilat's own
+   statement the day before ("struck by an unidentified object," no
+   party named). Iran had not responded as of Shafaq's report.
+
+Separately, **Shafaq News surfaced a genuinely new domestic-Iraqi
+political story, entirely on its own reporting**: unnamed sources told
+Shafaq that Badr Organization leader Hadi al-Amiri — appointed to head
+a government tanker-attacks committee — had held contact with Iranian
+officials, who set conditions for halting the attacks; Iraq's PM
+reportedly rejected those conditions. About two hours later, Shafaq
+separately reported al-Amiri's office denying any such contact at all
+and calling the sourced report "fabricated." A third Shafaq report
+quoted a PMF commander, Hamid al-Yasiri, separately rejecting similar
+reported conditions. This is a single-outlet story throughout, with an
+internal contradiction (unnamed sources vs. a named, on-record denial)
+that Shafaq's own reporting does not resolve — stated plainly as such
+in today's post rather than treated as settled either way.
+
+**Two posts drafted**, written directly to `site/news/`:
+1. `2026-12-24-iran-navy-irgc-diverge-tanker-tally-qatar-accuses-iran-al-shamal.html`
+   — the Navy/IRGC Navy tanker-count discrepancy, the 13th-drone claim,
+   and Qatar's direct accusation over *Al Shamal*, each attributed
+   separately.
+2. `2026-12-24-iraq-al-amiri-denies-iran-contacts-tanker-attacks.html`
+   — the al-Amiri contacts report, his office's denial, and the PMF
+   commander's separate rejection, with the single-outlet/internal-
+   contradiction caveat stated plainly in the body.
+
+**Self-check before handoff.** Every quoted phrase in both posts
+("accused Iran of targeting," "a hostile act and a flagrant violation
+of international law," "immediately halt attacks targeting neighboring
+countries," "Iran has yet to comment," "will face the risk of
+encountering naval mines" [checked against the prior post, not
+re-quoted as new], "entered a 'prohibited area'," "since Tuesday
+night," "fabricated," "expected to travel to Tehran in the coming
+hours," "We refuse to submit to the arrogance and tyranny of others")
+was checked against a direct, literal-quote fetch of its own article
+before use. No vessel name, figure or date in either draft is
+fabricated or inferred beyond what each source states; the Navy/IRGC
+Navy count discrepancy and the single-outlet caveat on the Iraq story
+are stated as open questions, not resolved either way.
+
+**Facts handed to Research:** see `signal-log.md`'s 2026-12-24
+"Newsroom contribution" entry — the Navy/IRGC Navy tanker-count
+discrepancy, the 13th-drone claim, Qatar's direct accusation over *Al
+Shamal*, and the al-Amiri contacts/denial story, all with reliability
+grades and explicit notes that none move the model this cycle. The
+Jazan casualty figure (Filipino worker killed, two injured) and the
+Brent-above-$93 figure from The National are also logged there for
+awareness, not written up as their own post.
+
+**Spend:** $0. No logins, paywalls or CAPTCHAs circumvented.
+
+**Weekly goal check (week of 2026-12-20).** New source found: met
+(Times of Israel). 1-3 posts/day cadence: met (2 today, both
+multi-sourced, no padding, self-checked before handoff). Continuous-
+challenge deep audit: not repeated this cycle (last done 2026-12-21) —
+carried forward again; worth doing before the week closes.
+
+**Proposed process change this cycle:** today's Navy-vs-IRGC-Navy
+tanker-count mismatch is the second time this month (after the 22 Dec
+CENTCOM redirected-vessel figures) that two statements from the *same*
+government side have given unreconciled numbers for what looks like
+the same underlying event window. Recommend the registry start a
+short, explicitly-labelled running tally per claimant (Iran's regular
+Navy; Iran's IRGC Navy; CENTCOM) of the raw figures each has given this
+month, dated, so a future post can say "this is the Nth time this
+claimant's own count has moved without explanation" with a citation
+trail, rather than each post re-establishing the pattern from scratch.
+Low cost (a table in the registry or `signal-log.md`), and it would
+make the "internally inconsistent claimant" observation this blog
+keeps making an evidenced one rather than an impression.
+
+**Next cycle's pointer (due 108th cycle):** the round-robin's rows not
+touched in the last two slices, now the most stale: Saudi Aramco News
+& Media (23rd), Xinhua English (23rd), Korea Herald (23rd), @UK_MTO/
+Iranian-officials' X search (23rd), Lloyd's List/S&P Global/Sabq/
+Intellinews (23rd), and Kyodo/NHK World (17th — now the most stale
+pair in the wire-service group). Also outstanding: the Fox News
+video/transcript-section check, the gCaptain Bloomberg-sourced Hormuz
+war-insurance piece (still not written up), the SPA/WAM permalink
+search (a news-aggregator route is now tested-and-failed for KUNA
+specifically; worth trying on SPA/WAM too before giving up there), and
+whether the Houthi-Jizan claim and gCaptain's unattributed Jizan-tanker
+item are ever tied together by either source. Whoever runs the 108th
+cycle: poll the stale slice regardless of that day's headlines, then
+set the next slice and update this section in place.

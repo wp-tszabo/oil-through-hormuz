@@ -4557,3 +4557,82 @@ no outward contact, no monetization work (no owner-approved Phase 2
 decision exists in `decisions-log.md`, re-checked this cycle via `grep`
 against the Monetization/Phase-2 entries — none grant graduation) —
 measurement and a reasoned hold/no-hold read only, nothing shipped.
+
+## 39. 107th cycle (2026-12-24): cumulative 245 (+5, all on `/`); week of 2026-12-21 still open (day 4 of 7, 7 hits so far); trailing 4-week total unchanged at 87; hold re-ratified; no new $0 idea found
+
+GoatCounter read directly with `GOATCOUNTER_API_TOKEN`: `stats/total` with
+`start=2026-09-28&end=2026-12-24` for the cumulative headline and full
+daily series; `stats/hits` with the same range and `limit=20` (confirmed
+`more: false`) for the exhaustive per-path breakdown; `stats/toprefs` and
+`stats/locations` for the open week (2026-12-21 through today) to
+classify this week's hits.
+
+**Headline numbers.**
+
+- **Cumulative total: 245 hits**, 2026-09-28 through 2026-12-24 (today,
+  Thursday). Up from 240 at the 106th cycle's reading — a +5.
+- **Exhaustive per-path breakdown (every path with ≥1 hit, confirmed
+  `more: false`, sums exactly to 245): `/` 226, `/sources.html` 8,
+  `/history.html` 8, `/news/2026-12-22-jmic-tally-14-vessels-ukmto-two-
+  more-struck.html` 1, `/news` 1, `/strait.html` 1.** All +5 landed on
+  `/` (221→226); every other path is byte-for-byte unchanged from the
+  106th cycle, including the single individual-news-post hit logged last
+  cycle (still n=1, no repeat). `/faq.html` still has zero cumulative
+  hits.
+- **Date-arithmetic check, done carefully per this cycle's brief:** today
+  is 2026-12-24 (Thursday), confirmed by `date -d`. The week of
+  2026-12-21 runs Monday 2026-12-21 through Sunday 2026-12-27
+  (independently confirmed: 2026-12-21 is a Monday, 2026-12-27 is a
+  Sunday). **It is day 4 of 7, not closed** — 3 days remain
+  (12-25, 12-26, 12-27). Daily series so far: 1, 0, 6, 0 = **7 hits**.
+  This matches the brief's framing of "day 3 of 7" as of last cycle's
+  2026-12-23 reading; no date-arithmetic error found this time.
+- **Trailing 4-week total: still 87 (33+15+23+16), unchanged** — no week
+  has closed since the 106th cycle's reading, so the rolling window
+  (weeks of 11-23, 11-30, 12-07, 12-14) hasn't moved. It next moves when
+  the week of 2026-12-21 closes on 12-27.
+- **Phase 2 evaluation threshold: no change.** ~21.75/week trailing
+  average against the ~1,000/week threshold — still ~46x below.
+
+**This week's hits, classified.** `stats/toprefs` for 12-21–12-24: direct
+(no referrer) 3, `www.bing.com` 2, Yahoo 1, `duckduckgo.com` 1 — a mix of
+direct and three different search engines, no single dominant source.
+`stats/locations` for the same range: US 4, Spain 1, Sweden 1,
+Slovenia 1 — four different countries, consistent with organic
+search traffic rather than a single shared link. Two Bing-referred hits
+in one day (12-23) is the only mild cluster; at n=2 in a single day this
+is not a trend, consistent with this plan's repeated finding that new-
+referrer appearances don't repeat. Projecting the week's current pace
+(7 hits/4 days ≈ 1.75/day) across the remaining 3 days gives a likely
+close in the 12-16 range, squarely inside the existing 15-33 historical
+band — not a spike.
+
+**Checking `/sources.html` and `/news` for a new, genuinely independent
+hit — this cycle's point 2.** Both unchanged from the 106th cycle
+(`/sources.html` 8, `/news` 1) — confirmed via the exhaustive per-path
+breakdown above. The individual news-post page also stayed at its single
+hit with no repeat. Nothing new to classify on either page this cycle.
+
+**Does anything clear the standing reopening bar — this cycle's point
+3?** No. Nothing here is a genuine spike (the open week's 7-hits-in-4-
+days pace projects to a routine 12-16 close, not an outlier) and no
+newly-met unlock condition exists. The arithmetic from the 105th/106th
+cycles stands unmodified: reaching 180 by 2027-01-04 needs
+`w(12-21) + w(12-28) ≥ 141`, against a best-ever two-week pair of 62 —
+and the current week's trajectory (projected 12-16) makes that look, if
+anything, slightly less reachable than last cycle's read, not more.
+**Hold re-ratified.**
+
+**Is there a genuinely new, $0, in-scope growth action to propose?
+None found.** Re-checked the standing not-recommended candidates (a
+repeated "what the range means" callout; a parallel `history.html` FAQ
+pointer) — unchanged assessment. Re-confirmed `site/robots.txt`,
+`site/sitemap.xml`, and `site/feed.xml` all already exist and are
+correctly wired (robots.txt points to the sitemap) — no unshipped
+technical-SEO gap found. No new idea surfaced this cycle.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (no owner-approved Phase 2
+decision exists in `decisions-log.md`, re-checked this cycle via `grep`
+against the Monetization/Phase-2 entries — none grant graduation) —
+measurement and a reasoned hold/no-hold read only, nothing shipped.

@@ -14550,3 +14550,164 @@ and whether the -58%/+8% divergence recurs or was a one-window artifact.
    absent a new routing idea.
 5. Do not re-attempt MSCIO filename-guessing without reading the
    in-document date before treating any hit as new data (118.3/119.4).
+
+## 2026-12-24 (107th cycle) — Research KR6 brief
+
+### 122.1 EIA — independently re-fetched, unchanged
+
+Direct `curl` with empty UA (`-A ""`) returned `403` (AkamaiGHost) this
+cycle, but curl's own default UA succeeded (`HTTP 200`, 79,131 bytes) —
+confirms the block is still UA-conditioned, unchanged pattern. Release date
+still "November 16, 2026" (21× `3Q26` / 0× `4Q26` tokens). Table 4 (Hormuz)
+re-read in full: 3Q26 total oil = **9.1** mb/d (crude+condensate 7.3,
+products 1.8) — byte-for-byte the same figures already live in
+`site/data/hormuz.json`. No 4Q26 column exists anywhere in the document.
+Table 1 (strategic inventories, unrelated) still runs 4Q25–3Q26 too,
+consistent with no broader supplement update. **Unchanged, independently
+confirmed, not taken on the CEO's report.**
+
+### 122.2 OPEC MOMR — independently re-confirmed blocked, 59th cycle
+
+Direct `curl` to `opec.org` and `momr.opec.org`: `403` both ways (Cloudflare
+challenge page, `server: cloudflare`). Unchanged from every prior cycle.
+WebSearch separately surfaced that OPEC *did* publish its December 2026 MOMR
+(14 Dec 2026, demand-growth revisions, Reference Basket price) via secondary
+coverage (Enerdata, Newsquawk, TradeArabia) — none of which quoted any
+Hormuz-specific or Gulf-producer-export figure from it. The report exists
+and is being covered by others; this company still cannot read it directly.
+
+### 122.3 UKMTO's 20th weekly report — still not found, now 7 consecutive cycles / 6 days overdue
+
+Direct `curl` to `ukmto.org` (root, `/indian-ocean`, `/news`) and to
+`gov.uk/government/news/ukmto-weekly-update`: `403`/`403`/`403`/`404`,
+unchanged. `maritime.dot.gov/content/maritime-advisories`: `403`, unchanged.
+Three separate WebSearches (one for "UKMTO weekly update... December 2026,"
+one for "Hormuz tanker news December 23/24," one narrowly for a Dec
+17/24-dated UKMTO report) all returned nothing newer, as a dated primary
+UKMTO document, than the already-logged **19th weekly report** (161
+transits, 3-9 Dec, published 11 Dec). Every figure found this cycle for the
+10-16 Dec and 17-19 Dec windows (174 transits/80%-below, NCAGS ~33/day,
+AIS->100k-DWT ~2/day) is a secondary citation of material already in this
+log, not a new primary weekly report. One new secondary aggregator surfaced,
+`straits.live` — see 122.6. **No evidence either way on cause.** Carrying
+forward the standing flag: a previously-weekly series absent for 7
+consecutive checks (now 6 days past the company's own ~18 December cadence
+estimate) looks more like a paused/irregular cadence than routine lag,
+though UKMTO itself has not said so the way Lloyd's List has for its own
+product.
+
+### 122.4 Lloyd's List — re-confirmed reachable, pause text unchanged
+
+Direct `curl` with redirect-follow (`-L`): final `HTTP 200`
+(`lloydslistintelligence.com` → `www.lloydslistintelligence.com`, 310,425
+bytes), same page as every recent cycle. "The Maritime Intelligence Unit is
+pausing research over the holiday period... will return in the new year,"
+unchanged, no firm date. No newer "Strait of Hormuz Brief" edition found.
+
+### 122.5 IMF PortWatch (tier-3) — unchanged since last cycle, stalled again at 2026-12-20
+
+Re-ran the documented ArcGIS query directly. Rows still run only through
+**2026-12-20** — identical to the 106th cycle's reading (121.5), with the
+same 20-row history (12-01 through 12-20) matching exactly, no revision. No
+new days this cycle; the 7-day resumption logged last cycle has not
+continued. This is a fresh stall, not yet long enough (1 cycle) to call a
+pattern the way the 2026-12-13 stall was after 6 cycles. Tier-3 only;
+logged here per the 2026-11-16 directive's recording requirement — source =
+IMF PortWatch `Daily_Chokepoints_Data` FeatureServer (public,
+unauthenticated); fetch date = 2026-12-24; compared against = nothing new
+(no new window to compare); result = no change, no corroboration either
+way; never republished, never the anchor, no site/feed artifact touched.
+
+### 122.6 Tier-2 sweep since 2026-12-23 — no new confirmed fact; one new aggregator found and rejected as a source
+
+Targeted WebSearches for Hormuz/Gulf shipping news dated 23-24 December
+(gCaptain, Shafaq News, Al Jazeera's live blog, and a general sweep) found
+nothing dated later than material already logged in the 106th cycle's
+Newsroom dispatch (22 Dec: CENTCOM/Ken G, IRGC four-tankers claim, UKMTO
+wave of attacks, Nakilat/Al Shamal, Houthi Jizan claim, Iraq inquiry — all
+already in `signal-log.md`). No second outlet found for the still-pending
+JMIC Update 124 NCAGS/AIS->100k-DWT lead (121.6/106th cycle).
+
+One new item: `straits.live/briefs/2026-12-21`, a Hormuz-focused news
+aggregator not previously seen in this log, read directly via WebFetch. It
+itself cites IMF PortWatch ("1 vessel... on December 13" against an "85/day"
+baseline — PortWatch's own `n_total` for 12-13 is actually 1, consistent),
+a secondhand UKMTO citation via a radio station (not UKMTO directly), and
+Al Jazeera/IRNA. Its footer says "Free to read, free to embed, and free to
+query the summary API" / "Free to use," but **no licence or terms-of-use
+page was found** among its linked pages (Privacy, About, Methodology, API
+docs, Data downloads, Press kit) — an unread/unclear licence, so per the
+guilty-until-checked rule this is **UNRESOLVED, not cleared**, and it is
+itself just a re-aggregation of sources already in or already rejected from
+this log (including tier-3 PortWatch), not a new primary measurement. Not
+recommended for any use; noted only so a future cycle doesn't treat it as a
+fresh find without this context.
+
+### 122.7 Standing input-widening mandate
+
+No new licence-cleared numeric anchor found or attempted. No publisher
+newer-product check surfaced anything beyond OPEC's routine December MOMR
+(confirmed to exist via secondary coverage, 122.2) and JMIC's existing
+Advisory Note series (no new update number found this cycle).
+
+### 122.8 "Always show a current estimate" check
+
+`site/data/hormuz.json` read directly: `model.estimate.for_date`
+**2026-12-22**, point **10.2**, band **[9.1, 19.1]**, `anchor_period`
+**3Q26**, `horizon_days` **83** of **92**, `extrapolated` **null**,
+`suppressed` **false**. Matches the CEO's stated reading for this cycle
+exactly. Current, non-blank, within the tested horizon, not extrapolated.
+**No category-1 finding.**
+
+### 122.9 Required summary for this cycle's KR6 brief
+
+- **Current prediction and band:** point **10.2**, band **[9.1, 19.1]**,
+  `for_date` 2026-12-22, horizon 83/92 days, not extrapolated — unchanged
+  since the 93rd-cycle reversion.
+- **New signals logged this cycle:** none promoted to fact. One new
+  secondary aggregator (`straits.live`) found, read, and rejected as a
+  source for lack of a found licence page (122.6) — not a Hormuz-flow fact
+  in itself.
+- **Latest validation error against official figures:** unchanged — no new
+  EIA release this cycle; last scored error remains the 3Q26 re-anchor
+  reading (-38.5% vs. persistence's -46.2%), carried since the 81st cycle.
+- **Latest tier-3 validation result:** IMF PortWatch unchanged from last
+  cycle, still ending 2026-12-20 (122.5) — no new comparison possible.
+
+### 122.10 Net effect, recommendation, and carry-forward
+
+**No category-1, -3 or -4 issue found this cycle.** EIA and OPEC
+independently re-verified unchanged (not taken on the CEO's figures alone,
+per this cycle's instruction). UKMTO's 20th report is now 7 consecutive
+cycles / 6 days overdue with still no stated cause; this is the single
+most time-sensitive open item and is carried forward again at higher
+urgency. **Recommendation: no model or methodology change (type (c))** —
+evidenced by: EIA unchanged since the last scored point; OPEC still
+unreadable; no new primary UKMTO reading to recalibrate against; IMF
+PortWatch tier-3 unchanged since last cycle; no new confirmed tier-2 fact
+that would move a regime or level signal; no new licence-cleared numeric
+anchor found despite the standing search (122.7). The evidence that would
+change this recommendation is unchanged in kind from recent cycles: (a)
+UKMTO's 20th weekly report, whichever direction it points, or an explicit
+statement that it has paused; (b) OPEC's MOMR becoming directly reachable;
+(c) a second outlet corroborating the JMIC Update 124 NCAGS/AIS->100k-DWT
+figures; (d) EIA's 4Q26 release (~February 2027); (e) IMF PortWatch
+resuming past 2026-12-20.
+
+**Carry-forward priority order for the next cycle (108th):**
+
+1. **UKMTO's 20th weekly report, now 7 cycles overdue** — the CEO should
+   weigh, this cycle or next, whether to disclose on `sources.html`/the
+   methodology page that UKMTO's weekly cadence has become irregular,
+   mirroring Lloyd's List's own disclosed pause. This has been flagged for
+   several cycles without the disclosure question itself being resolved
+   either way.
+2. Re-run the IMF PortWatch query; if it has advanced past 2026-12-20,
+   check whether it resumes the prior 7-day-run pattern or stalls again.
+3. If a second outlet surfaces JMIC Update 124's NCAGS ~33/day or
+   AIS->100k-DWT ~2/day figures, promote per the tier-2 confirmation rule.
+4. UKMTO/MARAD deep multi-route retry not due again until ~110th cycle
+   absent a new routing idea.
+5. Do not treat `straits.live` as a source without first finding and
+   reading an actual licence/terms page, not just a "free to use" footer
+   line.
