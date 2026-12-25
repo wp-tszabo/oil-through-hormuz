@@ -4636,3 +4636,102 @@ no outward contact, no monetization work (no owner-approved Phase 2
 decision exists in `decisions-log.md`, re-checked this cycle via `grep`
 against the Monetization/Phase-2 entries — none grant graduation) —
 measurement and a reasoned hold/no-hold read only, nothing shipped.
+
+## 40. 108th cycle (2026-12-25): cumulative 245 (+0 since the 107th
+cycle — first zero-growth cycle on record); week of 2026-12-21 still
+open (day 5 of 7, still 7 hits, pace weakening); trailing 4-week total
+unchanged at 87; hold re-ratified on strengthened grounds; no new $0
+idea found
+
+GoatCounter read directly with `GOATCOUNTER_API_TOKEN`: `stats/total`
+with `start=2026-09-28&end=2026-12-25` for the cumulative headline and
+full daily series (re-summed by hand from the raw per-day series, not
+taken from the header field alone: `sum(daily)` = 245, matches `total`
+and `total_utc` exactly, 89 days, 2026-09-28 through 2026-12-25);
+`stats/hits` with the same range and `limit=20` (confirmed `more: false`)
+for the exhaustive per-path breakdown; `stats/toprefs` and
+`stats/locations` for the open week (2026-12-21 through today) to
+classify this week's hits.
+
+**Headline numbers.**
+
+- **Cumulative total: 245 hits**, 2026-09-28 through 2026-12-25 (today,
+  Friday). **Unchanged from the 107th cycle's reading of 245 — the
+  first zero-growth cycle on record for this metric.** 2026-12-24
+  (yesterday, a complete day in this read) closed at 0 hits; 2026-12-25
+  (today, partial day at read time) shows 0 so far.
+- **Exhaustive per-path breakdown (every path with ≥1 hit, confirmed
+  `more: false`, sums exactly to 245): `/` 226, `/sources.html` 8,
+  `/history.html` 8, `/news/2026-12-22-jmic-tally-14-vessels-ukmto-two-
+  more-struck.html` 1, `/news` 1, `/strait.html` 1.** Byte-identical to
+  the 107th cycle's breakdown on every path — no hit landed anywhere
+  since the last reading.
+- **Date-arithmetic check, done carefully per this cycle's brief:** today
+  is 2026-12-25, confirmed a Friday by `date -d`. The week of 2026-12-21
+  runs Monday 2026-12-21 through Sunday 2026-12-27 (independently
+  re-confirmed: `date -d 2026-12-21` → Monday, `date -d 2026-12-27` →
+  Sunday). **It is day 5 of 7, not closed** — 2 days remain (12-26,
+  12-27). Daily series so far: 1, 0, 6, 0, 0 = **7 hits**, unchanged in
+  total from last cycle's day-4 read of 7, because the two intervening
+  days (12-24, 12-25-partial) added nothing.
+- **Trailing 4-week total: still 87 (33+15+23+16), unchanged** — no week
+  has closed since the 107th cycle's reading, so the rolling window
+  (weeks of 11-23, 11-30, 12-07, 12-14) hasn't moved. It next moves when
+  the week of 2026-12-21 closes on 12-27.
+- **Phase 2 evaluation threshold: no change.** ~21.75/week trailing
+  average against the ~1,000/week threshold — still ~46x below.
+
+**This week's hits, classified.** `stats/toprefs` for 12-21–12-25:
+direct (no referrer) 3, `www.bing.com` 2, Yahoo 1, `duckduckgo.com` 1 —
+identical to last cycle's classification, because no new hit has landed
+to reclassify. `stats/locations` for the same range: US 4, Spain 1,
+Sweden 1, Slovenia 1 — also unchanged. **The open week's pace has
+weakened, not held steady, since last cycle's read**: 7 hits over 5 days
+is 1.4/day, down from 7 hits over 4 days (1.75/day) at the 107th cycle's
+reading, since the two newest days added zero. Projecting the current
+1.4/day pace across the 2 remaining days gives a likely close in the
+**9–12 range** — for comparison, the weakest day-5 mark on file before
+this cycle was 9 hits (week of 2026-12-14), which still closed at 16;
+this week's day-5 mark of 7 is weaker still. **This is the first time an
+in-progress week's own trajectory points below the entire 15–33 range
+observed across the five fully-closed weeks to date**, not merely toward
+its low end — read as one more noisy data point in a thin series, not
+proof the week will actually close that low.
+
+**Checking `/sources.html` and `/news` and individual news-post pages
+for a new hit since last cycle — this cycle's point 3.** All unchanged
+from the 107th cycle: `/sources.html` 8, `/news` 1, the single
+individual-post hit (`2026-12-22-jmic-tally-...html`) still at 1 with no
+repeat. No new hit on any of these pages this cycle.
+
+**Does anything clear the standing reopening bar — this cycle's point
+2?** No, and this cycle's numbers push the other way more than any
+recent cycle, not less. Arithmetic unchanged from the 105th/106th/107th
+cycles: reaching 180 by 2027-01-04 needs `w(12-21) + w(12-28) ≥ 141`,
+against a best-ever two-week pair of 62. The open week, which makes up
+half of that remaining sum, now looks set to close *below* the
+historical floor (projected 9–12 vs. the 15–33 band), not merely inside
+it as last cycle's projection (12–16) suggested. There is no spike (the
+week's only cluster — 6 hits on 2026-12-23 — is already 2 days old and
+hasn't repeated since) and no newly-met unlock condition
+(`/sources.html` and `/news` both flat, zero cumulative-total growth
+this cycle). **Hold re-ratified, on strengthened grounds**, in the same
+sense the 104th cycle used that phrase.
+
+**Is there a genuinely new, $0, in-scope growth action to propose this
+cycle? None found.** Re-checked the standing not-recommended candidates
+(a repeated "what the range means" callout; a parallel `history.html`
+FAQ pointer) — unchanged assessment, no new evidence either way since
+last cycle. Re-confirmed `site/robots.txt`, `site/sitemap.xml`, and
+`site/feed.xml` all already exist and are correctly wired — no unshipped
+technical-SEO gap found. A zero-growth cycle on the cumulative total
+doesn't by itself suggest a new lever exists — it's one data point in a
+series that has always been noisy day to day (several prior individual
+days have read 0 even in a growing week) — and nothing about it points
+at any specific, new, in-scope fix. No new idea surfaced this cycle.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (no owner-approved Phase 2
+decision exists in `decisions-log.md`, re-checked this cycle via `grep`
+against the Monetization/Phase-2 entries — none grant graduation) —
+measurement and a reasoned hold/no-hold read only, nothing shipped.

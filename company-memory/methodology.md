@@ -14711,3 +14711,269 @@ resuming past 2026-12-20.
 5. Do not treat `straits.live` as a source without first finding and
    reading an actual licence/terms page, not just a "free to use" footer
    line.
+
+## 2026-12-25 (108th cycle) — Research KR6 brief
+
+### 123.1 EIA — independently re-fetched, unchanged
+
+Direct `curl` with no custom UA (curl's own default) returned `HTTP 200`,
+79,131 bytes — same size as every recent cycle. Empty-UA `curl -A ""` still
+returns `403` (AkamaiGHost), reproducing the UA-conditioned block pattern
+noted since the 107th cycle. Release date still "November 16, 2026" (21x
+`3Q26` tokens, 0x `4Q26`). Table 4 (Hormuz) re-read in full and matches
+`site/data/hormuz.json` byte-for-byte: 2Q25-3Q26 total oil 21.1/21.4/21.6/
+15.0/5.1/9.1; crude+condensate 14.9/15.1/15.9/10.9/3.8/7.3; products
+6.2/6.3/5.7/4.1/1.2/1.8. **Unchanged, independently confirmed, not taken on
+the CEO's report.**
+
+### 123.2 OPEC MOMR — independently re-confirmed blocked, 60th consecutive cycle
+
+`curl` to both `opec.org` and `momr.opec.org`: `403` (Cloudflare challenge,
+`server: cloudflare`), unchanged signature. No change to this standing
+could-not-reach finding.
+
+### 123.3 UKMTO's 20th weekly report — still not found, now 8 consecutive cycles / 7 days overdue
+
+Direct `curl` to `ukmto.org` (root, `/indian-ocean`), `gov.uk/government/
+news/ukmto-weekly-update` and `maritime.dot.gov/content/maritime-advisories`:
+`403`/`403`/`404`/`403`, all unchanged. Three WebSearches (general UKMTO
+December query, a general Hormuz-news-December-24 sweep, and a JMIC
+Update 124-specific query) found nothing dated later, as a primary UKMTO
+document, than the already-logged **19th weekly report** (161 transits,
+3-9 Dec, published 11 Dec). One genuinely new angle tried: `mscio.eu`
+mirrors UKMTO's output under a second, distinct filename convention
+("`YYYYMMDD_UKMTO_Summary_Report-DDMonYY.pdf`", found via search, historical
+examples from Nov 2025-Jan 2026). Four current-dated guesses
+(`20261204`/`20261211`/`20261218`/`20261225`) all returned `404` — this
+mirror path is not currently live either, consistent with (not independent
+confirmation of) the standing finding that `mscio.eu`'s JMIC/UKMTO document
+mirrors lag far behind the live product. **No evidence either way on
+cause.** The gap is now 14 days since the 19th report's own coverage window
+closed (9 Dec) and 7 days past the company's own ~18 December cadence
+estimate — long enough that "routine lag" is a materially weaker
+explanation than it was a week ago. See 123.9 for the disclosure
+recommendation this cycle was specifically asked to resolve.
+
+### 123.4 Lloyd's List — re-confirmed reachable, pause text unchanged, re-verified at the specific brief URL
+
+Direct `curl -L`: final `HTTP 200` (310,000+ bytes), same landing page as
+every recent cycle, still showing "Strait of Hormuz Brief: 03 December,
+2026" as the newest edition. This cycle also re-fetched the specific brief
+URL itself (`.../strait-of-hormuz-brief-03-december-2026`) via WebFetch and
+confirmed the pause sentence verbatim: "The Maritime Intelligence Unit is
+pausing research over the holiday period. The Strait of Hormuz and Red Sea
+Briefs will return in the new year." No firm return date given. No newer
+edition found.
+
+### 123.5 IMF PortWatch (tier-3) — unchanged, stalled at 2026-12-20 for a 2nd consecutive cycle
+
+Re-ran the documented ArcGIS query directly (`Daily_Chokepoints_Data/
+FeatureServer/0/query`, `where=portname='Strait of Hormuz'`,
+`outFields=date,portname,n_total`, `orderByFields=date DESC`). Rows still
+run only through **2026-12-20** (n_total 3), identical to the 107th cycle's
+reading. This is the second consecutive cycle at this cap (the first stall
+reading was logged last cycle, 122.5) — not yet at the company's own
+4-cycle stall-confirmation threshold. Tier-3 only; logged per the
+2026-11-16 directive: source = IMF PortWatch `Daily_Chokepoints_Data`
+FeatureServer (public, unauthenticated); fetch date = 2026-12-25; compared
+against = nothing new (no new window); result = no change, no
+corroboration either way; never republished, never the anchor, no site/
+feed artifact touched.
+
+### 123.6 Tier-2 sweep since 2026-12-24 — one confirmation-tier upgrade, no new fact, JMIC Update 124 still single-sourced
+
+No second outlet found for JMIC Update 124's NCAGS ~33/day or
+AIS->100k-DWT ~2/day figures despite three targeted WebSearches this cycle
+(a direct-quote search, a "100,000 deadweight" search, and the general
+sweep). Every result traces back to the same single Gulf News article
+already logged (`gulfnews.com/.../irgc-harassment-persists-in-hormuz...`,
+line ~1350 of `signal-log.md`) — re-reading that same URl via WebFetch this
+cycle confirms the figures verbatim but is **not a second outlet**, it is
+the same one. **Carried forward unresolved**, not promoted.
+
+One confirmation-tier upgrade (not a new fact): the ~9 December CENTCOM
+"~4,500 commercial vessels transited under U.S. protection... more than two
+billion barrels of crude" statement, previously logged (`signal-log.md`
+line 1148) as "read via search summary, CENTCOM's own page 403'd," was
+independently re-fetched this cycle directly from gCaptain
+(`gcaptain.com/centcom-says-4500-ships-have-transited-hormuz-...`) via
+WebFetch — `HTTP 200`, full article read, figures and attribution (CENTCOM,
+via gCaptain's Mike Schuler, 9 Dec 2026, Freedom of Navigation and Energy
+Forum in London) confirmed verbatim. This upgrades the source from
+"search-summary-only" to "directly read," but it is still the same
+single-outlet cumulative-campaign figure already correctly held as a lead,
+not promoted — no second outlet found for it either.
+
+### 123.7 straits.live — a real licence page found and read this cycle (resolves last cycle's open item, verdict: REJECTED, not CLEARED)
+
+Per the standing carry-forward instruction (122.10 item 5), checked beyond
+the homepage footer this cycle. `/terms`, `/tos` and `/legal` all return
+`404`, but `/api` (`HTTP 200`, read in full) carries an explicit, substantive
+licence statement:
+
+> "License: the indicators and metrics *we compute* (verdicts, day counts,
+> derived ratios, normalized aggregates, baselines, synthesis prose,
+> methodology) are released under [CC0 1.0](https://creativecommons.org/
+> publicdomain/zero/1.0/) (public domain). Use them however you like:
+> republish, redistribute, remix, no attribution required (credit is
+> appreciated). The *upstream third-party datasets* we ingest (AIS
+> broadcast data, EIA petroleum series, IMF PortWatch transit counts, OFAC
+> SDN entries, and the supplementary feeds disclosed on the methodology
+> page) each carry their own terms. We don't relicense those; if you plan
+> to redistribute raw upstream data, check the original publisher's terms
+> first."
+> (fetched directly 2026-12-25, `https://straits.live/api`)
+
+This is a genuine, found-and-read licence page — the prior cycle's "no
+licence or terms-of-use page was found" verdict is now superseded by this
+finding. **But this does not clear straits.live for use, and I recommend
+REJECTED, not CLEARED, for a structural reason the CC0 label itself does
+not resolve:** straits.live's own methodology page (also fetched directly,
+`/methodology`, 344,511 bytes) confirms its computed "day counts" and
+"verdicts" are themselves built substantially from IMF PortWatch transit
+counts and AIS broadcast data — both carrying their own restrictive terms
+that straits.live explicitly says it does not relicense. A third party's
+CC0 label on its *own* synthesis does not, by itself, establish that the
+synthesis is legally free of its restricted inputs' terms when the
+synthesis is substantially derivative of them (e.g., a "day count" that is
+functionally a repackaged PortWatch transit count). This is exactly the
+"layered licence problem" this company has flagged before (GECF, §72) —
+third-party-restricted data embedded inside an otherwise-clearable
+wrapper. Recommend treating this as **UNRESOLVED-leaning-REJECTED**: not a
+simple ToS gap to re-check later, but a genuine legal question (whether a
+downstream aggregator can grant a licence broader than what it holds over
+its own inputs) that sits closer to the owner's/CEO's call than a
+straightforward pass/fail. Flagging it explicitly here rather than deciding
+it. Separately, and regardless of the licence question: adopting it would
+add nothing new, since it re-aggregates sources already in or already
+rejected from this log (confirmed again this cycle via its own `/today` and
+`/hormuz-index` pages, not separately detailed here).
+
+### 123.8 Standing input-widening mandate
+
+No new licence-cleared numeric anchor found or attempted. No publisher
+newer-product check surfaced anything beyond what is already logged
+(OPEC's routine December MOMR, confirmed to exist via secondary coverage
+but still unreadable directly; JMIC's existing Advisory Note series, no new
+update number found this cycle beyond Update 124 already logged).
+
+### 123.9 UKMTO disclosure question — resolved this cycle: recommend a dated disclosure note, with specific wording
+
+The 107th cycle's brief asked this cycle to weigh, not just re-flag,
+whether UKMTO's cadence should be disclosed as irregular on
+`sources.html`. Before answering it I checked the premise directly: **Lloyd's
+List's pause is not, in fact, disclosed on our own site in those words.**
+`site/sources.html` does not use the word "holiday" or name Lloyd's List's
+own pause; it only describes Lloyd's List's transit count as "a different
+metric from a different provider... labelled preliminary" in the context of
+the band-gate reversion mechanism (lines 211-214). The premise that we are
+"mirroring an existing disclosure" was slightly overstated carried forward
+from a prior cycle; the comparison that actually holds is that *Lloyd's
+List itself* discloses its own pause, on its own page, in its own words —
+not that our site does so on Lloyd's List's behalf.
+
+With that corrected, my recommendation stands on its own merits: **yes,
+add a short, dated, factual note to `sources.html`,** for three reasons:
+
+1. The existing paragraph (lines 185-221) describes UKMTO's "own successive
+   weekly transit counts" as the live, currently-tracked corroboration
+   source for the band-gate mechanism, in the present tense. After 8
+   consecutive research cycles / 14 real days since the 19th report's own
+   coverage window closed with zero evidence of cause, continuing to
+   describe this in the present tense risks reading as more current than it
+   is — a category-4-adjacent concern (implying an active, regularly
+   refreshed input that is not, in fact, refreshing).
+2. An unexplained multi-week silence from a previously-reliable weekly
+   product is, if anything, a *stronger* case for disclosure than an
+   announced pause (Lloyd's List's case): readers have no way to know
+   whether UKMTO has stopped, delayed, or changed format, and the site
+   should not imply an answer it does not have either.
+3. No model risk from making this change: the band-gate's own logic
+   already treats an uncorroborated/stale trigger as "holds state, does not
+   act" (97th-cycle decision, methodology.md 112.3), so disclosing the gap
+   does not require any band or figure change, only an accuracy update to
+   copy that currently overstates this input's currency.
+
+**Suggested wording** (for the CEO's drafting, not mine to publish): a
+single added sentence near the existing UKMTO reference, e.g. "As of 25
+December 2026, UKMTO has not published a weekly transit report since its
+19th edition (covering 3-9 December); we do not know why, and note this
+rather than silently treating an old reading as current." This preserves
+the existing paragraph's substance and the band-gate's own logic
+description; it only updates what a reader would otherwise reasonably
+assume is still live. This is a publishing-authority decision, not a
+methodology one — flagged for the CEO's drafting and judgment, not decided
+here.
+
+### 123.10 "Always show a current estimate" check
+
+`site/data/hormuz.json` read directly: `model.estimate.for_date`
+**2026-12-23** (most recent automated refresh, 2026-12-24 run), point
+**10.2**, band **[9.1, 19.1]**, `anchor_period` **3Q26**, `horizon_days`
+**84** of **92**, `extrapolated` **null**, `suppressed` **false**. Matches
+the CEO's stated reading for this cycle exactly. Current, non-blank,
+within the tested horizon, not extrapolated. Band-gate confirmed
+`"active": false` in the estimator block. **No category-1 finding.**
+
+### 123.11 Required summary for this cycle's KR6 brief
+
+- **Current prediction and band:** point **10.2**, band **[9.1, 19.1]**,
+  `for_date` 2026-12-23, horizon 84/92 days, not extrapolated — unchanged
+  since the 93rd-cycle reversion.
+- **New signals logged this cycle:** none promoted to fact. One
+  confirmation-tier upgrade (CENTCOM's ~4,500-vessel/2bn-barrel statement,
+  now directly read rather than read-via-search-summary — still a held
+  lead, not a fact). straits.live's own licence page found and read for the
+  first time (123.7) — a research-process finding, not a Hormuz-flow fact.
+- **Latest validation error against official figures:** unchanged — no new
+  EIA release this cycle; last scored error remains the 3Q26 re-anchor
+  reading (-38.5% vs. persistence's -46.2%), carried since the 81st cycle.
+- **Latest tier-3 validation result:** IMF PortWatch unchanged from last
+  cycle, still ending 2026-12-20, now a 2nd consecutive stall cycle
+  (123.5) — no new comparison possible.
+
+### 123.12 Net effect, recommendation, and carry-forward
+
+**No category-1 issue found this cycle.** One item raised for the CEO's
+attention that sits adjacent to category 4 without itself being a new
+violation: UKMTO's now-8-cycle/14-day silence against copy that describes
+it in the present tense (123.9) — a copy-currency question, not a band or
+figure problem. One item flagged as a genuine, unresolved compliance
+question rather than a simple pass/fail: straits.live's CC0 label on data
+substantially derived from restricted upstream sources (123.7) — not
+itself urgent (the site recommends against adoption either way), but
+worth the CEO's awareness as a pattern (a third party relicensing
+restricted inputs under a permissive wrapper) that could recur with other
+aggregators.
+
+**Recommendation: no model or methodology change (type (c))** — evidenced
+by: EIA unchanged since the last scored point (independently re-verified,
+123.1); OPEC still unreadable (123.2); no new primary UKMTO reading to
+recalibrate against (123.3); IMF PortWatch tier-3 unchanged (123.5); no new
+confirmed tier-2 fact that would move a regime or level signal (123.6); no
+new licence-cleared numeric anchor found despite the standing search
+(123.8); straits.live checked and correctly left unused regardless of its
+licence finding (123.7). The evidence that would change this
+recommendation is unchanged in kind: (a) UKMTO's 20th weekly report,
+whichever direction it points, or an explicit statement that it has paused;
+(b) OPEC's MOMR becoming directly reachable; (c) a second outlet
+corroborating the JMIC Update 124 NCAGS/AIS->100k-DWT figures; (d) EIA's
+4Q26 release (~February 2027); (e) IMF PortWatch resuming past 2026-12-20.
+
+**Carry-forward priority order for the next cycle (109th):**
+
+1. UKMTO's 20th weekly report — now 8 cycles / 14 days overdue. If the CEO
+   acts on 123.9's disclosure recommendation, next cycle should verify the
+   published wording states only what is known (the gap, not a guessed
+   cause) and re-check whether the report has landed before finalizing any
+   wording.
+2. Re-run the IMF PortWatch query; if it has advanced past 2026-12-20,
+   check whether it resumes the prior pattern or stalls again (this would
+   be the 3rd stall cycle if still flat).
+3. If a second outlet surfaces JMIC Update 124's NCAGS ~33/day or
+   AIS->100k-DWT ~2/day figures, promote per the tier-2 confirmation rule.
+4. UKMTO/MARAD deep multi-route retry not due again until ~110th cycle
+   absent a new routing idea.
+5. straits.live stays REJECTED/UNRESOLVED (123.7) — do not revisit as a
+   routine item; only worth another look if the CEO wants a legal
+   judgment on the layered-licence question specifically.
