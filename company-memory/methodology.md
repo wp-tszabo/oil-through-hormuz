@@ -14977,3 +14977,151 @@ corroborating the JMIC Update 124 NCAGS/AIS->100k-DWT figures; (d) EIA's
 5. straits.live stays REJECTED/UNRESOLVED (123.7) — do not revisit as a
    routine item; only worth another look if the CEO wants a legal
    judgment on the layered-licence question specifically.
+
+## 2026-12-26 (109th cycle) — Research KR6 brief
+
+### 124.1 EIA — independently re-fetched, unchanged
+
+Direct `curl`, default UA: `HTTP 200`, 79,131 bytes — byte-identical to
+every recent cycle (confirmed again, not taken on trust). Empty-UA `curl -A
+""` still `403`, reproducing the same UA-conditioned block noted since the
+107th cycle. Release date still "November 16, 2026" (21x `3Q26` tokens, 0x
+`4Q26`). No 4Q26 release expected until ~February 2027 per the standing
+cadence estimate — correctly not waited on. **Unchanged.**
+
+### 124.2 OPEC MOMR — independently re-confirmed blocked, 61st consecutive cycle
+
+`curl` to `opec.org/opec_web/en/publications/202.htm` and
+`opec.org/opec_web/en/`: `403` both, Cloudflare challenge signature
+unchanged. No new route attempted this cycle (not due for a fresh retry
+idea; last genuinely new idea tried and closed several cycles ago).
+
+### 124.3 UKMTO's 20th weekly report — still not found as a primary document, now 9 consecutive cycles / 8 days overdue; but its content now effectively confirmed twice over via two independent secondary outlets
+
+Direct `curl` to `ukmto.org` (root), `gov.uk/government/news/ukmto-weekly-
+update`, and `maritime.dot.gov/content/maritime-advisories`: `403`/`404`/
+`403`, all unchanged from the last several cycles. Tried one new mirror
+route this cycle: `mscio.eu/media/documents/` under both the 2026-dated
+"UKMTO_Summary_Report" filename convention and a speculative
+"JMIC_Week_52_Dashboard" filename — all five guesses `404`.
+
+Re-confirmed, via fresh WebSearch, that the **content** of what would be
+the 20th report (the week of 10-16 December) has in fact been reported
+twice already, by two independent outlets both attributing the figure to
+UKMTO directly: Al Jazeera (19 Dec, already logged) and Gulf News (21-22
+Dec, via its JMIC Update 124 coverage, already logged) both give **174
+transits, ~80% below pre-war, 10-16 Dec**, versus 161 for 3-9 Dec — a
+rise, same direction as GPCI's current trend. This was already logged in
+the 102nd-105th cycles' signal-log entries, not new this cycle, but it is
+worth being explicit that it **does meet the two-independent-source bar**
+for the underlying *transit figure* even though UKMTO's own primary PDF/
+page has still not been located directly. It does not change the gate or
+the band: the direction is *not* opposite to GPCI (the gate's trigger
+condition), so there is nothing for the band-gate to act on even with this
+figure treated as confirmed. One new lead chased and closed: an Ahram
+Online headline ("83 conflict incidents, 39 piracy attacks in 2026:
+UKMTO") surfaced in search but, on checking the figures against what's
+already logged, is a **re-indexed late-August 2026 article**, not a new
+one — closed as a false lead, not a finding.
+
+### 124.4 Lloyd's List — still in its stated holiday pause, directly re-confirmed
+
+Fetched `lloydslistintelligence.com/resources/blog/strait-of-hormuz-brief-
+03-december-2026` directly: pause language unchanged verbatim ("The
+Maritime Intelligence Unit is pausing research over the holiday period...
+will return in the new year"), no link to or mention of a newer edition.
+No specific resumption date given. **Unchanged.**
+
+### 124.5 IMF PortWatch (tier-3 validation only) — still stalled at 2026-12-20, now a 3rd consecutive stall cycle
+
+Re-ran the documented ArcGIS query directly (`portname='Strait of
+Hormuz'`, `outFields=date,portname,n_total`, `orderByFields=date DESC`,
+`resultRecordCount=10`, `f=json`, against
+`https://services9.arcgis.com/weJ1QsnbMYJlCHdG/ArcGIS/rest/services/
+Daily_Chokepoints_Data/FeatureServer/0/query`). Rows still end at
+**2026-12-20** (`n_total=3`), identical to the 107th and 108th cycles'
+readings — the third consecutive cycle with no new day. Tier-3 only;
+informational, cannot move the gate or the published figure regardless.
+
+### 124.6 Newsroom's five flagged signals (15th dispatch, 108th cycle) — assessed against the confirmation bar, none promoted
+
+| Signal | Confirmation status today | Promote? |
+|---|---|---|
+| Iran Navy (6 tankers) vs. IRGC Navy (4 tankers) mine-strike tally, 23 Dec | Still only Iran's own two branches, unreconciled with each other; no second non-Iranian-state outlet confirms either count | No — continuation of the recurring unverified-claim pattern, now with a sharper internal inconsistency, but that inconsistency itself is not new information about flow |
+| UKMTO Shinas tugboat strike / Reuters-sourced Sohar tanker strike, 24 Dec | Each incident is reported by one outlet (Shafaq for Shinas via UKMTO; gCaptain/Reuters for Sohar via UKMTO) — maritime-authority-sourced but the two incidents are distinct events, each still single-outlet | No — incident-level facts, correctly not flow-quantifying; no magnitude/duration given that would let them move GPCI or the regime classifier even if confirmed |
+| Iraq: al-Sadr rebuke, $700m/13-drones claim, al-Freiji's narrower finding | All Shafaq-only, and internally inconsistent between al-Aboudi and al-Freiji | No — single-outlet throughout; also a cost/political claim, not an export or flow figure even if confirmed |
+| War-risk insurance premiums ~5%→~7% (peak 10%), Bloomberg/Insurance Journal, 21 Dec | Single wire report, but with two named, identifiable primary sources quoted directly (McGill and Partners' and Marsh's heads of marine) — closer to "one primary source" than an anonymous claim | No, and correctly so on its own terms: even treated as confirmed, it is a **market cost/risk metric, not a throughput measurement**, and this methodology has no back-tested mapping from war-risk pricing to flow level. Logging it as directional colour (disruption persists) is appropriate; using it to move the point estimate or band would be an unevidenced new estimator, not a confirmation-bar question |
+
+No signal from this batch clears the bar to move the model. Logged in
+`signal-log.md` under today's date with this same reasoning, so the
+decision is auditable independent of this file.
+
+### 124.7 Standing input-widening mandate
+
+No new licence-cleared numeric anchor found or attempted this cycle (not
+due for a fresh JODI-Oil/UN Comtrade/Gulf-customs sweep per the
+carry-forward list — last attempted and re-rejected on standing licence
+grounds in recent cycles, see §§121-123 and earlier). No publisher
+newer-product check surfaced anything new beyond what is already logged.
+
+### 124.8 "Always show a current estimate" check
+
+`site/data/hormuz.json` read directly: `model.estimate.for_date`
+**2026-12-24** (most recent automated refresh as of this read), point
+**10.2**, band **[9.1, 19.1]**, `anchor_period` **3Q26**, `horizon_days`
+**85** of **92**, `extrapolated` **null**, `suppressed` **false**.
+Current, non-blank, within the tested horizon (7 days of headroom before
+geometric widening would begin at 92), not extrapolated. Band-gate
+re-confirmed `"gate_active": false` in `signal-state.json`, unchanged
+since its 2026-12-10 reversion. **No category-1 finding.**
+
+### 124.9 Required summary for this cycle's KR6 brief
+
+- **Current prediction and band:** point **10.2**, band **[9.1, 19.1]**,
+  `for_date` 2026-12-24, horizon 85/92 days, not extrapolated — unchanged
+  since the 93rd-cycle reversion.
+- **New signals logged this cycle:** none promoted to fact. Five
+  Newsroom-flagged leads assessed and held at their existing confidence
+  (124.6); one false lead chased and closed (Ahram Online re-indexed
+  August article, 124.3).
+- **Latest validation error against official figures:** unchanged — no new
+  EIA release this cycle; last scored error remains the 3Q26 re-anchor
+  reading (-38.5% vs. persistence's -46.2%), carried since the 81st cycle.
+- **Latest tier-3 validation result:** IMF PortWatch unchanged, still
+  ending 2026-12-20, now a 3rd consecutive stall cycle (124.5).
+
+### 124.10 Net effect, recommendation, and carry-forward
+
+**No category-1 issue found this cycle.** No category-3 or category-4
+issue found or newly flagged this cycle. **Recommendation: no model or
+methodology change (type (c))** — evidenced by: EIA unchanged
+(independently re-verified, 124.1); OPEC still unreadable (124.2); no new
+primary UKMTO document, though the 10-16 Dec transit figure it would have
+contained is now confirmed twice over via independent secondary outlets
+and does not point opposite GPCI's direction regardless (124.3); Lloyd's
+List still paused (124.4); IMF PortWatch tier-3 unchanged (124.5); none of
+Newsroom's five flagged signals clear the confirmation-and-relevance bar
+to move the model (124.6); no new licence-cleared numeric anchor found
+(124.7). The evidence that would change this recommendation is unchanged
+in kind: (a) a primary UKMTO reading that diverges in direction from GPCI,
+or an explicit UKMTO pause statement; (b) OPEC's MOMR becoming directly
+reachable; (c) a second outlet corroborating the JMIC Update 124 NCAGS/
+AIS->100k-DWT figures; (d) EIA's 4Q26 release (~February 2027); (e) IMF
+PortWatch resuming past 2026-12-20.
+
+**Carry-forward priority order for the next cycle (110th):**
+
+1. UKMTO's 20th weekly report as a primary document — now 9 cycles / 8
+   days overdue by the company's own cadence estimate. The underlying
+   figure for its window is already known via two secondary outlets
+   (124.3); the open question is purely whether UKMTO itself ever
+   publishes a dated primary document, and whether a 21st report (due
+   ~Dec 24-26) supersedes it before the 20th is ever found directly.
+2. Re-run the IMF PortWatch query; this would be the 4th stall cycle if
+   still flat at 2026-12-20 — worth noting explicitly if so, as the
+   longest stall observed to date.
+3. If a second outlet surfaces JMIC Update 124's NCAGS ~33/day or
+   AIS->100k-DWT ~2/day figures, promote per the tier-2 confirmation rule.
+4. UKMTO/MARAD deep multi-route retry not due again until ~111th-112th
+   cycle absent a new routing idea.
+5. straits.live stays REJECTED/UNRESOLVED; no routine re-check needed.

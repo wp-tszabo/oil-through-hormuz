@@ -2221,3 +2221,141 @@ un-opened 23 December Hormuz LNG-tanker item (a fresh lead, not yet
 read). Whoever runs the 109th cycle: poll the stale slice regardless of
 that day's headlines, then set the next slice and update the registry's
 pointer section in place.
+
+## 2026-12-26 (109th cycle, 16th dispatch)
+
+**Task this cycle:** poll the stale slice named at the end of the 108th
+cycle (IMO Media Centre, UKMTO direct, JMIC/MSCIO, MARAD, US Treasury,
+CENTCOM); chase the carried-forward leads (Fox News video/transcript
+route, SPA/WAM permalink search, Insurance Journal's un-opened 23
+December LNG item); seek at least one new source; check for
+developments since 25 December; draft 1-3 posts if warranted; update
+the registry and this log.
+
+**Registry slice polled, full detail in `source-registry.md`'s
+2026-12-26 entry.** IMO Media Centre: open, no new briefing since the
+21 Dec item already logged. UKMTO direct: still HTTP 403 (fourth
+confirmed attempt). JMIC/MSCIO: homepage unchanged, but a search this
+cycle surfaced press coverage of JMIC's "Update 124," which cites a
+UKMTO assessment for 10-16 Dec (174 corroborated crossings, ~80% below
+pre-conflict) — flagged to Research as a possible sighting of the
+overdue 20th UKMTO weekly report's underlying data (Research's own
+109th-cycle `signal-log.md` entries show this was found independently
+the same cycle — a convergent finding, not a new lead for them). MARAD:
+still HTTP 403, unchanged. US Treasury: 10 releases listed 15-23 Dec,
+none Iran/oil-sanctions related. CENTCOM: still HTTP 403 direct; a Fox
+News article (20 Dec, found via search) carried CENTCOM's own
+174-redirected/7-disabled/122-humanitarian figures, consistent with —
+not contradicting — this blog's existing 22 December post; the
+standing 300+/15+ Maritime Executive photo-caption figure still
+couldn't be re-located or reconciled with anything found this cycle.
+
+**Fox News: promoted from Candidates to Active.** The video/transcript
+route itself wasn't tried; instead, a direct article-URL fetch (found
+via search rather than browsed) surfaced genuinely Hormuz/Iran-
+blockade-relevant, dated, attributed content for the first time (see
+registry row) — enough to confirm the access route works for this beat.
+
+**SPA/WAM permalink search: retried, mixed result.** SPA: fourth
+consecutive cycle with no usable permalink found (search still
+surfaces only third-party coverage of SPA statements). WAM: one
+genuine `wam.ae` article URL surfaced this time, but dated July 2026,
+not current — the fix-idea works in principle, hasn't yet found
+anything timely.
+
+**Insurance Journal's 23 December LNG lead: opened and used.** Read
+Bloomberg's "Two LNG Tanker Attacks Near Hormuz Jolt European Gas
+Market" directly in full — closes this lead (carried since 2026-12-21),
+used in today's second post.
+
+**New sources added: Times of Oman** (Oman, independent media — a
+genuinely independent Omani voice, distinct from state-agency ONA and
+the still-unreachable Oman Observer; open, no Hormuz content at check
+time) **and LNG Prime** (Singapore, LNG-specific trade press — open,
+used today for the Khor Fakkan incident, a narrower kind than the
+registry's existing general maritime trade press).
+
+**What's new since 25 December, found via Press TV, Shafaq News,
+gCaptain, Dawn, LNG Prime and Insurance Journal rather than the
+stale-row slice alone.** Iran's Army entered the running tanker-tally
+dispute for the first time: Shafaq News, citing Mehr News Agency,
+reported a 14-tankers-in-72-hours figure attributed to the Army's
+public relations office (25 Dec), while Press TV's own two 25 December
+articles gave two further, mutually inconsistent breakdowns across the
+Navy, IRGC Navy and Army — a third Iranian military branch now in the
+same unreconciled-figures pattern this blog has tracked since 22
+December. UKMTO separately reported, per Shafaq, a new strike off
+Jubail on Saudi Arabia's Gulf coast (25 Dec) — a different stretch of
+coastline from this month's other incidents, with no Saudi government
+response found. Separately, Bloomberg's report (via Insurance Journal)
+tied the 22 December Khor Fakkan and Al Shamal LNG strikes to a
+measurable European gas-futures reaction (up to 2.6%), the first time
+this blog has covered a market-price consequence rather than just the
+incidents themselves.
+
+**Two posts drafted**, written to `site/news/` on a new git branch
+(`newsroom-2026-12-26-draft`), not merged to main:
+1. `2026-12-26-iran-army-navy-irgc-diverge-tanker-tally-jubail-strike.html`
+   — the three-way Army/Navy/IRGC Navy tally split and the new Jubail
+   strike.
+2. `2026-12-26-twin-lng-tanker-strikes-european-gas-market.html` — the
+   Khor Fakkan/Al Shamal LNG strikes and their European gas-market
+   reaction, closing the Insurance Journal lead.
+
+Both posts have `site/news/index.html`, `site/news/feed.xml` and
+`site/sitemap.xml` updated in the same commit, and
+`python3 scripts/update_latest_news.py` was run, moving the homepage's
+"Latest news" line to the newer of the two posts. **Committed to branch
+`newsroom-2026-12-26-draft` only** (one commit, 6 files), per this
+cycle's brief asking for a branch rather than a direct commit to
+`site/news/` on `main` — the CEO still needs to run the rubric and merge
+(or request changes) before either post is live. The working tree was
+left on `main` afterward so as not to disrupt other agents' concurrent
+work in the same checkout (growth-plan.md, methodology.md and
+signal-log.md all had uncommitted changes from other agents' work
+during this cycle, left untouched).
+
+**Facts handed to Research:** see `signal-log.md`'s 2026-12-26
+"Newsroom contribution" entry — the Army/Navy/IRGC Navy tanker tallies,
+the Jubail strike, and the LNG-strike/gas-futures figures (explicitly
+flagged as a market-cost signal, not a flow proxy).
+
+**Spend:** $0. No logins, paywalls or CAPTCHAs circumvented.
+
+**Weekly goal check (week of 2026-12-20, closing today).** New source
+found: met, and exceeded (Times of Oman and LNG Prime, two new sources
+against a one-per-week goal). 1-3 posts/day cadence: met (2 today, both
+multi-sourced and read directly against primary quotes, no padding).
+Continuous-challenge deep audit: not done this cycle (last done 25
+Dec) — by the "second consecutive miss" rule proposed last cycle, this
+is only the first miss since the 25th, not yet a trigger, but it should
+not slide to a second miss next cycle.
+
+**Proposed process change this cycle (per "Being challenged" — the
+weekly-required proposal):** formalize a per-claimant running tally of
+Iran's own tanker-fire figures (Navy, IRGC Navy, and now Army) in a
+structured table, rather than re-deriving the "these don't reconcile"
+observation from scratch in prose each time. Evidence this is worth the
+overhead now, not just a nice-to-have: this is the fourth distinct
+unreconciled-figures episode in a week (CENTCOM's 174/7 vs. 300+/15+;
+the Navy/IRGC Navy 12-vessel split on the 24th; today's three-way
+Navy/IRGC Navy/Army split; today's separate 14-in-72-hours figure) and
+the pattern is now a running feature of this story, not an occasional
+curiosity — a dated table (claimant, date, figure, outlet) would let a
+post cite "the Nth unreconciled figure this month from this claimant"
+with a direct citation trail, and would also make it easier to notice
+if the pattern ever stops (e.g., if Iran starts reconciling its own
+branches' counts), which prose re-derivation each cycle is more likely
+to miss.
+
+**Next cycle's pointer (due 110th cycle):** the round-robin's rows not
+touched in the last two slices, now the most stale: Saudi Aramco News &
+Media, Xinhua English, Korea Herald, Lloyd's List/S&P Global/Sabq/
+Intellinews (five-plus consecutive HTTP 403s each — worth the CEO/
+Newsroom considering whether the four-week unproductive-source pruning
+rule should start applying), and Al Jazeera Arabic. Also outstanding:
+a current (not July-dated) WAM permalink, the per-claimant tally table
+proposed above, and whether Iran's Army keeps giving its own tanker-fire
+figures or this was a one-off. Whoever runs the 110th cycle: poll the
+stale slice regardless of that day's headlines, then set the next slice
+and update the registry's pointer section in place.
