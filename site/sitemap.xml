@@ -44,9 +44,27 @@
   </url>
   <url>
     <loc>https://oilthroughhormuz.com/news/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://oilthroughhormuz.com/news/2026-12-27-bessent-calls-irgc-tanker-mine-claims-lies-iran-reports-third-tanker.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://oilthroughhormuz.com/news/2026-12-27-montreux-style-treaty-proposed-for-hormuz.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://oilthroughhormuz.com/news/2026-12-27-oman-more-than-1000-sailors-rescued-200-attacks-since-war-began.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://oilthroughhormuz.com/news/2026-12-26-twin-lng-tanker-strikes-european-gas-market.html</loc>
