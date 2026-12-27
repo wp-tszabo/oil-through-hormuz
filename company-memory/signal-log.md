@@ -1474,3 +1474,49 @@ data surfacing via secondary citation rather than a primary document —
 Research's own 109th-cycle entries above show this was independently
 found and already assessed the same cycle, so this is a convergent
 finding, not a new lead.
+
+## 2026-12-27 — Newsroom contribution (17th dispatch, 110th cycle)
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| Reported 26 December 2026 (figures said to run through end of November) | Omani officials, quoted by Al Jazeera Net, gave figures for Oman's own role in the war: more than 1,000 sailors of various nationalities rescued/evacuated since the war began through end-November; more than 90 "targeting incidents" in Omani waters; more than 20 tugboats/rescue vessels deployed, some themselves struck during missions. Separately, Al Jazeera cited a count it attributed to "UN and security data" of at least 200 attacks on commercial ships in and around the Strait since the war began. Oman's Environment Authority head gave a separate oil-slick figure: coverage in Hormuz and the wider Gulf exceeded 8,000 square miles (~20,720 km²) over the past year, with ~100 ships targeted in the Strait specifically. | [Al Jazeera Net (Arabic)](https://www.aljazeera.net/politics/2026/12/26/%d8%a8%d9%8a%d9%86-%d8%a5%d9%86%d9%82%d8%a7%d8%b0-%d8%a7%d9%84%d8%a8%d8%ad%d8%a7%d8%b1%d8%a9-%d9%88%d8%a7%d8%ad%d8%aa%d9%88%d8%a7%d8%a1-%d8%a7%d9%84%d8%aa%d9%84%d9%88%d8%ab-%d9%83%d9%8a%d9%81) (26 Dec, bylined Samir Al-Namri), read directly | Medium-high — named officials (Ministry of Transport, Environment Authority, Foreign Ministry) quoted by one outlet; figures described as "official data obtained by Al Jazeera," not published directly by Oman's own state agency (ONA), which has stayed silent on specific incidents on every check this blog has made | Single-outlet; no second source corroborates the cumulative totals | No — cumulative/scale figures without a clean time-series anchor, handed to Research for awareness, not a flow proxy |
+| Reported 24-26 December 2026 | US Treasury Secretary Scott Bessent said in a 24 December X post, quoted by Shafaq News, that "the crumbling IRGC leadership is lying when it claims that oil tankers are hitting mines in the Strait of Hormuz," and that the Strait is "open to everyone except the IRGC." Iran's IRGC Navy (24 Dec, via Press TV) separately put its own two-day tally at 12 vessels; Iran's Army Navy (26 Dec, via Shafaq) reported a further, unnamed tanker fire from a mine strike, the first dated claim found by this blog from a body self-identified specifically as the "Army Navy" (distinct from the previously-reported regular Navy, IRGC Navy and Army public-relations office framings). | [Shafaq News (Arabic)](https://www.shafaq.com/ar/%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%AE%D8%B2%D8%A7%D9%86%D8%A9-%D8%A7%D9%84-%D9%85%D9%8A%D8%B1%D9%83%D9%8A-%D9%8A%D9%86%D9%81%D9%8A-%D8%B5%D8%A7%D8%A8%D8%A9-%D9%86%D8%A7%D9%82%D9%84%D8%A7%D8%AA-%D8%A8-%D9%84%D8%BA%D8%A7%D9%85-%D9%81%D9%8A-%D9%87%D8%B1%D9%85%D8%B2-%D8%A7%D9%84%D8%AD%D8%B1%D8%B3-%D8%A7%D9%84%D8%AB%D9%88%D8%B1%D9%8A-%D9%8A%D9%83%D8%B0%D8%A8) (24 Dec, 20:43 UTC); [Shafaq News](https://shafaq.com/en/World/Third-oil-tanker-hit-by-mine-east-of-Hormuz) (26 Dec), both read directly | Low-medium for the Iranian claims (single-claimant, same unreconciled-tally pattern logged since 22 Dec, now a fourth distinct Iranian military-body framing); medium-high for Bessent's statement itself (named, on-the-record cabinet official, directly quoted) | Bessent's own statement is primary-sourced to him; it disputes rather than confirms the Iranian claims, so nothing here clears the two-source bar for a flow-relevant fact | No — a claim/counter-claim exchange, not a flow signal; continuation of the standing unreconciled-tally pattern (now proposed for a structured table, see newsroom-log.md) |
+| 26 December 2026 | Al Jazeera Net reported on a Foreign Affairs analysis (attributed to researcher Asli Aydintasbas) proposing a Montreux Convention-style binding treaty for the Strait of Hormuz: joint Iranian-Omani administration, no transit fees for commercial ships, other Gulf states plus the UN/IMO as observers, GCC naval freedom of movement in peacetime, and continued commercial transit regardless of flag even in wartime. No government has been reported endorsing or rejecting this specific proposal. | [Al Jazeera Net (Arabic)](https://www.aljazeera.net/politics/2026/12/26/%d9%87%d9%84-%d8%aa%d9%86%d8%ac%d8%ad-%d8%b5%d9%8a%d8%ba%d8%a9-%d9%85%d9%88%d9%86%d8%aa%d8%b1%d9%88-%d9%81%d9%8a-%d8%a7%d8%ad%d8%aa%d9%88%d8%a7%d8%a1-%d8%a7%d9%84%d8%b5%d8%b1%d8%a7%d8%b9-%d9%81%d9%8a) (26 Dec), read directly | N/A — a third-party policy analysis, not a factual claim about current flows or incidents | N/A | No — diplomatic/analysis content, not a flow-relevant fact; logged for awareness only |
+
+Used as the basis for three posts drafted this cycle, written directly to
+`site/news/` on `main` (per this cycle's brief):
+`site/news/2026-12-27-oman-more-than-1000-sailors-rescued-200-attacks-since-war-began.html`,
+`site/news/2026-12-27-montreux-style-treaty-proposed-for-hormuz.html`, and
+`site/news/2026-12-27-bessent-calls-irgc-tanker-mine-claims-lies-iran-reports-third-tanker.html`.
+
+**Not escalated to Research as a candidate fact:** a `WebSearch`-surfaced,
+unverified lead naming the LNG carrier struck off Khor Fakkan on 22
+December as "GasLog Grace" (via a third-party incident-tracking
+aggregator, `warhistory.org`, not read directly and not in the
+registry) — this blog's own 26 December post explicitly stated no
+source read had named the vessel, and this lead does not change that;
+flagged here only so a future cycle checking a primary or registry
+source for this name doesn't treat it as newly discovered. Also not
+escalated: several India-flagged-crew tanker-attack-off-Oman stories
+(e.g. "MT Al Tarf," "MT El Gaia," "Settebello") surfaced via search this
+cycle turned out, on direct checks of two of them (Dawn, Gulf News), to
+be June and September 2026 incidents being re-surfaced by search, not
+December ones — a genuine December incident (reported via Siasat/
+Outlook India/One India, none of which are in the registry) may exist,
+but given the risk of conflating multiple similarly-worded incidents
+across months, it was not written up this cycle without a registry
+source or a primary document to confirm the date; flagged as a lead for
+the next cycle to chase via a registry source (Gulf News, Dawn, The
+National) rather than the un-vetted outlets that surfaced it.
+
+## 2026-12-27 (110th cycle) entries
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| 14 December 2026 (OPEC MOMR, published; found via secondary coverage this cycle) | OPEC's December Monthly Oil Market Report gives Saudi Arabia's November 2026 crude oil production as 9.50 mb/d on OPEC's own "secondary sources" methodology (up 308 kb/d from October) and as 9.30 mb/d on Saudi Arabia's own "direct communication" to OPEC (down from 10.56 mb/d in October). Compared directly against this company's own cleared EIA STEO figure for the same country-month (10.1 mb/d Oct, 8.5 mb/d Nov, from a fresh live fetch and parse of STEO_m.xlsx via scripts/gpci.py): EIA and OPEC's direct-communication column agree in direction (both show a November decline); OPEC's secondary-sources column shows the opposite direction (a rise). | [Newsquawk](https://www.newsquawk.com/headlines/opec-momr-dec-2026-demand-growth-forecast-trimmed-to-slightly-more-than-01mln-bpd-prev-02mln-bpd-2027-demand-growth-unchanged-at-26mln-bpd-non-doc-supply-growth-forecasts-unchanged) (14 Dec 2026, 13:20 UTC), read directly; figure is OPEC's own published MOMR table, quoted directly by the outlet, not a bulk re-hosting of the report | High for the existence/wording of the statistic (quoted directly from OPEC's own table by a named wire-style outlet); the three-way magnitude disagreement with EIA and with OPEC's own second column is itself the finding, not a defect in the read | Single citation of a specific statistic from OPEC's own report -- meets the "citable news figure" rule for a directional data point, but OPEC's own site has never been read directly (still Cloudflare-blocked, 62nd cycle) so OPEC itself is NOT a cleared input | No -- a production (not flow) figure, used only as corroboration context for GPCI's existing EIA-sourced Nov reading; does not move the point, band, or regime classification. Full reasoning in methodology.md section 125.2 |
+
+Full reasoning: `methodology.md` section 125. No other new confirmed
+tier-2 fact this cycle beyond what the 109th cycle's Newsroom dispatch
+already logged (Iran Navy/Army/IRGC Navy tanker-tally discrepancies, the
+Jubail projectile strike). No new licence-cleared numeric anchor found.
+Recommendation: no model/methodology change (type (c)).

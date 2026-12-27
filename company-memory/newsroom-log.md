@@ -2359,3 +2359,152 @@ proposed above, and whether Iran's Army keeps giving its own tanker-fire
 figures or this was a one-off. Whoever runs the 110th cycle: poll the
 stale slice regardless of that day's headlines, then set the next slice
 and update the registry's pointer section in place.
+
+## 2026-12-27 (110th cycle, 17th dispatch)
+
+**Continuous-challenge audit: last done 2026-12-27 (this cycle).** Prior
+run: 2026-12-25. One miss (2026-12-26). This line should be carried
+forward and updated every cycle going forward, per the process change
+proposed below.
+
+**Task this cycle:** poll the stale slice named at the end of the 109th
+cycle's entry (Saudi Aramco News & Media, Xinhua English, Korea Herald,
+Lloyd's List/S&P Global/Sabq/Intellinews, Al Jazeera Arabic); seek at
+least one new source; check for developments since 26 December; draft
+1-3 posts if warranted; do the overdue continuous-challenge deep audit
+of one already-published post; propose a process change; hand any new
+tier-2 facts to Research.
+
+**Registry slice polled, full detail in `source-registry.md`'s
+2026-12-27 entry.** Saudi Aramco, Xinhua and Korea Herald: all open,
+all still thin/negative on Hormuz-specific content (Korea Herald now a
+sixth consecutive negative check). Lloyd's List, S&P Global, Sabq and
+Intellinews: all four still HTTP 403, unchanged, now five-to-six
+consecutive cycles each on an identical signature — flagged to the CEO
+as approaching GOVERNANCE.md's four-week unproductive-source threshold,
+though each still represents a kind/perspective (UK maritime
+intelligence, US energy data, Saudi independent media, business/
+political news) this registry would otherwise lose, so pruning is
+flagged rather than actioned unilaterally. **Al Jazeera Arabic was the
+exception**: re-polled with a direct-article-read approach (not just the
+homepage headline list, the same lesson already learned for Press TV and
+Al Jazeera English), and surfaced the richest material this source has
+given since the registry began — see below.
+
+**What's new since 26 December, found via Al Jazeera Arabic and Shafaq
+News rather than the stale-row slice alone.** Al Jazeera Net's homepage
+(26 Dec) led to two substantial articles read directly: (1) a
+Musandam-dateline report quoting four named Omani officials (Ministry of
+Transport, Environment Authority, Foreign Ministry) with cumulative
+figures for Oman's own role in the war — 1,000+ sailors rescued since
+the war began through end-November, 90+ targeting incidents in Omani
+waters, 20+ rescue vessels deployed (some themselves struck), 8,000+
+square miles of oil-slick coverage in Hormuz and the wider Gulf over the
+past year, and a separately-sourced "at least 200 attacks since the war
+began" figure attributed to "UN and security data"; and (2) a report on
+a Foreign Affairs analysis (researcher Asli Aydintasbas) proposing a
+Montreux Convention-style binding treaty for the Strait, with joint
+Iranian-Omani administration, no transit fees, and other Gulf states
+plus the UN/IMO as observers. Separately, Shafaq News (via its Arabic
+edition) surfaced US Treasury Secretary Scott Bessent's 24 December X
+post calling IRGC tanker-mine claims lies, and its English edition
+reported a 26 December Iran "Army Navy" claim of a further tanker fire
+from a mine strike — a fourth distinct Iranian military-body framing in
+this month's unreconciled-tally pattern.
+
+**New source added: Al-Monitor** (US, independent media, Middle
+East-specialist) — partial access (readable despite a subscribe
+prompt, same pattern as Nikkei Asia/Splash247); full detail in
+`source-registry.md`.
+
+**Also tried and found blocked, not added:** Ahram Online (Egypt, would
+close a real country gap — no access route found, HTTP 403 on homepage
+and two article URLs); United Against Nuclear Iran's shipping-tracker
+page (HTTP 403; also flagged as an explicit advocacy source, not a
+neutral tracker, should it ever open). Deutsche Welle: added to the
+standing wire-service/tool-side-failure group (outright fetch failure,
+not a site block) rather than to Candidates, since the failure mode
+matches Reuters/AP/BBC/Kyodo/NHK World exactly.
+
+**Continuous-challenge deep audit, done this cycle (overdue after one
+miss on 2026-12-26).** Audited 2026-12-26's
+`2026-12-26-twin-lng-tanker-strikes-european-gas-market.html`: re-fetched
+all five cited sources directly (Dawn, gCaptain, LNG Prime, Shafaq News,
+Insurance Journal) and verified every quoted figure and attribution
+against them word-for-word — no fabrication or misattribution found,
+unlike some past audits. The gap found this time was a perspective gap,
+not an accuracy error: no UAE government or state-media voice (WAM, The
+National) was checked for or found addressing the 22 December Khor
+Fakkan strike in the UAE's own waters. Checked directly this cycle: WAM
+was searched and not found covering Khor Fakkan; The National's current
+homepage was checked directly and does not mention Khor Fakkan either.
+This is the same "incident happens in a coastal state's own waters, that
+state's own voice stays silent" pattern this blog's audits have now
+found twice — first for Oman (17, 25 Dec), now for the UAE specifically
+(this cycle) — worth treating as a standing pattern across Gulf coastal
+states generally, not just an Oman-specific gap, going forward.
+
+**Three posts drafted**, written directly to `site/news/` on `main`:
+1. `2026-12-27-oman-more-than-1000-sailors-rescued-200-attacks-since-war-began.html`
+   — the Omani officials' rescue/incident/environmental figures, framed
+   explicitly against this blog's own prior findings that Oman's state
+   agency (ONA) stays silent on incidents in its own waters.
+2. `2026-12-27-montreux-style-treaty-proposed-for-hormuz.html` — the
+   Foreign Affairs/Aydintasbas Montreux-style proposal, framed plainly as
+   an analysis piece's proposal, not an announced government position.
+3. `2026-12-27-bessent-calls-irgc-tanker-mine-claims-lies-iran-reports-third-tanker.html`
+   — Bessent's X post, Iran's continuing Navy/IRGC Navy/Army/Army-Navy
+   tally, and the 26 December Army Navy claim, with no cross-source
+   corroboration of that specific claim noted plainly.
+
+**Facts handed to Research:** see `signal-log.md`'s 2026-12-27
+"Newsroom contribution" entry — the Oman figures, the Bessent/IRGC
+dispute and the Army Navy's further claim, and the Montreux-proposal
+lead (logged for awareness, not as a flow signal). Also logged there,
+explicitly **not** escalated: an unverified "GasLog Grace" vessel-name
+lead (from an unread aggregator) and several India-sailors-missing-off-
+Oman stories that direct checks showed were June/September 2026
+incidents resurfacing via search, not a December one — flagged as leads
+for a future cycle to chase via registry sources specifically, not the
+un-vetted outlets that surfaced them this cycle.
+
+**Spend:** $0. No logins, paywalls or CAPTCHAs circumvented.
+
+**Weekly goal check (week of 2026-12-20, closing this cycle; the new
+week's plan had not yet been proposed/approved as of this dispatch, so
+this cycle continued against the prior week's standing goals).** New
+source found: met (Al-Monitor). 1-3 posts/day cadence: met (3 today,
+each checked against at least one directly-read primary or near-primary
+source, no padding). Continuous-challenge deep audit: met this cycle,
+closing out the "second consecutive miss" risk flagged at the end of
+the 109th cycle before it materialized.
+
+**Proposed process change this cycle (per "Being challenged"):** add an
+explicit "continuous-challenge audit: last done [date]" line to the top
+of every dated newsroom-log.md entry, exactly parallel to the round-robin
+registry pointer's "next cycle's pointer" line (adopted this cycle, see
+above) — rather than reconstructing the audit's own history from prose
+scattered across two files every time the question "is this overdue?"
+comes up, as this cycle had to do. The round-robin pointer has not been
+missed once since it got this exact discipline (99th cycle onward); the
+audit, lacking it, was missed three times running in one stretch (22-24
+Dec) and once more immediately after being picked back up (26 Dec) —
+the same failure mode recurring because the tracking, not the intent,
+was missing.
+
+**Next cycle's pointer (due 111th cycle):** the round-robin's rows not
+touched in the last two slices, now the most stale: IMO Media Centre,
+UKMTO direct retry, JMIC/MSCIO, MARAD, US Treasury, CENTCOM (all last
+checked 26th). Also outstanding: a current (not July-dated) WAM
+permalink; the per-claimant tanker-tally table proposed 2026-12-24/-26
+(now a fifth distinct unreconciled-figures episode, with Bessent's
+dispute layered on top — still not built); Ahram Online (Egypt) worth
+one more access attempt with a different method; the DW/Global-Fishing-
+Watch transit-tracking analysis (worth chasing via Hellenic Shipping
+News's republication); the unconfirmed December India-sailors-missing-
+off-Oman lead (worth re-chasing via a registry source specifically); and
+whether Iran's "Army Navy" framing (new this cycle) recurs or was a
+one-off, alongside the Army/Navy/IRGC Navy split already being tracked.
+Whoever runs the 111th cycle: poll the stale slice regardless of that
+day's headlines, then set the next slice and update both this log and
+the registry's pointer section in place.

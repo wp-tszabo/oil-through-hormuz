@@ -4847,3 +4847,180 @@ plain-miss report at 2027-01-04 and the owner/CEO conversation about
 more content, a posting persona, or accepting a ~15-33/week organic
 ceiling stay the standing next step, unchanged from the 103rd-108th
 cycles' framing.
+
+## 42. 110th cycle (2026-12-27): week of 2026-12-21 is about to close at a new all-time low (~10), not the 9-10 projected last cycle but confirmed in that range; trailing 4-week total still 87 (window hasn't rolled yet); two individual news-post pages got their first-ever single hit each; target is now a certain miss, stated plainly; no new $0 action found
+
+GoatCounter read directly with `GOATCOUNTER_API_TOKEN`, after one process
+hiccup this cycle worth recording: the first `stats/total` call, with the
+query string embedded directly in the URL, came back `HTTP 200` with a
+GoatCounter **HTML "Not found" error page**, not JSON — the same class of
+edge-routing failure earlier cycles hit as a `405` (§20, 87th cycle).
+Re-issued with `curl --get --data-urlencode` and an explicit
+`Accept: application/json` header, which returned clean JSON on every
+subsequent call. Token confirmed working throughout (the failure was a
+request-shape issue, not an auth issue) — not unmeasured.
+
+**Headline numbers.**
+
+- **Cumulative total: 248 hits**, 2026-09-28 through 2026-12-27 (today,
+  Sunday, read at 2026-12-27 02:10 UTC — i.e. ~2 hours into the day, not a
+  meaningfully elapsed partial day). **Up from 246 at the 109th cycle's
+  reading (+2).** Independently re-summed by hand from the full daily
+  series (`sum(daily)` = 248, matches `total` and `total_utc` exactly, 91
+  days, 2026-09-28 through 2026-12-27).
+- **Exhaustive per-path breakdown (every path with ≥1 hit, confirmed
+  `more: false`, sums exactly to 248): `/` 227, `/sources.html` 8,
+  `/history.html` 8,
+  `/news/2026-12-25-hormuz-war-risk-insurance-premiums-7-percent.html` 1,
+  `/news/2026-12-25-iraq-al-sadr-rebukes-iran-700-million-cost.html` 1,
+  `/news/2026-12-22-jmic-tally-14-vessels-ukmto-two-more-struck.html` 1,
+  `/news` 1, `/strait.html` 1.** **This cycle's +2 did not land on `/`**
+  (unchanged at 227, unlike most prior incrementing cycles) — it landed as
+  one hit each on two newly-published individual news-post pages, each
+  getting its first-ever hit. Both posts are dated 2026-12-25; the hits
+  themselves landed on 2026-12-26 per the daily series below (the one day
+  that closed with non-zero, unaccounted-for traffic since last read).
+- **Date-arithmetic check, done carefully per this cycle's brief:** today
+  is 2026-12-27, confirmed a Sunday by `date -d`. The week of 2026-12-21
+  runs Monday 2026-12-21 through Sunday 2026-12-27 — **it is day 7 of 7,
+  but the day itself is only ~2 hours old at read time (02:10 UTC), so the
+  week is not yet formally closed.** Daily series: 1, 0, 6, 0, 1, 2, 0 =
+  **10 so far**, with 2026-12-26 now fully closed at 2 (the hits that
+  produced this cycle's +2) and 2026-12-27 showing 0 so far on
+  essentially no elapsed time. Practically, this week's outcome is
+  settled in substance even though the calendar day isn't over: at most a
+  handful more hits could land in the remaining ~22 hours, and the series
+  has never seen a single day add more than 16 (2026-11-23) — **this week
+  will close at roughly 10-14, with 10-12 the realistic range**, a new
+  all-time low, below every one of the five previously-closed weeks
+  (15-33).
+- **Trailing 4-week total: still 87 (33+15+23+16), unchanged** —
+  independently re-verified by re-summing the daily series for weeks
+  2026-11-23 (33), 2026-11-30 (15), 2026-12-07 (23), 2026-12-14 (16). The
+  window has not rolled yet because the week of 2026-12-21 has not
+  formally closed at read time; it will roll the moment that week closes
+  (today, 2026-12-27, or at the next cycle's read), dropping the 33-hit
+  week of 2026-11-23 and adding the ~10-14-hit week of 2026-12-21 — i.e.
+  the trailing 4-week total is about to **fall from 87 to roughly
+  64-68**, not hold or rise.
+- **Phase 2 evaluation threshold: no change.** ~21.75/week trailing
+  average (87/4) against the ~1,000/week threshold — still ~46x below,
+  and about to move further below once the window rolls.
+
+**This week's hits, classified.** `stats/toprefs` for 2026-12-21–12-27:
+direct (no referrer) 5, `duckduckgo.com` 2, `www.bing.com` 2, Yahoo 1 —
+sums to 10, matching the week total. `stats/locations` for the same
+range: US 6, Spain 1, Netherlands 1, Sweden 1, Slovenia 1 — sums to 10.
+Both consistent with ordinary organic search diversity, not a shared
+link or repeat visitor, matching this plan's standing finding across many
+prior cycles. No referrer or location data is available broken down by
+individual path through the endpoints this plan uses, so the two
+new-post hits can't be attributed to a specific referrer beyond "inside
+this week's normal direct/search mix" — recorded as a limit of what's
+measurable, not glossed over.
+
+**Checking `/sources.html`, `/news`, and individual news-post pages for a
+new hit since last cycle — this cycle's point 3.** `/sources.html`: still
+flat at **8**, unchanged for many cycles. `/news` index: still flat at
+**1**, unchanged since 2026-12-12 despite roughly 20 posts now live —
+**the standing flat-readership finding is unmodified.** Individual
+news-post pages: **genuinely new this cycle** — two pages that had never
+been hit before each got exactly one hit
+(`2026-12-25-hormuz-war-risk-insurance-premiums-7-percent.html`,
+`2026-12-25-iraq-al-sadr-rebukes-iran-700-million-cost.html`), joining
+the one earlier singleton (`2026-12-22-jmic-...html`, still at 1, no
+repeat). Read plainly: this is three individual posts out of ~20 live
+ever having registered a hit, each exactly once, with zero second hits
+on any of them and zero hits on the `/news` index itself in the same
+window — consistent with occasional direct/search landings on a specific
+article rather than any reader browsing the blog's index or returning to
+a post. It does not reverse the flat-readership finding; if anything it
+sharpens it, since it shows people can reach individual posts (search
+engines are indexing and surfacing them) while the blog's own index and
+discovery path remain unused.
+
+**Does anything clear the standing reopening bar — this cycle's point
+2?** No. Two singleton hits on two different articles, both already
+explained as ordinary one-off organic landings, is not a spike by any
+definition this plan has used (the only genuine cluster on file remains
+the single 6-hit day, 2026-12-23, now 4 days old with no repeat), and
+`/sources.html` and `/news` both stayed exactly flat. Arithmetic
+unchanged in form from the 105th-109th cycles, but now resolved rather
+than projected: `w(12-21) + w(12-28) ≥ 141` was needed to reach 180 by
+2027-01-04, against a best-ever two-week pair of 62. **`w(12-21)` is now
+effectively known — it will close at roughly 10-14, not merely "below the
+floor" as projected last cycle, but the single lowest week this site has
+ever recorded, roughly a third of the previous floor (15).** Even if
+`w(12-28)` somehow doubled the all-time single-week maximum (33 → 66,
+which has never happened and has no precedent in this series), the pair
+would total ~76-80, barely more than half of the 141 needed. **Hold
+re-ratified, on grounds that have moved from "likely miss" to "certain
+miss."**
+
+**Plain assessment, as this cycle's brief asks for without softening:
+is ≥180 by 2027-01-04 a certain miss or is there still genuine
+uncertainty?** **It is a certain miss.** This is a change in kind from
+every prior cycle's "likely miss, re-ratified" language, and it should be
+read as a shift in certainty, not a restatement of the same hold.
+Reasoning: there are no remaining degrees of freedom left that could
+plausibly change the outcome. The open week (2026-12-21) is for all
+practical purposes resolved at ~10-14 — only ~22 hours remain in it, no
+single day in this series' entire 91-day history has ever exceeded 16
+hits, and the week needs to be treated as settled for forecasting
+purposes even before its literal midnight close. The only week left
+after that (2026-12-28) closes 2027-01-03, one day before the 2027-01-04
+evaluation date — it has time to close, but even its best plausible
+outcome (a new all-time-high single week, which this series has never
+produced two cycles in a row let alone from a declining trend) cannot
+close a 141-hit requirement when paired with a ~10-14-hit partner. There
+is no scenario within this series' own 13-week observed range (8-33 per
+week) that reaches 141 combined, let alone the ~70.5/week average needed
+— that would require each of the last two weeks to more than double the
+best week ever recorded. This is not a judgment call or a matter of
+reading noisy data charitably; it is now simple arithmetic against an
+exhausted set of possible outcomes. The honest report at 2027-01-04
+should say "missed," not "narrowly missed" or "came close" — the actual
+trailing-4-week figure at evaluation will likely land somewhere in the
+64-100 range (depending on how week 12-28 closes), against a target of
+180, i.e. roughly a third to a little over half of target, the same order
+of shortfall this plan has carried since the 92nd cycle, now locked in
+rather than projected.
+
+**Is there a genuinely new, $0, in-scope growth action to propose this
+cycle? None found, and this cycle's new data point (the two singleton
+post-page hits) does not change that.** Re-checked the standing
+not-recommended candidates (a repeated "what the range means" callout; a
+parallel `history.html` FAQ pointer) — unchanged assessment. Re-confirmed
+`site/robots.txt`, `site/sitemap.xml`, and `site/feed.xml` all already
+exist and are correctly wired — no unshipped technical-SEO gap found.
+The two new post-page hits are informative about *what already works*
+(search engines are indexing and occasionally surfacing individual
+articles — exactly the "findability" mechanism GOVERNANCE.md's standing
+goals describe) rather than pointing at any new, untried, $0, in-scope
+lever: there is no action implied by "a search engine occasionally
+surfaces an existing page" beyond what GOVERNANCE.md already has this
+plan doing (accurate titles/meta, sitemap, structured data — all already
+shipped). Scaling that up would mean either more content at a pace
+Newsroom isn't asked to produce for growth purposes, or outward
+contact/promotion, both outside this cycle's standing authority to
+originate unilaterally. No new idea surfaced this cycle.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (no owner-approved Phase 2
+decision exists in `decisions-log.md`, re-checked this cycle via `grep`
+against the Monetization/Phase-2 entries — none grant graduation) —
+measurement and a reasoned hold/no-hold read only, nothing shipped.
+
+**Target-date note, updated to reflect the certain-miss finding above:**
+this was the last cycle in which the open week (2026-12-21) could still
+be called "in progress" — it is now, in substance, resolved. One weekly
+window remains before 2027-01-04 (2026-12-28, closing 2027-01-03), but no
+outcome of that single window can change the certain-miss conclusion
+above. The standing discipline of not revising the target under pressure
+continues unchanged; the next cycle(s) should report the actual trailing
+4-week figure once the 2026-12-21 window formally rolls in, and the
+owner/CEO conversation about more content, a posting persona, or
+accepting a ~10-33/week organic ceiling (widened from ~15-33 by this
+cycle's new low) should happen at or before 2027-01-04, not be deferred
+further on the theory that the outcome is still unclear — it no longer
+is.
