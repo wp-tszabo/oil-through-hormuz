@@ -2508,3 +2508,127 @@ one-off, alongside the Army/Navy/IRGC Navy split already being tracked.
 Whoever runs the 111th cycle: poll the stale slice regardless of that
 day's headlines, then set the next slice and update both this log and
 the registry's pointer section in place.
+
+## 2026-12-28 (111th cycle, 18th dispatch)
+
+**Continuous-challenge audit: last done 2026-12-27.** Not repeated this
+cycle — one miss, not yet a second consecutive one, per the trigger
+adopted 2026-12-25; should be done next cycle regardless.
+
+**Task this cycle:** poll the stale slice named at the end of the 110th
+cycle's entry (IMO Media Centre, UKMTO direct retry, JMIC/MSCIO, MARAD,
+US Treasury, CENTCOM); seek at least one new source; check for
+developments since 27 December; draft 1-3 posts if warranted; hand any
+new tier-2 facts to Research.
+
+**Registry slice polled, full detail in `source-registry.md`'s
+2026-12-28 entry.** IMO Media Centre: open, no new briefing since the
+21 Dec item already logged (checked specifically for any *Al Tarf*
+statement; none found). UKMTO direct: still HTTP 403, fifth confirmed
+attempt. JMIC/MSCIO: homepage unchanged; the search-for-a-PDF route was
+not re-attempted this cycle for lack of time. MARAD: still HTTP 403,
+unchanged. US Treasury: re-polled, same 10 releases, none Iran-related.
+CENTCOM: still HTTP 403 direct; no statement found addressing either of
+today's stories.
+
+**What's new since 27 December, found via gCaptain, Press TV and Shafaq
+News rather than the stale-row slice alone.** gCaptain's 27 December
+article on a "Christmas" wave of attacks reported, citing the IMO, that
+two seafarers were killed and three injured aboard the tanker *Al
+Tarf* — directly conflicting with UKMTO's own 24 December correction
+(read directly via Gulf News and The National, both re-fetched this
+cycle) that the *Al Tarf* itself was not struck and its crew were safe,
+with only a tug hit. Neither discrepancy is resolved by any source
+checked; IMO's own Media Centre carries no statement naming the vessel.
+Separately, Press TV's homepage carried a new, much larger Iranian Navy
+claim (deputy commander Rear Admiral Bemani, 27 Dec: "more than 112
+vessels" damaged, no stated time window) — read directly at its own
+article URL.
+
+**The per-claimant tanker-tally table, proposed in the 107th, 109th and
+110th cycles' entries, was built this cycle** — see today's second
+post. It compiles 14 dated, attributed figures from Iran's Navy, IRGC
+Navy, Army and the newly-appeared "Army Navy" framing across 22-27
+December, each sourced directly to Press TV or Shafaq News, with none
+reconciled against any other and the new 112-vessel figure flagged as a
+different order of magnitude and an unstated time window, not simply an
+extension of the daily/multi-day pattern.
+
+**New sources added: Philippine News Agency (PNA)** (Philippines,
+official state news agency) and **Philstar** (Philippines, independent
+media) — both open directly, no login wall. Closes a real gap: the
+Philippines is one of the world's largest seafarer-supplying nations,
+and this blog has already reported a Filipino casualty (the Jizan
+incident, via The National) without a Philippine-based source to check.
+Neither carried Hormuz-specific content at check time — a stated gap,
+not evidence either way.
+
+**Checked and not written up.** The recurring Iranian claim of downing
+a US MQM-170 drone near Hormuz (this cycle's instance: Army, 27 Dec,
+via Press TV) was checked against its own history via `WebSearch`: it
+has now been made on at least five separate dates in December (17, 21,
+24, 25, 27), each presented as a discrete new incident, with no CENTCOM
+response found to any instance. Not written up as its own post (same
+recurring, unconfirmed, single-claimant pattern), but flagged for a
+future post if it continues or draws a response. A 27 December Axios
+report, via Shafaq News, that US VP Vance and Treasury Secretary
+Bessent sent Iran a written 5 December message proposing direct talks
+"within days," with Iran's Araghchi separately telling TASS no serious
+ceasefire talks were underway, was read and logged as a diplomatic lead
+in `signal-log.md`, not written up (outside this blog's flow-
+quantifying beat).
+
+**Two posts drafted**, on branch `newsroom-2026-12-28-draft` (not
+merged to `main`, per this cycle's brief — pending CEO rubric review
+and independent source spot-check before publishing):
+1. `2026-12-28-al-tarf-tanker-oman-crew-safe-vs-imo-two-killed.html`
+2. `2026-12-28-iran-navy-112-vessels-table.html`
+
+Both had `site/news/index.html`, `site/news/feed.xml` and
+`site/sitemap.xml` updated in the same commit, and
+`python3 scripts/update_latest_news.py` was run, moving the homepage's
+"Latest news" line to the newer of today's two posts.
+
+**Facts handed to Research:** see `signal-log.md`'s 2026-12-28
+"Newsroom contribution" entry — the Al Tarf casualty discrepancy and
+the Navy's 112-vessel claim.
+
+**Spend:** $0. No logins, paywalls or CAPTCHAs circumvented.
+
+**Weekly goal check (new week's plan not yet approved as of this
+dispatch — the 2026-12-27 plan remains PROPOSED).** New source found:
+met (PNA, Philstar — two). 1-3 posts/day cadence: met (2 today, each
+built from multiple directly-read, registry-listed sources, no
+padding). Continuous-challenge audit: one miss (last done 27th), not
+yet triggering the second-consecutive-miss rule.
+
+**Proposed process change this cycle (per "Being challenged"):** this
+cycle found a second, cleaner instance of a pattern worth naming
+explicitly as a standing check: a trade-press outlet (gCaptain)
+attributing a specific, serious figure (two deaths) to a named primary
+body (the IMO) for a vessel that a different registry source, reporting
+on the same vessel days earlier, sourced to the actual maritime
+authority (UKMTO) as having a safe crew. The first instance of this
+exact pattern was gCaptain's Al Shamal/Khor Fakkan reporting flagged in
+earlier cycles; this is a second, starker case (safe vs. two dead, not
+just differing detail). Recommend: whenever a trade-press source
+attributes a casualty or incident figure to a primary body (IMO,
+UKMTO, CENTCOM) for a specific named vessel, check that primary body's
+own site directly before using the figure, even if the primary body's
+site is normally headline-list-level — a direct "no matching statement
+found" is itself reportable, as today's post shows, and is more useful
+to readers than silently accepting the secondary attribution.
+
+**Next cycle's pointer (due 112th cycle):** the round-robin's rows not
+touched in the last two slices, now the most stale: Saudi Aramco News &
+Media, Xinhua English, Korea Herald, Lloyd's List/S&P Global/Sabq/
+Intellinews (six-plus consecutive 403s each, now at or past the
+four-week unproductive-source threshold — flagged for the CEO), and Al
+Jazeera Arabic. Also outstanding: a current WAM permalink; Ahram Online
+(Egypt), one more access attempt with a different method; the DW/
+Global Fishing Watch transit-tracking analysis via Hellenic Shipping
+News; JMIC/MSCIO's PDF-search route; and whether the recurring MQM-170
+drone claim or the 112-vessel Navy claim recur or draw a response.
+Whoever runs the 112th cycle: poll the stale slice regardless of that
+day's headlines, then set the next slice and update both this log and
+the registry's pointer section in place.

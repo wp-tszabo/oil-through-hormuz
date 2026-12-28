@@ -1520,3 +1520,43 @@ tier-2 fact this cycle beyond what the 109th cycle's Newsroom dispatch
 already logged (Iran Navy/Army/IRGC Navy tanker-tally discrepancies, the
 Jubail projectile strike). No new licence-cleared numeric anchor found.
 Recommendation: no model/methodology change (type (c)).
+
+## 2026-12-28 (111th cycle) entries
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| Report covers 18-25 December 2026 (found and read this cycle) | MSCIO (EU NAVFOR Operation Atalanta's Maritime Security Centre - Indian Ocean) weekly report for 18-25 December: threat levels explicitly unchanged — SEVERE in the Strait of Hormuz, SUBSTANTIAL in the Arabian Gulf, MODERATE in the Gulf of Oman. 19 total incidents logged in the Voluntary Reporting Area for the week (18 "Attack", 1 "Piracy"), spanning roughly 20 individual alert numbers (~ALERT 219/26-239/26), mostly in the Arabian Gulf/Strait of Hormuz/Gulf of Oman. Guidance text states commercial traffic through the Strait is "expected to remain constrained" on both the Iranian-controlled and Omani-corridor routes, citing repeated attacks, ongoing U.S. naval blockade enforcement and elevated regional tensions. No numeric transit/flow figure given anywhere in the document. | MSCIO Atalanta weekly report PDF, 18-25 Dec 2026 edition, fetched and read directly in full | High for existence/content (primary source, EU NAVFOR/MSCIO's own document, read directly in full, not via secondary citation) | Primary source, single-source-sufficient under the tier-2 confirmation rule | No — confirmed, but an incident/alert-count and qualitative threat-level reading, not a flow-quantifying figure; this methodology has no back-tested mapping from incident frequency to transit volume. Corroborates that the "disrupted"/SEVERE regime classification remains appropriate; does not move point, band, or regime. Full reasoning in `methodology.md` section 126.6 |
+
+Full reasoning: `methodology.md` section 126. EIA/OPEC/UKMTO/MARAD/Lloyd's
+List/IMF PortWatch all independently re-probed fresh this cycle (methods
+in 126.1-126.5); IMF PortWatch's tier-3 stall is now a 5th consecutive
+cycle, the longest observed to date. No new licence-cleared numeric
+anchor found. Recommendation: no model/methodology change (type (c)).
+
+## 2026-12-28 — Newsroom contribution (18th dispatch, 111th cycle)
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| Incident 24 December 2026; casualty accounts dated 24-27 December 2026 | Competing casualty accounts for the Nicaragua-flagged tanker *Al Tarf* (IMO 1066922), struck/allegedly struck off Shinas, Oman on 24 Dec: (1) UKMTO's initial report (advisory 267-26) of an unidentified projectile striking the tanker; (2) UKMTO's own correction (same advisory, update 001) that a tug attached to the tanker, not the tanker, was hit, and the tanker's crew were "safe and accounted for"; (3) India's Shipping Minister Sarbananda Sonowal's account (13 Indian + 1 Bangladeshi crew, 3 injured, 2 missing); (4) gCaptain's 27 December report that the IMO had confirmed "two seafarers killed and three injured" aboard the same vessel. No source read reconciles (2) with (3)/(4). | [Gulf News](https://gulfnews.com/world/gulf/oman/two-indian-crew-missing-three-injured-after-projectile-strikes-oil-tanker-off-oman-1.500795222) (24 Dec); [The National](https://www.thenationalnews.com/news/mena/2026/12/24/three-indian-sailors-injured-in-attack-on-tanker-off-oman) (24 Dec, upd. 25 Dec); [Maritime Executive](https://maritime-executive.com/article/seafarers-missing-and-injured-as-iranian-attacks-continue-unabated) (24 Dec); [gCaptain](https://gcaptain.com/deadly-christmas-attacks-on-shipping-push-gulf-maritime-crisis-past-250-incidents/) (27 Dec); IMO Media Centre checked directly 28 Dec, no Al Tarf-specific briefing found | Medium-high for the UKMTO reports and India's ministry statement (authority/official primary sources, each read directly or via a direct quote); medium for gCaptain's IMO attribution (named outlet, specific named UN-agency source, but not independently verified against IMO's own site, which shows no matching briefing) | Multiple sources on the incident itself; the specific casualty figures conflict between (2) and (3)/(4) and are not reconciled by any source — does not meet the two-independent-source bar for any single casualty figure | No — a casualty/incident discrepancy, not a flow-quantifying fact; flagged for awareness, not promoted |
+| 27 December 2026 | Iran's Navy, via deputy commander Rear Admiral Faramarz Bemani (Press TV), claimed "more than 112 vessels have been damaged east of the Strait of Hormuz" for violating Iran's rules, with no stated start date, no vessel named and no evidence beyond the statement. This is a materially larger, differently-scoped figure than the same-day/multi-day tallies (4-14 vessels) Iran's Navy, IRGC Navy, Army and "Army Navy" framings have separately given through December (table compiled in today's second post). | [Press TV](https://www.presstv.co.uk/Detail/2026/12/27/784200/mo-than-112-vessels-damaged-east-of-strait-of-hormuz-for-violating-irans-regulations-navy) (27 Dec, 13:50 GMT), read directly | Low (single-claimant, cumulative claim with no stated time window or evidence, from a party whose own branches' daily/multi-day tallies this month have not reconciled with one another) | Single source; no UKMTO, CENTCOM or JMIC corroboration found | No — unconfirmed claimant-sourced figure, logged for the pattern it extends, not as a flow signal |
+
+Used as the basis for two posts drafted this cycle, on branch
+`newsroom-2026-12-28-draft` (not merged, pending CEO review):
+`site/news/2026-12-28-al-tarf-tanker-oman-crew-safe-vs-imo-two-killed.html`
+and `site/news/2026-12-28-iran-navy-112-vessels-table.html` (the latter
+also builds the per-claimant tanker-tally table proposed in the
+107th/109th/110th cycles' entries).
+
+**Not escalated:** a recurring Iranian claim of downing a US MQM-170
+drone near Hormuz (dated variously 17, 21, 24/25 and 27 December by
+different Press TV/Dawn/Shafaq reports) was checked but not written up
+as its own post — it is the same recurring, single-claimant, unconfirmed
+claim type already covered in prior cycles' drone-downing posts, with no
+new corroboration or CENTCOM response found this cycle. A 27 December
+Axios report (via Shafaq News) that US Vice President Vance and
+Treasury Secretary Bessent sent Iran a written 5 December message
+proposing direct talks "within days," with Iran's Araghchi separately
+telling TASS no serious ceasefire talks were underway, was read and
+logged here for awareness as a diplomatic lead, not written up as a
+post this cycle (outside the flow-quantifying beat; flagged for a
+future post if developments follow).

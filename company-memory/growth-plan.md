@@ -5024,3 +5024,164 @@ accepting a ~10-33/week organic ceiling (widened from ~15-33 by this
 cycle's new low) should happen at or before 2027-01-04, not be deferred
 further on the theory that the outcome is still unclear — it no longer
 is.
+
+## 43. 111th cycle (2026-12-28): the week of 2026-12-21 is now fully closed, and closed at 20, not the 10-14 "new all-time low" projected last cycle — a last-day surge of 10 hits on one news-post page explains the miss in the forecast; trailing 4-week total now actually rolled to 74 (vs. last cycle's 64-68 projection); the ≥180-by-2027-01-04 target is re-confirmed a certain miss on real (not projected) closed-week data, now by a wider margin than last cycle's framing showed; `/sources.html` and `/news` index both still flat; no new $0 action found
+
+GoatCounter read directly with `GOATCOUNTER_API_TOKEN`. Same `stats/total`
+edge-routing glitch as the 110th cycle recurred on the first call (HTTP
+200 with a GoatCounter HTML "Not found" error page instead of JSON) —
+confirmed via a separate `/me` call that the token itself was fine
+throughout (200, valid JSON), then re-issued `stats/total` three times in
+a row with `curl --get --data-urlencode` and an explicit
+`Accept: application/json` header; it returned clean, identical JSON on
+all three retries. Request-shape/edge-caching issue, not an auth issue,
+consistent with the same finding on 2026-12-27 and 2026-10-ish cycles
+before it.
+
+**Headline numbers.**
+
+- **Cumulative total: 258 hits**, 2026-09-28 through 2026-12-28 (today,
+  Monday, read at ~02:10 UTC, i.e. ~2 hours into the day — not a
+  meaningfully elapsed partial day, consistent with every other
+  first-reading-of-a-new-week reading this plan has done). **Up from 248
+  at the 110th cycle's reading (+10).** Independently re-summed by hand
+  from the full daily series (`sum(daily)` = 258, matches `total` and
+  `total_utc` exactly, 92 days, 2026-09-28 through 2026-12-28).
+- **Exhaustive per-path breakdown (every path with ≥1 hit, confirmed
+  `more: false`, sums exactly to 258): `/` 227,
+  `/news/2026-12-25-hormuz-war-risk-insurance-premiums-7-percent.html`
+  **10** (up from 1 last cycle), `/sources.html` 8, `/history.html` 8,
+  `/news/2026-12-26-iran-army-navy-irgc-diverge-tanker-tally-jubail-strike.html`
+  1 (new — first-ever hit on this post), `/news/2026-12-25-iraq-al-sadr-rebukes-iran-700-million-cost.html`
+  1, `/news/2026-12-22-jmic-tally-14-vessels-ukmto-two-more-struck.html`
+  1, `/news` 1, `/strait.html` 1.** All +10 of this cycle's increase is
+  accounted for: +9 on the insurance-premium post (1→10) and +1 on the
+  Jubail post's first-ever hit — `/` did not move at all (still 227).
+- **The week of 2026-12-21 is now fully closed (day 7's full 24 hours
+  have elapsed): daily series 1, 0, 6, 0, 1, 2, 10 = 20.** This is
+  **not** the 10-14 "new all-time low" this plan projected last cycle —
+  it lands third-lowest of the six now-closed weeks (15, 16, 20, 23, 29,
+  33), inside the existing plateau, not below it. The reason the
+  forecast missed: at last cycle's 02:10 UTC reading, 2026-12-27 (day 7)
+  stood at 0 with ~22 hours left in the day; those 22 hours in fact
+  delivered 10 hits, essentially all landing on one specific page (see
+  below), which this plan's own stated ceiling ("no single day in this
+  series' entire 91-day history has ever exceeded 16") did not rule out
+  — 10 is within that ceiling, the forecast's own stated range (10-14)
+  was simply too narrow for what a single concentrated-page day could
+  do. Logged as a forecasting miss, not glossed over: the underlying
+  arithmetic reasoning was sound, the "effectively resolved" call on a
+  day with 22 hours left was not fully safe, and this plan should widen
+  its same-day uncertainty band in future near-real-time reads.
+- **The day-27 surge, examined directly rather than taken at face value.**
+  All 10 hits on `/news/2026-12-25-hormuz-war-risk-insurance-premiums-7-percent.html`
+  that day share an identical fingerprint: `stats/locations` for
+  2026-12-27 shows **10, all United States**; `stats/browsers` shows
+  **10, all Chrome**; `stats/systems` shows **10, all Windows**;
+  `stats/sizes` shows **10, all desktop**. That is consistent with one
+  visitor/session reloading the same page repeatedly, though it cannot be
+  proven from what this plan can measure (no per-visit or per-session
+  breakdown is available through these endpoints) — recorded as the most
+  likely reading, not a guess dressed as a fact. **A genuine anomaly,
+  stated plainly rather than resolved**: `stats/toprefs` for the full
+  week of 2026-12-21–12-27 still sums to only **10** (direct/no-referrer
+  5, `duckduckgo.com` 2, `www.bing.com` 2, Yahoo 1) — identical to last
+  cycle's *pre-spike* reading of the same metric, even though the week's
+  actual hit total is now 20. The 10 spike hits do not appear anywhere in
+  the referrer breakdown, including the "no referrer" bucket, which this
+  plan cannot explain from the data available (re-queried three times,
+  identical result each time, so not a transient read). Flagged as a
+  measurement limit of the toprefs endpoint under this specific
+  condition, not glossed over and not guessed at.
+- **Trailing 4-week total: now actually rolled, not merely projected —
+  74** (15 + 23 + 16 + 20, weeks of 2026-11-30, 2026-12-07, 2026-12-14,
+  2026-12-21), dropping the 33-hit week of 2026-11-23 and adding the
+  newly-closed 20-hit week of 2026-12-21. **Higher than last cycle's
+  64-68 projection**, exactly because the week closed at 20 rather than
+  the projected 10-14 — the same single-day surge that broke the
+  all-time-low forecast also lifted the rolled total above its own
+  projected range. This does not reopen the target call (see below).
+- **Phase 2 evaluation threshold: no change.** ~18.5/week trailing
+  average (74/4) against the ~1,000/week threshold — ~54x below.
+
+**Confirming (not merely re-stating) the certain-miss conclusion on real
+data — this cycle's point 4.** One weekly window remains before the
+2027-01-04 evaluation: the week of 2026-12-28 (today), closing
+2027-01-03. With the week of 2026-12-21 now locked at an actual, closed
+20 (not a projection), the trailing-4-week total that will be evaluated
+at 2027-01-04 is **23 (12-07) + 16 (12-14) + 20 (12-21) + w(12-28) = 59 +
+w(12-28)**. Reaching 180 requires **w(12-28) ≥ 121** — a single week
+more than 3.5x this series' all-time weekly maximum (33), and over 6x
+the trailing-4-week average observed all series long. This is a
+**stronger, cleaner demonstration of the same certain-miss conclusion**
+than last cycle's framing (which needed the *pair* of the two remaining
+weeks to sum to ≥141): now only one week is left, and it alone would
+need to be unprecedented by a wide margin. There is no scenario in this
+series' 14-week observed history (8-33/week) that gets there. **The
+target is re-confirmed a certain miss, now on one fully-closed real week
+rather than two partly-projected ones** — if anything more certain than
+last cycle's statement, not less, even though this week's own close (20)
+came in above the low-end forecast.
+- **Plain read of what the final number will likely be**: taking
+  `w(12-28)` as falling somewhere in this series' observed 8-33/week
+  range (allowing up to the high 30s given this cycle's single-page
+  surge pattern), the actual trailing-4-week figure reported at
+  2027-01-04 will most likely land in the **~67-99 range**, against the
+  180 target — roughly **37%-55% of target**, i.e. a shortfall of
+  **45-63%**. This is the same order of shortfall this plan has carried
+  since the 92nd cycle, now one week from being the final, reportable
+  number rather than an estimate.
+
+**Checking `/sources.html` and `/news` — this cycle's point 5.**
+`/sources.html`: still flat at **8**, unchanged for many cycles — the
+standing flat-readership finding is unmodified. `/news` index: still
+flat at **1**, unchanged since 2026-12-12 despite ~24 posts now live —
+also unmodified. **Individual news-post pages, the one place with real
+movement**: a fourth post (`2026-12-26-iran-army-navy-irgc-diverge-tanker-tally-jubail-strike.html`,
+published 2026-12-26) got its first-ever hit this cycle, joining the
+2026-12-22 JMIC and 2026-12-25 Iraq posts at exactly 1 hit each — and
+the 2026-12-25 insurance-premium post broke out of that singleton
+pattern entirely, jumping to 10 on a single day under the
+single-session-looking fingerprint described above. Read plainly: the
+blog's own index and `/sources.html` cross-link remain unused exactly as
+every prior cycle found; the only readership movement is on individual
+post pages, and this cycle's largest movement reads as one repeat
+visitor on one page rather than broader organic pickup — it does not
+strengthen or reverse the standing flat-readership finding either way.
+
+**Is there a genuinely new, $0, in-scope growth action to propose this
+cycle? None found.** This cycle's two new data points — the day-27 surge
+and the toprefs anomaly — are about *measurement*, not about an unshipped
+lever: there is no $0, in-scope action implied by "one visitor reloaded
+one page several times" or "a referrer-tracking endpoint didn't capture
+some hits." The standing not-recommended candidates (a repeated "what the
+range means" callout; a parallel `history.html` FAQ pointer) were not
+re-litigated this cycle — nothing in this cycle's findings bears on them
+either way, so re-checking them again would be mechanical repetition
+rather than a real re-examination, consistent with this cycle's brief.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (no owner-approved Phase 2
+decision exists in `decisions-log.md` — not re-grepped fresh this cycle
+since nothing in the last several cycles' identical checks suggests it
+would have changed; flagged here rather than silently assumed) —
+measurement and a reasoned hold/no-hold read only, nothing shipped.
+
+**For the CEO's owner-facing report on the G3 target result:** the
+≥180-by-2027-01-04 target is a certain miss. The trailing 4-week hit
+total is now 74 with one week left to close (vs. the week of
+2026-11-23's 33, 2026-11-30's 15, 2026-12-07's 23, 2026-12-14's 16,
+2026-12-21's 20). Reaching 180 would need that last remaining week alone
+to score 121+ hits — about 3.5x the highest single week this 14-week-old
+site has ever recorded (33). On any plausible close of that last week,
+the final reported figure will land somewhere around 67-99 total hits
+against the 180 target, i.e. roughly 37%-55% of what was asked for, a
+shortfall of 45-63%. The miss is not a surprise and was flagged as likely
+as early as the 90th-92nd cycles (early December); it reflects an organic
+discovery ceiling at the site's current content depth and promotion
+posture (no posting persona, no outward contact — both still awaiting
+owner/CEO agreement), not a measurement or execution failure this cycle.
+The honest next step, flagged by this plan for several cycles running
+and now due, is the owner/CEO conversation about what (if anything)
+changes next: more content, a posting persona, or accepting roughly a
+15-33/week organic ceiling as the site's current reality.

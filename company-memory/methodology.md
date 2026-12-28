@@ -15183,3 +15183,190 @@ independently reproduced unchanged; UKMTO still yields no new primary
 reading; no tier-2 fact clears the confirmation bar; no new
 licence-cleared numeric anchor found. The OPEC/Saudi-production
 cross-check is useful corroboration context, not a trigger.
+
+## 126. KR6 cycle — 2026-12-28 (111th cycle): EIA/OPEC independently re-confirmed unchanged; UKMTO and MARAD still yield no retrievable primary document; IMF PortWatch tier-3 stall now a 5th consecutive cycle, the longest observed to date; a genuinely new MSCIO Atalanta weekly report (18-25 Dec) found and read directly, confirming threat levels unchanged; no new licence-cleared input; no model change (type (c))
+
+### 126.1 EIA — re-confirmed unchanged by direct fetch
+
+Fetched `https://www.eia.gov/outlooks/steo/report/energysecurity/article.php`
+directly: HTTP 200. The page's own `releasedate` span still reads
+"Release Date: November 16, 2026". Token count unchanged: 21 occurrences
+of `3Q26`, 0 occurrences of `4Q26`. Other December/January date strings
+present on the page (e.g. "December 3, 2026", "December 8, 2026",
+"January 12, 2027") belong to the general STEO release schedule, not the
+Hormuz supplement's own release-date tag — consistent with the 88th
+cycle's correction of this same confusion. **Unchanged: still 3Q26
+anchor.**
+
+### 126.2 OPEC MOMR — still unreadable
+
+Fetched `https://www.opec.org/opec_web/en/publications/338.htm` and
+`https://www.opec.org/` directly: both HTTP 403. **63rd consecutive
+cycle blocked**, per the CEO's own count going into this cycle. No new
+numeric reading attempted from OPEC's own site this cycle; the
+Saudi-production cross-check logged last cycle (§125.2) stands
+unchanged, still not an adopted input.
+
+### 126.3 UKMTO — no retrievable primary document; MARAD also unreachable
+
+Fetched UKMTO's homepage (`https://www.ukmto.org/`) directly this cycle:
+HTTP 403, both by direct fetch and by a second fetch tool. This differs
+from the CEO's report going into this cycle, which found the homepage
+returning HTTP 200 (with no retrievable report content) for the first
+time in many cycles — this cycle it is back to 403. Net effect is the
+same either way: **no retrievable UKMTO primary document found, for an
+11th consecutive cycle.**
+
+Two MARAD advisory URLs (a specific Persian Gulf/Strait of Hormuz
+advisory page and the combined-ports-advisory index) were also fetched
+directly this cycle: both HTTP 403. MARAD remains unreachable as a
+primary source, consistent with prior cycles.
+
+A fresh search for UKMTO's weekly report turned up only the same 19th
+report (covering 3-9 December, ~161 verified transits, ~80% below
+pre-conflict levels, published via secondary outlets around 11
+December) already logged in prior cycles (first surfaced 97th cycle,
+2026-12-14). No 20th or 21st UKMTO weekly report, and no document dated
+later than 11 December, was found via search or direct fetch this
+cycle. **No newer UKMTO reading than what is already on record.**
+
+### 126.4 Lloyd's List — still paused, no resumption date
+
+Fetched `https://lloydslist.com/` and `https://www.lloydslist.com`
+directly: both HTTP 403 this cycle (the direct page was reachable in
+the two preceding cycles; this cycle's 403 is itself unremarkable given
+the pattern of intermittent blocks seen throughout December). A search
+for a new "Strait of Hormuz Brief" edition found only the existing "03
+December, 2026" edition, with its fortnightly-cadence implied next date
+of roughly 17 December never materialising. **Unchanged: still paused,
+no resumption date.**
+
+### 126.5 IMF PortWatch (tier-3, never published) — 5th consecutive stall cycle
+
+Re-ran the ArcGIS query for Strait of Hormuz daily transit counts
+directly (`portname='Strait of Hormuz'`, fields `date`, `portname`,
+`n_total`, ordered by date descending, latest 10 rows, JSON format).
+Rows still end at **2026-12-20** (`n_total=3`), identical to the four
+preceding cycles' readings. This is now the **5th consecutive cycle with
+no new day** — the longest stall observed to date in this company's
+tracking of this feed, extending the prior record. Tier-3 only;
+informational, cannot move the gate or the published figure regardless
+of how long the stall persists.
+
+### 126.6 New primary-source tier-2 document: MSCIO Atalanta weekly report, 18-25 December 2026
+
+MSCIO (the EU's Maritime Security Centre - Indian Ocean, operating
+alongside EU NAVFOR Operation Atalanta) publishes dated weekly PDF
+reports listing recent documents by date range in their filenames. This
+cycle's check of that listing found a report covering **18-25 December
+2026** — several weeks newer than the last edition this company had
+confirmed (27 November-2 December, logged 88th cycle). The PDF was
+fetched directly and read in full (21 pages).
+
+Key findings, read directly from the document:
+
+- **Threat levels explicitly stated as unchanged**: SEVERE in the Strait
+  of Hormuz, SUBSTANTIAL in the Arabian Gulf, MODERATE in the Gulf of
+  Oman — the same three-tier reading logged in every prior MSCIO edition
+  checked this year. This is a primary-source (EU NAVFOR/MSCIO),
+  single-source-sufficient reading under the tier-2 confirmation rule.
+- **19 total incidents logged in the Voluntary Reporting Area (VRA) for
+  the week**: 18 classified "Attack", 1 "Piracy", all other categories
+  nil. The alert-number range cited across the week's narrative
+  (approximately ALERT 219/26 through 239/26) spans roughly 20 individual
+  alert numbers, the large majority sited in the Arabian Gulf, Strait of
+  Hormuz and Gulf of Oman specifically — a higher weekly alert count than
+  logged in earlier cycles' MSCIO editions (which typically described a
+  handful of Strait-of-Hormuz-specific alerts per week).
+- **Narrative guidance explicitly states**: "Commercial traffic through
+  the Strait of Hormuz is expected to remain constrained along both the
+  northern Iranian-controlled route and the southern Omani corridor.
+  Operator caution is expected to persist due to repeated attacks,
+  ongoing U.S. naval blockade enforcement and elevated regional
+  tensions." This is qualitative, not a transit count or volume figure.
+- No numeric transit or flow figure (comparable to UKMTO's weekly
+  verified-transit count) appears anywhere in the document; it is an
+  incident log and threat assessment, not a throughput measurement.
+
+**Assessment against the confirmation bar and the model**: this is a
+confirmed (primary-source, single-source-sufficient) tier-2 fact. It
+does **not** clear the bar to move the point estimate, band, or regime
+classification, for the same reason established in prior cycles
+(§124.6): it is an incident/alert count, not a flow-quantifying figure,
+and this methodology has no back-tested mapping from incident frequency
+to transit volume. The explicitly unchanged SEVERE/SUBSTANTIAL/MODERATE
+threat-level reading is useful corroboration that the "disrupted" regime
+classification remains appropriate and that nothing in this source
+contradicts GPCI's direction. The elevated alert count (roughly 20 in one
+week, versus a handful in earlier logged editions) is noted as a
+magnitude worth tracking in future cycles but is not, on its own,
+evidence of a flow change — logged for the trail, not promoted to a
+model input. Logged in `signal-log.md` under 2026-12-28.
+
+### 126.7 Standing input-widening mandate
+
+No new licence-cleared numeric anchor found or attempted this cycle (not
+due for a fresh JODI-Oil/UN Comtrade/Gulf-customs sweep; last attempted
+and re-rejected on standing licence grounds in recent cycles). MSCIO
+itself was checked for licence/redistribution terms in passing only to
+the extent of reading its report directly as a tier-2 reported source
+(per the standing rule that reported facts need no licence clearance);
+it was not evaluated as a tier-1 numeric-dataset candidate this cycle
+since it publishes no numeric flow series, only incident logs and
+qualitative threat levels.
+
+### 126.8 "Always show a current estimate" check
+
+`site/data/hormuz.json` read directly: `model.estimate.for_date`
+**2026-12-26**, point **10.2**, band **[9.1, 19.1]**, `anchor_period`
+**3Q26**, `horizon_days` **87** of **92**, `extrapolated` **null**,
+`suppressed` **false**. Current, non-blank, within the tested horizon (5
+days of headroom before geometric widening would begin at 92), not
+extrapolated. Band-gate re-confirmed `gate_active: false` in
+`signal-state.json`, unchanged since 2026-12-10. **No category-1
+finding.**
+
+### 126.9 Required summary for this cycle's KR6 brief
+
+- **Current prediction and band:** point **10.2**, band **[9.1, 19.1]**,
+  `for_date` 2026-12-26, horizon 87/92 days, not extrapolated — unchanged
+  since the 93rd-cycle reversion.
+- **New signals logged this cycle:** one confirmed primary-source tier-2
+  fact (MSCIO's 18-25 Dec weekly report, §126.6) — logged but does not
+  move the model. No other new confirmed fact this cycle.
+- **Latest validation error against official figures:** unchanged — no
+  new EIA release this cycle; last scored error remains the 3Q26
+  re-anchor reading (-38.5% vs. persistence's -46.2%), carried since the
+  81st cycle.
+- **Latest tier-3 validation result:** IMF PortWatch unchanged, still
+  ending 2026-12-20, now a 5th consecutive stall cycle — the longest
+  observed to date.
+
+### 126.10 Net effect, recommendation, and carry-forward
+
+**No category-1 issue found this cycle.** No category-3 or category-4
+issue found or newly flagged this cycle. **Recommendation: no model or
+methodology change (type (c))** — evidenced by: EIA unchanged (126.1);
+OPEC still unreadable (126.2); UKMTO/MARAD still yield no primary
+document and no newer reading than already on record (126.3); Lloyd's
+List still paused (126.4); IMF PortWatch tier-3 now a 5th consecutive
+stall, the longest to date (126.5); the new MSCIO edition is a confirmed
+primary-source tier-2 fact but is an incident/threat-level reading, not a
+flow figure, so it does not clear the bar to move the model (126.6); no
+new licence-cleared numeric anchor found (126.7).
+
+**Carry-forward priority order for the next cycle (112th):**
+
+1. UKMTO's weekly report as a primary document — now 11 consecutive
+   cycles with no retrievable report content found directly. The
+   underlying figures for its two most recent windows are already known
+   via secondary outlets; the open question remains purely whether UKMTO
+   itself ever publishes a dated primary document again.
+2. Re-run the IMF PortWatch query; this would be the 6th stall cycle if
+   still flat at 2026-12-20 — worth flagging explicitly if the stall
+   continues, as it is already the longest observed.
+3. If a new MSCIO edition posts (next expected window would be ~25
+   Dec-1 Jan), check it for any further change in the weekly alert count
+   or threat-level language.
+4. UKMTO/MARAD deep multi-route retry not due again until ~113th-114th
+   cycle absent a new routing idea.
