@@ -1560,3 +1560,46 @@ telling TASS no serious ceasefire talks were underway, was read and
 logged here for awareness as a diplomatic lead, not written up as a
 post this cycle (outside the flow-quantifying beat; flagged for a
 future post if developments follow).
+
+## 2026-12-29 (112th cycle) entries
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| Reported 17 December 2026 (period: "so far in December" vs. September 2026) | Reuters columnist Ron Bousso wrote that crude exports through the Strait of Hormuz "eased to an average of 9.7 million bpd so far in December" from "a peak of 10.3 million bpd in September." No specific data source named for the flow figures themselves (the column names LIVE-AIS.com only for a separate attack-count figure). | [Khaleej Times](https://www.khaleejtimes.com/business/energy/has-the-oil-industry-cracked-the-hormuz-chokepoint) (17 Dec, Reuters/Bousso column, syndicated), read directly | Medium -- named, reputable wire columnist; no stated methodology/source for the specific flow number | Independently corroborated by Goldman Sachs reading below (different source, same window, same order of magnitude) | No -- corroborates the model's own 10.2 point estimate for the same period; does not change point, band, or regime. Full reasoning methodology.md section 127.6 |
+| Reported ~15-17 December 2026 (period: week to 14 December, vs. prior week) | Goldman Sachs data, reported via Investing.com Live, put Hormuz-linked oil flows at "about 10 million barrels a day in the week to December 14," down from "almost 15 million the week before," and described as "half the normal level of 20 million." Goldman's broader Gulf-export estimate (including bypass routes) was "about 22 million barrels a day in mid-December." | [investinglive.com](https://investinglive.com/commodities/hormuz-oil-flows-look-weak-but-gulf-exports-are-holding-up-goldman-sachs-data-shows/), read directly | Medium -- named major bank's research data, reported via a secondary outlet; methodology not disclosed in the cited text | Independently corroborated by the Reuters/Bousso reading above (different source, same window, same order of magnitude) | No -- corroborates the model's own 10.2 point estimate for the same period; does not change point, band, or regime. Full reasoning methodology.md section 127.6 |
+
+Full reasoning: `methodology.md` section 127. EIA/OPEC/UKMTO/MARAD/Lloyd's
+List all independently re-probed fresh this cycle (methods in
+127.1-127.4), all unchanged or still blocked. IMF PortWatch's tier-3 query
+was rate-limited (429) on all four attempts this cycle -- a new failure
+mode, distinct from the prior 5-cycle stall, and not read either way this
+cycle (127.5). The two analyst estimates above are the first
+flow-quantifying (not incident-quantifying) tier-2 corroboration found in
+several weeks, and they agree closely with the model's own live estimate.
+No new licence-cleared numeric anchor found. The published estimate is 3
+days from crossing its 92-day tested horizon (expected `for_date`
+2027-01-01); the extrapolation mechanism (section 39) is designed and live
+but has not yet been exercised for real -- flagged as next cycle's
+top-priority check. Recommendation: no model/methodology change (type (c)).
+
+## 2026-12-29 — Newsroom contribution (19th dispatch, 112th cycle)
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| Incident 28 December 2026 (reported 29 Dec) | UKMTO reported two further tankers struck while transiting the Strait on 28 Dec: one hit by an unidentified projectile on its bridge, nine nautical miles east of Kumzar, Oman (continued under own power, one crew member injured); a second, warning 276-26, struck ~7nm north of Khasab, Oman, at 18:18 GMT (all crew reported safe, no environmental damage). Neither vessel was named; responsibility not established by either outlet. | [Gulf News](https://gulfnews.com/world/mena/two-tankers-struck-off-oman-in-single-day-as-hormuz-tensions-escalate-1.500798892) (upd. 29 Dec, 02:33); [Shafaq News](https://shafaq.com/en/World/Crew-member-injured-in-Hormuz-tanker-strike) (28 Dec, 19:14 UTC) | Medium-high (maritime-authority advisory, read via two independent outlets quoting it) | Two independent secondary outlets agree on the core UKMTO account | No — incident/safety fact, not a flow-quantifying figure |
+| Claimed 28 December 2026 | US Central Command said it destroyed an Iranian uncrewed "drone boat," launched from Iran's central coastal region, suspected of trying to lay naval mines in the Strait, using "precision munitions"; CENTCOM said shipping lanes "remain clear of mines." | [Al Jazeera Arabic](https://www.aljazeera.net/news/liveblog/2026/12/29/%d8%a5%d9%8a%d8%b1%d8%a7%d9%86-%d9%85%d8%a8%d8%a7%d8%b4%d8%b1-%d8%aa%d8%b5%d8%a7%d8%b9%d8%af-%d8%a7%d9%84%d9%87%d8%ac%d9%85%d8%a7%d8%aa-%d9%81%d9%8a-%d9%87%d8%b1%d9%85%d8%b2) (29 Dec, quoting CENTCOM in translation); [gCaptain](https://gcaptain.com/u-s-destroys-another-iranian-mine-laying-drone-days-after-trump-administration-dismisses-hormuz-mine-threat/) (28 Dec, Mike Schuler) | Medium-high (official military statement, corroborated independently by two outlets in two languages, each read directly) | Cross-source corroborated (AJ Arabic translation + gCaptain's independent English account agree on the core claim) | No — no Iranian response found; not a flow-quantifying figure, logged for the escalation pattern |
+| Cited 28 December 2026 (period: since 1 December) | JMIC's Sunday advisory said 16 vessels had been struck in the Strait since 1 December 2026; threat assessment kept at SEVERE. | [gCaptain](https://gcaptain.com/u-s-destroys-another-iranian-mine-laying-drone-days-after-trump-administration-dismisses-hormuz-mine-threat/) (28 Dec), citing JMIC | Medium (named body, cited by a single trade-press outlet; not independently verified against a JMIC document directly this cycle) | Single secondary citation | No — incident tally, not a flow-quantifying figure; logged as the latest datapoint in the running JMIC-tally series already tracked |
+| Claimed 28 December 2026 | United Against Nuclear Iran (UANI), a US-based advocacy group explicitly opposed to the Iranian government (not a neutral tracker), said "at least 53 tankers carrying Iranian crude oil and other petroleum products" remained along Iran's coastline, and that it had not tracked a single tanker carrying Iranian crude successfully leaving the Gulf of Oman since 12 July 2026. | [Gulf News live blog](https://gulfnews.com/world/mena/middle-east-war-houthis-target-saudi-power-plants-iran-received-message-from-us-regarding-direct-negotiations-1.500797774) (entry logged 06:04, 29 Dec), citing UANI | Low-medium (single advocacy-organization claim, no stated methodology disclosed in the cited text, reached us secondhand via one outlet) | Single source; not independently verified | No — unconfirmed advocacy-source figure; flagged explicitly as non-neutral, logged for awareness only, **not** suitable as a flow-quantifying input without independent corroboration |
+| Claimed 28 December 2026 (unconfirmed) | Iran's semi-official, IRGC-aligned Tasnim news agency reported that Hossein Marashi (Executives of Construction Party) held a secret meeting in Turkey with US envoy Steve Witkoff to discuss a 1-million-barrel oil trade; Marashi categorically denied it and called the report "unethical"; Tasnim then called the denial a "lie." | [Gulf News](https://gulfnews.com/world/mena/secret-iran-oil-deal-reformist-leader-marashi-denies-meeting-us-envoy-in-turkey-1.500798894) (upd. 29 Dec, 03:04), reading Tasnim directly and reporting Marashi's denial | Low (single-outlet account of an unconfirmed, contested claim; Tasnim itself unreachable by this blog for direct verification) | Single source; no independent confirmation of the alleged meeting from either side | No — a domestic political dispute, not a flow-quantifying fact; logged for awareness given its bearing on Iran's sanctioned-oil-trade question generally |
+
+Used as the basis for two posts drafted this cycle, written to
+`company-memory/pending-copy/` for CEO rubric review (not merged, per this
+cycle's brief):
+`2026-12-29-trump-total-control-hormuz-tankers-struck-centcom-drone-boat.html`
+and `2026-12-29-tasnim-marashi-oil-deal-denial.html`.
+
+**Not escalated:** Trump's 28 December "total control" of Hormuz remarks
+and the Trump/Dawn quotes on Iran's economy and oil output are a political
+claim, not a flow figure, and are logged above only as context for the
+tanker-strike/CENTCOM facts; no independent verification of "taking out
+more oil now than when the war started" was sought or found.

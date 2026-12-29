@@ -5185,3 +5185,109 @@ The honest next step, flagged by this plan for several cycles running
 and now due, is the owner/CEO conversation about what (if anything)
 changes next: more content, a posting persona, or accepting roughly a
 15-33/week organic ceiling as the site's current reality.
+
+## 44. 112th cycle (2026-12-29): cumulative 272 (+14 since yesterday's 258);
+week of 2026-12-21 reconfirmed unchanged and final at 20; week of 2026-12-28
+(the one closing right at the 2027-01-04 evaluation date) is off to a
+14-hit start, nowhere near the ≥121 needed — target remains a certain miss,
+no change in kind; a second single-page, all-US surge (this time 12-13
+Windows desktop + 1 Android) landed on the same insurance-premium post;
+toprefs still blank for both surge days, same unexplained measurement gap
+as last cycle; no new $0 action found
+
+**Headline numbers.** Read live via `stats/total` and `stats/hits`
+(`GOATCOUNTER_API_TOKEN`, API base
+`https://oilthroughhormuz.goatcounter.com/api/v0/`), 2026-09-28 through
+2026-12-29 (today, read early — 2026-12-29 shows 0 for the day so far,
+consistent with every other first-reading-of-a-new-day pattern this plan
+has seen). **Cumulative total: 272 hits**, up from **258** at the 111th
+cycle's reading (+14). Independently re-summed by hand from the full
+daily series (`sum(daily)` = 272, matches `total` and `total_utc`
+exactly) and independently cross-checked by summing `stats/hits`'
+per-path series, which also sums to exactly 272 (`more: false`, so this
+is the exhaustive path list).
+
+- **Exhaustive per-path breakdown (sums to 272):** `/` **229** (up from
+  227 two cycles ago, +2),
+  `/news/2026-12-25-hormuz-war-risk-insurance-premiums-7-percent.html`
+  **22** (up from 10 last cycle, **+12** — this cycle's dominant mover,
+  same post as last cycle's surge), `/sources.html` 8 (unchanged),
+  `/history.html` 8 (unchanged), `/news/2026-12-26-iran-army-navy-irgc-diverge-tanker-tally-jubail-strike.html`
+  1 (unchanged), `/news/2026-12-25-iraq-al-sadr-rebukes-iran-700-million-cost.html`
+  1 (unchanged), `/news/2026-12-22-jmic-tally-14-vessels-ukmto-two-more-struck.html`
+  1 (unchanged), `/news` 1 (still flat), `/strait.html` 1 (unchanged). All
+  +14 of this cycle's increase is accounted for: +12 on the
+  insurance-premium post, +2 on `/`.
+
+**The week of 2026-12-21 — reconfirmed, not re-litigated.** Daily series
+(1, 0, 6, 0, 1, 2, 10 = 20) re-derived from the fresh `stats/total` pull
+and matches last cycle's closed figure exactly. No change. This is now a
+closed, final number; nothing in this cycle's data revises it.
+
+**The week of 2026-12-28 — the one that closes right at the 2027-01-04
+evaluation date.** Daily series so far: 2026-12-28 = **14**, 2026-12-29
+(today, partial) = **0**. Running total after day 2 of 7: **14**. Per the
+111th cycle's arithmetic (unchanged, re-verified): the trailing 4-week
+total evaluated at 2027-01-04 will be 23 (week of 12-07) + 16 (12-14) +
+20 (12-21) + w(12-28) = 59 + w(12-28), and reaching the ≥180 target needs
+w(12-28) ≥ 121. **Day 1 alone (14) is already visible; even taking this
+series' all-time single-week maximum (33) as a ceiling for what's
+plausible, w(12-28) finishing anywhere near 121 would require roughly
+3.5x this site's best week ever, in a week that already shows a
+below-average opening day relative to the high-28 reading.** The target
+remains a **certain miss**, unchanged in kind and, if anything,
+reconfirmed on another real day of data rather than reopened.
+
+**The day-28 surge, examined directly rather than taken at face value
+(same discipline as last cycle's day-27 surge).** `stats/locations` for
+2026-12-28: **14, all United States** (identical country concentration to
+the 12-27 surge). `stats/browsers`: **14, all Chrome**. `stats/systems`:
+**13 Windows, 1 Android** — notably *not* identical across every field
+this time, unlike the 12-27 spike's fully uniform fingerprint. `stats/sizes`:
+12 desktop, 1 desktophd, 1 phone. Read plainly: this is **not** as clean a
+single-session signature as last cycle's (that one was 10/10 identical on
+every dimension); this one has one device-type outlier (the Android/phone
+hit), consistent with at least two distinct visitors reading the same
+post rather than one person reloading it, though — as before — this
+cannot be proven from what these endpoints expose (no per-session
+breakdown available). Recorded as the more likely reading given the
+split, not asserted as fact. **`stats/toprefs` for 2026-12-28: empty
+(`"stats": []`)** — the same referrer-tracking gap this plan flagged last
+cycle for 2026-12-27 recurs on a second, independent day, on the same
+page. This strengthens (does not merely repeat) last cycle's "measurement
+limit, not a one-off" reading: two separate surge days on the same post,
+both invisible to `stats/toprefs`, is a pattern rather than a single
+anomaly. Still cannot be explained from the data this plan has access to;
+flagged plainly as an open measurement gap, not resolved and not guessed
+at.
+
+**`/sources.html` and `/news` index.** Both unchanged — 8 and 1 hits
+respectively, same standing flat-readership finding as every prior
+cycle.
+
+**Is there a genuinely new, $0, in-scope growth action to propose this
+cycle? None found.** The insurance-premium post's second surge (now 22
+cumulative hits, by far the most-read individual post) is worth noting as
+a fact — it is this site's single most-successful piece of content by a
+wide margin — but it reads as organic/direct pickup of an already-published
+page, not something this cycle did or could repeat on demand; there is no
+$0 lever visible from "a page that was already live got read again."
+`/sources.html` and `/news` index non-use again went unchanged, so
+re-litigating the standing not-recommended candidates (a repeated "what
+the range means" callout, a parallel FAQ pointer) would be mechanical
+repetition this cycle, consistent with the last several cycles' identical
+checks.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (`decisions-log.md` tail
+re-checked this cycle — no owner-approved Phase 2 decision exists) —
+measurement and a reasoned hold/no-hold read only, nothing shipped.
+
+**For the CEO: no change to the G3 miss assessment.** The certain-miss
+conclusion stands exactly as the 111th cycle stated it, now reinforced by
+one more real day of the final evaluation week (14 hits on day 1 of 7,
+nowhere close to the ≥121 needed for that single week). No new
+information this cycle should change the owner conversation already
+flagged and escalated via issue #82 — more content, a posting persona, or
+accepting the ~15-33/week organic ceiling remain the three standing
+options, still not a decision for this plan or the CEO to make alone.

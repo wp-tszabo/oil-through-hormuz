@@ -15370,3 +15370,190 @@ new licence-cleared numeric anchor found (126.7).
    or threat-level language.
 4. UKMTO/MARAD deep multi-route retry not due again until ~113th-114th
    cycle absent a new routing idea.
+
+## 127. KR6 cycle — 2026-12-29 (112th cycle): EIA/OPEC re-confirmed unchanged by direct fetch; UKMTO/MARAD/Lloyd's List still yield no newer primary document; IMF PortWatch tier-3 query rate-limited this cycle (new failure mode, not a confirmed stall reading); two independent analyst sources (Reuters/Bousso, Goldman Sachs) converge on ~9.7-10 mb/d for mid-to-late December, corroborating the model's own 10.2 point estimate; horizon now 3 days from crossing into extrapolation territory; no new licence-cleared input; no model change (type (c))
+
+### 127.1 EIA — re-confirmed unchanged by direct fetch
+
+Fetched `https://www.eia.gov/outlooks/steo/report/energysecurity/article.php`
+directly this cycle: HTTP 200, 80,151 bytes. The page's own release-date tag
+still reads "Release Date: November 16, 2026." Token count: 21 occurrences of
+`3Q26`, 0 occurrences of `4Q26` — identical to the 111th cycle's count.
+**Unchanged: still 3Q26 anchor, next release not due until ~February 2027.**
+
+### 127.2 OPEC MOMR — still unreadable; one re-confirmed secondary figure, not a new finding
+
+Fetched `https://www.opec.org/opec_web/en/publications/338.htm` and
+`https://www.opec.org/` directly this cycle: both HTTP 403. **64th
+consecutive cycle blocked.** A fresh search surfaced the same December MOMR
+Saudi-production figures already logged 110th/111th cycles (9.30 mb/d
+direct-communication, ~9.50-9.53 mb/d secondary-sources, for November), via
+different secondary outlets (Reuters-sourced coverage, Saudi Gazette,
+Energyconnects) repeating the same underlying OPEC table. Not a new fact;
+re-confirms what is already on record. OPEC's own site remains unread and
+uncleared.
+
+### 127.3 UKMTO/MARAD — no retrievable primary document; 12th consecutive cycle
+
+Fetched UKMTO's homepage (`https://www.ukmto.org/`) directly this cycle via
+two separate fetch paths: both returned HTTP 403. Two MARAD advisory URLs
+were also fetched directly: both HTTP 403. A fresh search for UKMTO's
+weekly report turned up only the same 19th report (3-9 December, ~161
+verified transits, ~80% below pre-conflict levels) already on record since
+the 97th cycle, plus the same secondary-outlet figures (Al Jazeera, Gulf
+News, both already logged) for the 10-16 December window. **No document
+dated later than 16 December was found via search or direct fetch this
+cycle. 12th consecutive cycle with no retrievable UKMTO primary document.**
+
+### 127.4 Lloyd's List — still paused, no resumption date
+
+Fetched `https://lloydslist.com/` and `https://www.lloydslist.com/` directly
+this cycle: both HTTP 403. A search for a new "Strait of Hormuz Brief"
+edition found only the existing "03 December, 2026" edition already on
+record, with its implied next date (fortnightly Thursday schedule, ~17
+December) still not materialised six and a half weeks on. **Unchanged:
+still paused, no resumption date.**
+
+### 127.5 IMF PortWatch (tier-3, never published) — rate-limited this cycle, a new failure mode
+
+Re-ran the documented ArcGIS query for Strait of Hormuz daily transit counts
+directly four times this cycle, spaced several minutes apart (`portname='Strait
+of Hormuz'`, fields `date`/`portname`/`n_total`, ordered by date descending,
+latest 10 rows, JSON format). All four attempts returned HTTP 200 with an
+error payload: `"API calls quota exceeded... maximum allowed request units
+(6000) per Minute"`. This is a different failure mode from the prior five
+cycles' flat read ending 2026-12-20 — this cycle the query could not be
+read at all, so **this cycle cannot confirm whether the feed has advanced
+past 2026-12-20 or is still stalled there.** Not escalated further: this
+looks like a shared-service quota exceeded by aggregate traffic to a public
+endpoint, not a bot-block or access control specific to this reader, so no
+alternative access path was attempted and none is needed — it is simply
+unreadable this cycle. Next cycle should re-try with no change in method.
+
+### 127.6 Tier-2 sweep: two independent analyst estimates converge on ~9.7-10 mb/d for mid-to-late December, corroborating the model's own point estimate
+
+A fresh news sweep (not Newsroom's beat, which covers incidents/diplomacy,
+but specifically for flow-level estimates) found two distinct, named
+analytical readings for Hormuz flow volume in the same window the model is
+currently estimating:
+
+- **Reuters** (columnist Ron Bousso), syndicated via Khaleej Times (17
+  December) and separately via Zawya/BOE Report/Marine Link: "crude exports
+  through Hormuz eased to an average of 9.7 million bpd so far in December"
+  from "a peak of 10.3 million bpd in September." Read directly
+  (`https://www.khaleejtimes.com/business/energy/has-the-oil-industry-cracked-the-hormuz-chokepoint`).
+  The column does not name a data source for this specific flow figure
+  (it names LIVE-AIS.com only for a separate attack-count figure).
+- **Goldman Sachs data**, reported via investinglive.com (around 15-17
+  December): Hormuz-linked flows "about 10 million barrels a day in the
+  week to December 14," down from "almost 15 million the week before," and
+  described as "half the normal level of 20 million." Goldman's broader
+  Gulf-export estimate (including bypass routes) was "about 22 million
+  barrels a day in mid-December." Read directly
+  (`https://investinglive.com/commodities/hormuz-oil-flows-look-weak-but-gulf-exports-are-holding-up-goldman-sachs-data-shows/`).
+
+**Assessment against the confirmation bar:** these are two independent,
+named analytical sources (a Reuters energy columnist and a major bank's
+research desk, via different outlets) giving directionally and
+magnitude-consistent readings (9.7 and ~10 mb/d) for overlapping
+mid-to-late-December windows. This clears the two-independent-source bar
+for the fact "independent analyst estimates of Hormuz flow cluster around
+9.7-10 mb/d in mid-to-late December 2026," logged in `signal-log.md` under
+2026-12-29. Reliability: medium (named, reputable sources; neither
+discloses its own tanker-tracking methodology in the cited text, and
+neither is itself a licence-cleared dataset).
+
+**Does this move the model?** No change to the point, band, or regime
+classification. The model's own live estimate for this period (point 10.2,
+`for_date` 2026-12-27) sits inside, and very close to, this independent
+analytical cluster (9.7-10). This is a meaningful validation signal in the
+sense the prediction mandate calls for (tier-2 facts informing confidence
+in the model, not just incident colour) but it is a citable statistic, not
+a dataset to ingest -- Reuters and Goldman Sachs are not licence-cleared
+tier-1 inputs and are not proposed as one. Recorded as corroboration, which
+is itself worth reporting: this is the first cycle in several weeks where
+an independent, flow-quantifying (not just incident-quantifying) tier-2
+reading has agreed this closely with the model's own output.
+
+### 127.7 Horizon check: 3 days from crossing into extrapolation territory
+
+`site/data/hormuz.json` read directly: `for_date` **2026-12-27**, point
+**10.2**, band **[9.1, 19.1]**, `anchor_period` **3Q26** (quarter end
+2026-09-30), `horizon_days` **88** of **92**, `extrapolated` **null**,
+`suppressed` **false**. The anchor quarter ended 2026-09-30; 92 days from
+that date is 2026-12-31. **This cycle's reading is not yet extrapolated,
+but the daily refresh job will cross the 92-day tested horizon on
+`for_date` 2027-01-01 (93 days) if no new EIA quarter publishes before
+then** — i.e., in about 3 more scheduled refreshes from today. EIA is not
+due again until ~February 2027 (127.1), so this crossing should be treated
+as expected and imminent, not a surprise if it appears next cycle or the
+one after. The extension mechanism itself (geometric band widening past 92
+days, point continues tracking GPCI, explicit "beyond tested range" flag,
+wider widening cap at 184 days) was designed and merged under section 39
+and is live in `scripts/refresh_estimate.py` per `hormuz.json`'s own
+`staleness_note` -- this is not a gap to close, it is a mechanism about to
+be exercised for real for the first time since being built. **Flagging
+explicitly per the standing "Always show a current estimate" requirement:
+no action needed this cycle, but next cycle should verify the mechanism
+actually fires correctly (widened band, explicit beyond-tested-range
+label) once `horizon_days` exceeds 92, rather than assuming it works
+because it was tested on paper.**
+
+### 127.8 Standing input-widening mandate
+
+No new licence-cleared numeric anchor found or attempted this cycle (not
+due for a fresh JODI-Oil/UN Comtrade/Gulf-customs sweep this cycle). The
+two analyst estimates in 127.6 were evaluated only as tier-2 reported
+facts, not as tier-1 dataset candidates -- Reuters/Bousso is a column, not
+a dataset, and the Goldman Sachs figures are reported via a secondary
+outlet with no licence terms read or available to read; neither is
+proposed for ingestion.
+
+### 127.9 Required summary for this cycle's KR6 brief
+
+- **Current prediction and band:** point **10.2**, band **[9.1, 19.1]**,
+  `for_date` 2026-12-27, horizon 88/92 days, not extrapolated -- unchanged
+  since the 93rd-cycle reversion. **3 days from crossing the tested
+  horizon** (127.7).
+- **New signals logged this cycle:** one confirmed tier-2 fact, and the
+  first flow-quantifying (not incident-quantifying) one in several weeks:
+  independent analyst estimates (Reuters/Bousso, Goldman Sachs) clustering
+  at 9.7-10 mb/d for mid-to-late December, corroborating but not moving the
+  model's own 10.2 estimate (127.6).
+- **Latest validation error against official figures:** unchanged -- no new
+  EIA release this cycle; last scored error remains the 3Q26 re-anchor
+  reading (-38.5% vs. persistence's -46.2%), carried since the 81st cycle.
+- **Latest tier-3 validation result:** IMF PortWatch could not be read this
+  cycle (rate-limited, 429, four attempts) -- a new failure mode, not a
+  confirmed continuation of the prior 5-cycle stall at 2026-12-20 (127.5).
+
+### 127.10 Net effect, recommendation, and carry-forward
+
+**No category-1 issue found this cycle** (current estimate live,
+non-blank, within tested horizon for 3 more days). **No category-3 or
+category-4 issue found or newly flagged this cycle.** **Recommendation: no
+model or methodology change (type (c))** -- evidenced by: EIA unchanged
+(127.1); OPEC still unreadable, re-confirmed figure not new (127.2);
+UKMTO/MARAD still yield no primary document, 12th consecutive cycle
+(127.3); Lloyd's List still paused (127.4); IMF PortWatch unreadable this
+cycle, not evaluated as evidence either way (127.5); the new analyst
+corroboration (127.6) agrees with, rather than contradicts, the current
+estimate, so it supports the status quo rather than triggering a change;
+no new licence-cleared numeric anchor found (127.8).
+
+**Carry-forward priority order for the next cycle (113th):**
+
+1. **Check whether the horizon has crossed 92 days** (expected around
+   `for_date` 2027-01-01) and verify the extrapolation mechanism actually
+   fires as designed -- widened band, explicit beyond-tested-range label,
+   point still tracking GPCI. This is now the top-priority carry-forward
+   item, ahead of the standing UKMTO/PortWatch checks.
+2. Re-run the IMF PortWatch query; if still rate-limited, note it as a
+   second consecutive cycle of the new failure mode; if it succeeds, report
+   whether the feed has advanced past 2026-12-20.
+3. UKMTO's weekly report as a primary document -- now 12 consecutive cycles
+   with no retrievable report content found directly.
+4. If a new flow-quantifying analyst estimate surfaces (in the vein of
+   127.6), keep tracking it as corroboration evidence, not as a dataset
+   candidate, unless a specific, licensed, citable dataset behind it is
+   identified.

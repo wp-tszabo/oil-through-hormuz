@@ -2632,3 +2632,176 @@ drone claim or the 112-vessel Navy claim recur or draw a response.
 Whoever runs the 112th cycle: poll the stale slice regardless of that
 day's headlines, then set the next slice and update both this log and
 the registry's pointer section in place.
+
+## 2026-12-29 (112th cycle, 19th dispatch)
+
+**Continuous-challenge audit: last done 2026-12-27.** One miss (28th).
+Done this cycle (see below), closing it out before it became a second
+consecutive miss.
+
+**Task this cycle:** poll the round-robin's next due slice (Saudi Aramco
+News & Media, Xinhua English, Korea Herald, Lloyd's List/S&P Global/Sabq/
+Intellinews, Al Jazeera Arabic — the slice set at the close of the 111th
+cycle); check for breaking developments since 28 December; seek at least
+one new source; do the (one-miss) continuous-challenge audit; draft 1-3
+posts if warranted, into `pending-copy/` for CEO rubric review and
+spot-check, not directly to `site/news/`, per this cycle's brief; hand any
+new tier-2 facts to Research; update the registry and this log.
+
+**Registry slice polled, full detail in `source-registry.md`'s 2026-12-29
+entries.** Saudi Aramco: open, same four news items and four speeches as
+25/27 Dec, unchanged, no Hormuz item. Xinhua: open, ~40 headlines reviewed
+(G20 summit coverage, domestic China news), no Hormuz/Iran/tanker item —
+third consecutive negative check (19, 27, 29 Dec). Korea Herald: open, full
+homepage reviewed, no Gulf/Hormuz item — **seventh consecutive negative
+check (11, 13, 20, 23, 25, 27, 29 Dec)**, now past the five-cycle bar that
+triggered Nikkei Asia's move to monthly retry; flagged for the CEO to
+consider the same move here. Lloyd's List, S&P Global, Sabq: all three
+retried at standing URLs, all three still HTTP 403, unchanged — **seven
+consecutive cycles each, now past GOVERNANCE.md's four-week
+unproductive-source threshold**, flagged plainly for the CEO's pruning
+decision (full per-source detail and the case for keeping each despite the
+threshold — each covers a kind/country otherwise missing — is in the
+registry rows themselves). Intellinews: `/iran` tag page retried, still
+HTTP 403 — six consecutive cycles on this signature, also at the
+threshold. **Al Jazeera Arabic was this cycle's standout**: a direct read
+of its homepage's trending list led to a 29 December liveblog
+("إيران.. تصاعد الهجمات في هرمز وترمب يؤكد السيطرة على المضيق" — "Iran:
+attacks escalate in Hormuz as Trump asserts control of the strait," our
+translation) carrying three substantial, independently useful, timestamped
+entries — see below.
+
+**What's new since 28 December, found via Al Jazeera Arabic, gCaptain,
+Dawn's live blog, Shafaq News and Gulf News.** Two separate, substantial
+threads:
+
+1. **Trump repeated a "total control" of Hormuz claim** at a 28 December
+   Palm Beach press conference, per Al Jazeera (both editions) and Dawn —
+   none of the three outlets carried a verbatim quotation of that specific
+   phrase, though Dawn's live blog did quote him directly on adjacent
+   remarks ("taking out more oil now than when the war started," "Iran is
+   a shell of itself as a country"). The same day, UKMTO reported two
+   further tankers struck off Oman (near Kumzar, one crew injured; warning
+   276-26 near Khasab, crew safe), per Gulf News and Shafaq News, neither
+   of which established responsibility. Iran's IRGC Navy separately
+   claimed, via IRNA as reported by Dawn, that two "non-compliant" tankers
+   exploded after mine strikes in the same window and area — the same
+   mines-vs-projectile framing divergence this blog has covered repeatedly.
+   **CENTCOM said, in a statement read independently in Al Jazeera Arabic's
+   own translation and corroborated separately by gCaptain's English
+   reporting, that it destroyed an Iranian uncrewed "drone boat" suspected
+   of mine-laying on 28 December** — a genuinely cross-source-corroborated
+   claim, not single-sourced. gCaptain's same article carried JMIC's Sunday
+   advisory (16 vessels struck since 1 December, threat SEVERE) and
+   Treasury Secretary Bessent's Christmas Eve X post dismissing IRGC mine
+   claims (already covered in our 27 Dec post, recapped briefly with a
+   link, not re-reported in full). Gulf News's live blog also carried
+   United Against Nuclear Iran's (UANI, a US-based advocacy group opposing
+   the Iranian government, explicitly labelled as such) 28 December claim
+   that "at least 53 tankers carrying Iranian crude" remained stranded
+   along Iran's coast. We checked Press TV directly for any Iranian
+   response to Trump's remarks or CENTCOM's drone-boat claim specifically;
+   none was found.
+2. **Gulf News reported, on 29 December, that Iran's semi-official,
+   IRGC-aligned Tasnim news agency had claimed Hossein Marashi, a reformist
+   Iranian political figure, held a secret meeting with US envoy Steve
+   Witkoff over a proposed 1-million-barrel oil trade, which Marashi
+   categorically denied, calling the report "unethical" and demanding a
+   correction under Iran's Press Law; Tasnim then dismissed the denial as a
+   "lie."** This is a single-outlet story — Gulf News is the only source in
+   this blog's registry to carry it, and we could not read Tasnim's own
+   site directly (it remains on the monthly-retry standing-block list) —
+   the caveat is stated plainly in today's second post.
+
+**New source added: BIMCO** (Baltic and International Maritime Council,
+Denmark/international) — a shipping-industry trade association, a kind not
+previously represented in the registry (distinct from media, data vendors,
+classification societies and maritime authorities already listed; BIMCO
+speaks for shipowners contractually, e.g. its CONWARTIME/VOYWAR war-risk
+clause guidance). Its news-landing homepage is a JS-shell ("Loading..."
+placeholder, same pattern as SPA/WAM/KUNA), but a specific article URL
+found via search opened directly and in full — confirmed on an 18 June
+2026 security update on Hormuz mine risk. Not yet used in a post; logged
+for awareness and now on an as-needed/search-first cadence, same as other
+JS-shell sources.
+
+**Continuous-challenge audit, done this cycle (one miss, 28th; closed out
+before a second).** Audited the 2026-12-28 post,
+`2026-12-28-al-tarf-tanker-oman-crew-safe-vs-imo-two-killed.html`:
+re-fetched Gulf News's cited article directly and checked every quoted
+figure and phrase word-for-word — the vessel name/IMO number, UKMTO's
+warning number and tug-not-tanker correction, Minister Sonowal's figures,
+and the Forward Seamen's Union of India's statement all matched the
+original exactly; no fabrication or misattribution found. **The gap, found
+by checking directly rather than inferring:** re-fetched Oman News Agency
+(ONA) live, specifically for any mention of the *Al Tarf* or Shinas; found
+none — domestic/cultural/political headlines only. This is now a **third**
+dated, directly-confirmed instance of the same pattern this blog's audits
+first found 2026-12-17 and confirmed again 2026-12-25: Oman's own state
+voice stays silent on incidents named in its own waters by every other
+outlet covering them. A second, smaller gap: no flag-state (Nicaragua) or
+vessel-owner/manager statement on the *Al Tarf* was found or sought in the
+original post; not re-opened as a correction (the original post's claims
+all stand), but worth naming as a second, distinct missing-perspective
+category beyond the now-well-established Oman one.
+
+**Two posts drafted**, written to `company-memory/pending-copy/` per this
+cycle's brief (not `site/news/`), for the CEO's rubric review and
+independent source spot-check before any publish decision:
+1. `2026-12-29-trump-total-control-hormuz-tankers-struck-centcom-drone-boat.html`
+   — Trump's remarks, the two new UKMTO-reported Oman tanker strikes, the
+   IRGC Navy's competing mine claim, CENTCOM's drone-boat strike, JMIC's
+   16-vessel tally, and UANI's 53-tanker claim, each attributed; states
+   plainly that no Iranian government response to Trump's remarks or
+   CENTCOM's claim was found.
+2. `2026-12-29-tasnim-marashi-oil-deal-denial.html` — Tasnim's claim,
+   Marashi's denial, and Tasnim's rebuttal, with the single-outlet caveat
+   and the "could not read Tasnim directly" caveat both stated in the body.
+
+**Facts handed to Research.** The two new UKMTO Oman tanker strikes, the
+CENTCOM drone-boat claim (cross-source corroborated), JMIC's 16-since-1-Dec
+tally, UANI's 53-stranded-tankers claim (labelled as an advocacy source's
+count, not independently verified), and the Tasnim/Marashi dispute (logged
+for awareness, not as a flow signal) are in `signal-log.md`'s 2026-12-29
+"Newsroom contribution" entry.
+
+**Spend:** $0. No logins, paywalls or CAPTCHAs circumvented.
+
+**Weekly goal check (week of 2026-12-27; plan still shows PROPOSED as of
+this dispatch).** New source found: met (BIMCO). 1-3 posts/day cadence:
+met (2 today, drafted to `pending-copy/` per this cycle's brief, each
+multi-sourced or single-sourced-with-the-caveat-stated, no padding).
+Continuous-challenge audit: met this cycle, closing out the one miss from
+the 28th before it became a second consecutive miss.
+
+**Proposed process change this cycle (per "Being challenged"):** the
+registry's advocacy-source caution (first written for United Against
+Nuclear Iran, "any future use would need that affiliation stated plainly")
+was written assuming UANI's content would only ever reach this blog via a
+direct fetch of its own site. Today it instead arrived secondhand, quoted
+in Gulf News's live blog, and the affiliation label had to be reconstructed
+from scratch rather than carried over automatically from the registry
+entry. Recommend: for every source logged as "explicit advocacy, not
+neutral" or with a comparable affiliation flag (state media, opposition-
+funded media, government-linked holding companies), the registry note
+should say explicitly that the label applies **regardless of which outlet
+is the actual citation route**, so a future cycle reaching the same claim
+through a different secondary outlet doesn't have to re-derive the caution
+independently. Evidence this is a real, not hypothetical, gap: it happened
+today, on the first live test of UANI's content reaching this blog at all.
+
+**Next cycle's pointer (due 113th cycle):** the round-robin's rows not
+touched in the last two slices, now the most stale: ThePrint, The Tribune
+(India), Associated Press of Pakistan (APP) — all last individually
+checked 2026-12-12 — and The Korea Times, Kuwait Times (both 2026-12-13),
+Gulf Daily News, Business Today (both 2026-12-14). Also outstanding: a
+current WAM permalink; Ahram Online (Egypt), one more access attempt;
+the DW/Global Fishing Watch transit-tracking analysis via Hellenic
+Shipping News; JMIC/MSCIO's PDF-search route; the CEO's pruning decision
+on Lloyd's List/S&P Global/Sabq/Intellinews (all now past the four-week
+threshold) and on Korea Herald (now past the Nikkei-Asia-precedent
+five-cycle bar); and whether Trump's "total control" claim or the
+Marashi/Witkoff dispute draw any further response. Whoever runs the 113th
+cycle: poll the stale slice regardless of that day's headlines, then set
+the next slice and update both this log and the registry's pointer
+section in place.
