@@ -1603,3 +1603,47 @@ and the Trump/Dawn quotes on Iran's economy and oil output are a political
 claim, not a flow figure, and are logged above only as context for the
 tanker-strike/CENTCOM facts; no independent verification of "taking out
 more oil now than when the war started" was sought or found.
+
+## 2026-12-30 (113th cycle) entries
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| JMIC Sunday advisory, 27 December 2026 (reported 28-29 Dec) | JMIC advisory: "US forces facilitated 105 vessel transits through the Strait of Hormuz between December 24 and 26" (~35/day); threat level kept at SEVERE, further attacks "highly likely"; 251 cumulative regional maritime-security incidents since 1 March 2026 (6 new in the preceding 79 hours). | [Gulf News/AP](https://gulfnews.com/world/mena/us-facilitated-105-vessel-transits-through-hormuz-between-december-24-and-26-report-1.500797725) (upd. 28 Dec) and [Gulf News/AP](https://gulfnews.com/world/mena/251-maritime-incidents-jmic-warns-of-more-attacks-on-tankers-in-strait-of-hormuz-1.500797724) (upd. 28 Dec); [gCaptain](https://gcaptain.com/deadly-christmas-attacks-on-shipping-push-gulf-maritime-crisis-past-250-incidents/) (28 Dec, Mike Schuler), read directly | Medium-high (official body advisory, read via two independently-written outlet accounts of the same document) | Two independent named outlets (Gulf News/AP and gCaptain) both report the same 105-transit/35-per-day figure and the same 251-incident cumulative tally from the same JMIC advisory | No — a vessel-count/incident reading, not a flow-in-barrels figure. Directionally: ~35/day is roughly flat to marginally higher than the 32-38/day range reported for US-facilitated crossings in late November (already on record), consistent with but not confirming the model's "rising" GPCI phase. Full reasoning `methodology.md` section 128.4 |
+| JMIC Sunday advisory, 27 December 2026 (reported 28 Dec) | "16 vessels have been struck in the Strait of Hormuz since December 1," per the same JMIC advisory. | [Gulf News/AP](https://gulfnews.com/world/mena/251-maritime-incidents-jmic-warns-of-more-attacks-on-tankers-in-strait-of-hormuz-1.500797724) (upd. 28 Dec) | Medium (named outlet citing an official advisory) | Single-sourced — gCaptain's independent account of the same advisory gives no matching cumulative figure for this period | No — incident tally, not a flow-quantifying figure; logged as the latest point in the running JMIC-tally series already tracked |
+| As of 26 December 2026 (reported 28 Dec) | IMO's own separate tally: "184 confirmed maritime incidents and 32 seafarer fatalities" since the Middle East crisis began. | [gCaptain](https://gcaptain.com/deadly-christmas-attacks-on-shipping-push-gulf-maritime-crisis-past-250-incidents/) (28 Dec), citing IMO | Medium (named outlet citing a named international body) | Single-sourced this cycle (not cross-checked against IMO's own site this cycle) | No — incident/fatality tally, not a flow-quantifying figure |
+
+Full reasoning: `methodology.md` section 128. The horizon-crossing
+extrapolation logic (`scripts/refresh_estimate.py`) was read directly this
+cycle and found sound, including matching its one prior live firing
+(2026-10-13/14, under the 2Q26 anchor) — not yet triggered under the 3Q26
+anchor, expected around `for_date` 2027-01-01 (128.1). EIA re-confirmed
+unchanged after resolving a near-miss confusion with STEO's own, separate
+December release-date line (128.2). OPEC still unreadable, 65th
+consecutive cycle, now returning HTTP 402 across three URLs on two domains
+instead of the prior 403 — a different failure code for what reads as the
+same domain-wide block (128.3). UKMTO/MARAD still yield no primary
+document (13th consecutive cycle), but JMIC's 27 December advisory is a
+confirmed, two-outlet-sourced new data point (128.4). IMF PortWatch
+resumed with 7 new days through 2026-12-27, ending last cycle's rate-limit
+failure; -34.6% week-on-week in its own terms, continuing its established
+pattern of diverging from other transit-count readings (128.5). No new
+licence-cleared numeric anchor found (128.6). Recommendation: no
+model/methodology change (type (c)).
+
+## 2026-12-30 — Newsroom contribution (20th dispatch, 113th cycle)
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| Incident 28 December 2026 (reported 29-30 Dec) | A drone attack struck the Antigua and Barbuda-flagged bulk carrier *Ocean Freedom* (17 Indian crew); one seafarer, Tudar Bellarmine Fernando, died of injuries, 16 crew safe; ship diverted to Khor Fakkan, UAE. No attacker named — Reuters stated "India did not say who may have fired the drone." | [The Tribune](https://www.tribuneindia.com/news/india/tn-sailor-killed-as-ship-attacked-off-uae-coast/) (own reporting, upd. 30 Dec, 01:10 IST); [Kuwait Times/AFP](https://kuwaittimes.com/article/56374/world/indian-sailor-killed-in-drone-attack-on-ship-in-strait-of-hormuz/) (29 Dec, 12:28pm); [gCaptain/Reuters](https://gcaptain.com/drone-attack-kills-indian-seafarer-in-strait-of-hormuz/) (29 Dec) | Medium-high (official Indian-government statement — Shipping Minister Sonowal and MEA — read via three independently-written accounts, two of them named wire services) | Three independent outlets agree on vessel name, casualty, crew count and diversion port | No — a seafarer-casualty/incident fact, not a flow-quantifying figure; no UKMTO advisory number cited by any of the three sources |
+| 29 December 2026 | South Korea's National Assembly voted 215-14 (5 abstentions, 234 present) to extend the Cheonghae naval unit's deployment and widen its operating area to waters south of Oman, nearer the Strait of Hormuz (maritime patrol aircraft and mine-countermeasure equipment added; personnel capped at 395; mandate to 31 Dec 2027; ~40.5bn won 2027 cost). Iran's Foreign Ministry spokesman Esmaeil Baqaei called it a violation of international law and said Seoul "will be held responsible for the consequences." | [Kuwait Times/Reuters](https://kuwaittimes.com/article/56405/top-stories/s-korean-parliament-approves-expanded-mission-near-hormuz/) (29 Dec, 9:59pm); [Shafaq News/Reuters](https://shafaq.com/en/World/South-Korea-expands-naval-operations-closer-to-Strait-of-Hormuz) (29 Dec, 10:44 UTC); [Press TV](https://www.presstv.co.uk/Detail/2026/12/29/784407/iran-condemns-south-koreas-expanded-naval-mission-near-hormuz-as-complicity-in-us-aggression) (29 Dec, 21:29 GMT) | Medium-high (official parliamentary vote and official Iranian government statement, each read via at least one direct/near-primary account; Kuwait Times and Shafaq independently agree on vote detail) | Two independent wire-sourced accounts agree on the vote; Iran's response read directly at its own article URL | No — a coalition/escort-capacity and diplomatic-reaction signal, not a flow-quantifying figure. Logged for awareness given its relevance to future escort/mine-countermeasure capacity near the Strait, not as an input to the current estimate |
+
+Used as the basis for two posts drafted this cycle, written to
+`company-memory/pending-copy/` for CEO rubric review (not merged):
+`2026-12-30-ocean-freedom-drone-attack-indian-sailor-killed.html` and
+`2026-12-30-south-korea-expands-hormuz-mission-iran-condemns.html`.
+
+**Not escalated:** a `WebSearch` summary today surfaced an apparent "MT
+Glasgow" LNG-tanker-strike claim (2 Dec) that matches a detail already
+identified and corrected as a fabrication in the 2026-12-18 newsroom-log
+entry; not used, logged in `source-registry.md`'s 2026-12-30 entry as a
+standing tooling caution rather than escalated as a fact.

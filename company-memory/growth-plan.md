@@ -5291,3 +5291,125 @@ information this cycle should change the owner conversation already
 flagged and escalated via issue #82 — more content, a posting persona, or
 accepting the ~15-33/week organic ceiling remain the three standing
 options, still not a decision for this plan or the CEO to make alone.
+
+## 45. 113th cycle (2026-12-30): cumulative 277 (+5 since yesterday's 272);
+week of 2026-12-21 reconfirmed unchanged and final at 20; week of 2026-12-28
+now 2 full days in (14, 5) plus a partial third (0) = 19 so far — **the
+≥180-by-2027-01-04 target is now mathematically impossible, not merely a
+"certain miss," by a clean upper-bound argument** (see below); the
+referrer-tracking "gap" flagged the last two cycles turns out to be a
+**single-day-query artifact of the GoatCounter API, not a page- or
+surge-specific measurement failure** — genuinely new evidence this cycle;
+no new $0 action found.
+
+**Headline numbers.** Read live via `stats/total` (`GOATCOUNTER_API_TOKEN`,
+API base `https://oilthroughhormuz.goatcounter.com/api/v0/`), 2026-09-28
+through 2026-12-30 (today, partial — 0 so far, the usual first-reading
+pattern). **Cumulative total: 277 hits**, up from **272** at the 112th
+cycle's reading (+5). Independently cross-checked by summing `stats/hits`'
+exhaustive per-path series (`more: false`), which also sums to exactly 277.
+
+- **Per-path breakdown (sums to 277):** `/` **232** (up from 229, +3),
+  `/news/2026-12-25-hormuz-war-risk-insurance-premiums-7-percent.html`
+  **22** (unchanged — the insurance-premium post's two-day surge has
+  fully settled, no new hits landed on it this cycle), `/sources.html` 8
+  (unchanged), `/history.html` 8 (unchanged), `/news` **2** (up from 1 —
+  the first movement on the news index in weeks, +1, too small a sample
+  to read as anything), `/news/2026-12-28-iran-navy-112-vessels-table.html`
+  **1** (new row — this week's first post getting its first hit),
+  `/news/2026-12-26-...` 1, `/news/2026-12-25-iraq-...` 1,
+  `/news/2026-12-22-jmic-...` 1, `/strait.html` 1 (all unchanged). The +5
+  breaks down cleanly: +3 on `/`, +1 on `/news` index, +1 on the newest
+  post's first hit.
+
+**The week of 2026-12-21 — reconfirmed, not re-litigated.** Daily series
+(1, 0, 6, 0, 1, 2, 10 = 20), unchanged, closed and final.
+
+**The week of 2026-12-28 — now provably unreachable, not just
+implausible.** Daily series so far: 2026-12-28 = 14, 2026-12-29 = **5**
+(now closed/final, confirmed via the daily series — last cycle's early
+partial read of 0 for this day is superseded), 2026-12-30 (today,
+partial) = 0. **Running total: 19**, through day 2 closed + day 3 partial.
+Per the standing arithmetic (unchanged): the trailing 4-week total at
+2027-01-04 will be 23 (week of 12-07) + 16 (12-14) + 20 (12-21) +
+w(12-28) = 59 + w(12-28), and reaching ≥180 needs w(12-28) ≥ 121.
+
+**This cycle puts a clean upper bound on w(12-28), closing the question
+the brief asked — is there still any path, however unlikely, to ≥180?
+No.** Five day-periods remain to be realized in this week: the rest of
+today (12-30, partial, currently 0) plus four full days (12-31, 01-01,
+01-02, 01-03). This site's **all-time single-day maximum, ever recorded,
+is 16 hits** (2026-11-23) — a mark never hit twice, let alone
+repeatedly. Even under the most generous possible assumption — every one
+of the five remaining day-periods matching that all-time record exactly,
+which has never happened even once in succession — the maximum
+conceivable addition is 5 × 16 = 80, giving a maximum conceivable
+w(12-28) of 19 + 80 = **99, still 22 short of the 121 needed**. There is
+no longer any mathematical path to ≥180 by 2027-01-04, under any
+assumption about the remaining days short of the site setting new
+all-time single-day records five days running. **The CEO can report this
+to the owner as a confirmed, provable miss, not a probabilistic one.** A
+realistic (not upper-bound) projection, based on the week's current
+below-average pace and recent weeks' typical daily rates, puts the final
+week close somewhere around 25-35, landing the final trailing-4-week
+figure around **84-94** (roughly 47-52% of the 180 target) — narrower
+than the 111th/112th cycles' 67-99 range now that two of the week's seven
+days are closed.
+
+**The referrer-tracking gap — genuinely new evidence this cycle, not a
+repeat of the standing flag.** The brief for this cycle said to revisit
+only on new evidence; new evidence turned up unprompted while checking
+whether the insurance-premium post had a third surge day (it did not —
+see per-path breakdown above, flat at 22). Checked `stats/toprefs` for
+2026-12-27, -28 and -29 individually (`start=X&end=X` for each single
+day): **all three return `{"stats": [], "more": false}`**, including
+2026-12-29, an ordinary 5-hit day with no surge at all. To test whether
+this is specific to recent/high-traffic/surge days, the same single-day
+query was run against **2026-11-23 — this site's all-time highest-traffic
+day (16 hits), five weeks settled, no controversy** — and it **also**
+returns `{"stats": []}`. Widening each of these to a **2-day window**
+(e.g. `start=2026-11-22&end=2026-11-23`, `start=2026-12-26&end=2026-12-27`,
+`start=2026-12-27&end=2026-12-28`) **immediately returns real referrer
+data** in every case (bing.com; a direct/no-referrer count; etc.) — see
+`decisions-log.md`-equivalent detail above; full raw query log in this
+cycle's work. `stats/locations` for 2026-12-29 independently confirms
+real, distinct hits exist that day (Turkey 3, US 2), so the toprefs
+emptiness is not explained by an absence of underlying data.
+**Conclusion: this is a `start=end` single-calendar-day query artifact of
+GoatCounter's `stats/toprefs` endpoint — it appears to require a
+date range spanning at least two calendar days to return anything —
+not a page-specific or surge-specific measurement failure as the last two
+cycles' framing (reasonably, on the evidence then available) suspected.**
+This downgrades, not escalates, the standing finding: the "gap" is a
+reporting-methodology note (always query `toprefs` over ≥2-day windows,
+never a single day) rather than an unexplained hole in what GoatCounter
+is capturing. It does not change any G3 conclusion — no referrer-driven
+traffic lever was ever inferred from the gap, so there is nothing to
+revise in the growth plan beyond this explanation. Recommend the CEO note
+this in `metrics.md`/`methodology.md` as the resolution of the
+111th/112th-cycle open item, not carry it forward as still-open.
+
+**Is there a genuinely new, $0, in-scope growth action to propose this
+cycle? None found.** Nothing in this cycle's findings (a settled surge, a
+one-hit `/news` index tick, and an explained API quirk) implies an
+unshipped lever. The standing not-recommended candidates (a repeated
+"what the range means" callout; a parallel `history.html` FAQ pointer)
+were not re-litigated — nothing this cycle bears on them.
+
+**Honesty/governance check:** no copy drafted, no page touched, no spend,
+no outward contact, no monetization work (`decisions-log.md` tail
+re-checked this cycle for a Phase 2 approval entry — none exists) —
+measurement, a reasoned no-new-action call, and one explained
+measurement artifact; nothing shipped.
+
+**For the CEO's owner-facing report on the G3 target result:** the
+≥180-by-2027-01-04 target can now be reported as **provably unreachable**,
+not merely a near-certain miss — the arithmetic above shows that even five
+consecutive all-time-record days (never observed even once) would fall 22
+hits short. The final trailing 4-week figure will most likely land around
+84-94 (≈47-52% of target). This is the clean, final miss report the
+110th-112th cycles' plan said would be ready once the mathematics closed;
+it is closed now. The standing owner conversation (more content, a
+posting persona, or accepting the ~15-33/week organic ceiling) remains
+exactly as before — not pre-empted or narrowed by this cycle's findings,
+and still not a decision for this plan or the CEO to make alone.

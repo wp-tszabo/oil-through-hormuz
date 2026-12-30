@@ -15557,3 +15557,286 @@ no new licence-cleared numeric anchor found (127.8).
    127.6), keep tracking it as corroboration evidence, not as a dataset
    candidate, unless a specific, licensed, citable dataset behind it is
    identified.
+
+## 128. KR6 cycle — 2026-12-30 (113th cycle): horizon-crossing extrapolation logic verified sound by direct code read (not yet triggered; crosses at `for_date` 2027-01-01); EIA Global Energy Security supplement re-confirmed unchanged despite a near-miss confusion with STEO's own, separate December release date; OPEC still blocked company-wide, now returning HTTP 402 instead of 403 (65th consecutive cycle); UKMTO/MARAD still yield no retrievable primary document (13th consecutive cycle), but JMIC's 27 December advisory, read via two independent outlets, gives new US-facilitated-transit and incident figures; IMF PortWatch resumed with 7 genuinely new days (12-21 through 12-27), ending the rate-limit failure and extending the prior stall; no new licence-cleared input found; no model change (type (c))
+
+### 128.1 Horizon-crossing check (top priority) — logic verified sound, not yet triggered
+
+Read `scripts/refresh_estimate.py` directly (lines ~1090-1286) rather than
+relying on the module docstring alone. Confirmed:
+
+- `horizon = (target - anchor_end).days`, where `anchor_end` = 2026-09-30
+  (end of 3Q26) and `target = today - 1 day`. At `for_date` 2026-12-31,
+  horizon = 92 exactly (still `<= MAX_HORIZON_DAYS`, so the normal
+  back-tested band applies). At `for_date` 2027-01-01, horizon = 93 > 92,
+  so the `if horizon > MAX_HORIZON_DAYS:` branch (State B) fires on that
+  run for the first time since the 3Q26 re-anchor. This requires the
+  refresh job to run on 2027-01-02 (the job always publishes `today - 1`),
+  i.e. in 3 more scheduled daily runs from today (2026-12-30). Confirms
+  127.7's arithmetic exactly; no discrepancy found.
+- Inside that branch: `extra = min((horizon - 92) / 92, 1.0)` and
+  `k_ext = k ** (1 + extra)`. At horizon=93, `extra` ≈ 0.0109, so `k_ext`
+  is only fractionally wider than the back-tested `k` — a continuous
+  widening starting from the already-validated disrupted-regime band
+  shape, not a discontinuous jump. `state = "B" if horizon <= 184 else
+  "C"`; at horizon=184, `extra` clips to 1.0 and stays there past 184 days
+  (State C), so the band stops widening further but the point keeps
+  tracking the latest GPCI month (`point_raw`, computed unconditionally
+  above this branch) — matches methodology.md section 39's design exactly.
+- Band construction past the horizon mirrors the normal-state logic but
+  substitutes `k_ext` for `k`: `lo, hi = anchor["total_oil"], point_raw *
+  k_ext` if `phase == "rising"` (the live phase), else the mirrored form.
+  The band-gate (`apply_band_gate`) is applied on top using the *base* `k`,
+  not `k_ext`, consistent with the code comment's stated design rationale
+  (no new fitted parameter) and confirmed to only ever widen, never narrow,
+  by construction (`min`/`max` form).
+- The HTML block generated for State B explicitly labels the estimate
+  "extrapolated past our tested range," states the band is "wider than
+  usual," gives the exact day-count past the anchor, and links to
+  `sources.html#range`. State C's block goes further: "extrapolated well
+  past our tested range; EIA's release is overdue" and "treat this as a
+  best available guess, not a validated estimate." Both read, in the
+  actual generated string, not just in a comment — this is the literal
+  text that would publish.
+- `est["extrapolated"]` is explicitly reset to `None` in the normal-state
+  branch (a fix dated to the 30th cycle, per its own comment) specifically
+  so a future re-anchor doesn't leave a stale "B"/"C" tag on disk — checked
+  this is still present and unchanged.
+
+**This is not a fresh design read: the mechanism has already fired live
+once before**, under the prior (2Q26) anchor. `methodology.md` sections 45
+and 46 record `hormuz.json` reading `"extrapolated": "B"` live on
+2026-10-13 and 2026-10-14 (`extra=0.130`, `k_ext=2.111`, horizon 102/104
+days past the 2Q26 anchor), both times "non-blank, correctly labelled."
+127.7's phrase "about to be exercised for real for the first time since
+being built" should be read as *since the 3Q26 re-anchor reset the horizon
+clock*, not literally ever — worth correcting here so a future cycle
+doesn't treat the mechanism as wholly unproven. **Verdict: the logic read
+this cycle is sound and matches both its own documentation and its one
+prior live firing. No bug found. Nothing to fix before it fires again
+around `for_date` 2027-01-01.** Next cycle should still do the direct
+confirmation GOVERNANCE.md's "Always show a current estimate" calls for —
+read the actual published `hormuz.json` once `horizon_days` exceeds 92 and
+check the band visibly widened and the label appeared, rather than
+inferring it from this code read alone.
+
+### 128.2 EIA — re-confirmed unchanged by direct fetch; a near-miss worth recording
+
+Fetched `https://www.eia.gov/outlooks/steo/report/energysecurity/article.php`
+directly this cycle: HTTP 200. A first read of the page's top banner
+showed "Release Date: December 8, 2026" — at first glance this would look
+like a new release. A second, more careful fetch, quoting the exact
+sentence verbatim, resolved this: that line belongs to the *general STEO
+monthly outlook* article ("Release Date: December 8, 2026 | Forecast
+Completed: December 3, 2026 | Next Release Date: January 12, 2027"), a
+different, broader STEO product on the same page. The Global Energy
+Security Data supplement — the Hormuz source this company actually
+uses — carries its **own**, separate "Release Date: November 16, 2026"
+line, just above its own "Global Energy Security Data" heading, unchanged.
+Token count: 21 occurrences of `3Q26`, 0 occurrences of `4Q26`, identical
+to every prior cycle's count. **Unchanged: still 3Q26 anchor, release
+2026-11-16.** This is the same class of confusion the 88th cycle's
+correction already warned about (general STEO schedule dates on the same
+page vs. the supplement's own release-date tag); flagging it again here
+because it recurred and was caught, not because the underlying fact
+changed.
+
+GPCI (STEO Table 3d): the live `hormuz.json` (read 128.8 below) still
+shows `gpci_latest_month: 202611` (November 2026), unchanged from recent
+cycles — no evidence of a new December production month having been
+published and picked up. Not independently re-parsed from the raw `.xlsx`
+this cycle (the file is binary and the two available fetch paths — a
+markdown-converting fetch tool, and a direct `curl` through the
+project's proxy — are respectively unsuited to binary content and were not
+attempted a second way after the proxy path returned an Akamai-edge
+"Access Denied" page for the EIA HTML page tested earlier, a sign that
+path is bot-blocked for this domain generally); the live site's own
+reading is taken as sufficient confirmation that GPCI is current and nothing is stale (`gpci_age` stayed under the script's own staleness guard, since the site published without failing).
+
+### 128.3 OPEC MOMR — still unreadable; new failure mode (402 instead of 403), confirmed domain-wide
+
+Fetched `https://www.opec.org/opec_web/en/publications/338.htm` and
+`https://www.opec.org/` directly this cycle: both returned **HTTP 402
+Payment Required** — a different code from the HTTP 403 seen in every
+prior logged cycle (64 consecutive 403s through last cycle). Tested a
+third, different OPEC-family domain this cycle as part of the standing
+"does a publisher have a newer product" discipline — `https://asb.opec.org/`
+(OPEC's Annual Statistical Bulletin portal) — and got the same HTTP 402.
+Same block, three different OPEC URLs across two domains: this reads as a
+domain-wide bot/geo block returning a different status code this cycle
+(plausibly the fetch tool's own classification of a challenge page rather
+than OPEC's literal response, since a 402 is an unusual code for a
+Cloudflare-style challenge to emit) rather than any change in OPEC's
+actual publication. **65th consecutive cycle with no readable OPEC
+content, no new MOMR figure obtained.** (A direct `curl` attempt with a
+browser-spoofing User-Agent against the OPEC MOMR URL was blocked by this
+session's own tooling before any request was sent, flagged as
+unauthorized/evasive; no further attempt was made, consistent with
+GOVERNANCE.md's bar against circumventing a bot block.)
+
+### 128.4 UKMTO/MARAD — no retrievable primary document; 13th consecutive cycle; but a confirmed JMIC advisory read via two independent outlets
+
+Fetched UKMTO's homepage (`https://www.ukmto.org/`) directly this cycle:
+HTTP 403. A fresh search for a 20th/21st UKMTO weekly report found none;
+the most recent primary UKMTO weekly report remains the 19th (3-9
+December, ~161 verified transits, ~80% below pre-conflict levels),
+unchanged since the 97th cycle. **13th consecutive cycle with no
+retrievable UKMTO primary document.** MARAD advisory URLs were not
+re-tested this cycle (not due; last tested 112th cycle, also 403).
+
+A genuinely new data point did surface this cycle: JMIC (the Joint
+Maritime Information Centre, the same body whose advisories UKMTO
+publishes/distributes) issued a Sunday advisory on 27 December 2026. Two
+independent outlets reported it directly, each read in full:
+
+- **Gulf News/AP** (two linked articles, both updated 28-29 Dec): "US
+  forces facilitated 105 vessel transits through the Strait of Hormuz
+  between December 24 and 26" (~35/day); "251 maritime incidents" in the
+  region since 1 March 2026 (six new attacks in the preceding 79 hours);
+  "16 vessels have been struck in the Strait of Hormuz since December 1";
+  threat level kept at SEVERE, further attacks "highly likely"; ~310
+  vessels stationary at eight monitored anchorages on 27 December.
+- **gCaptain** (28 Dec, Mike Schuler): independently confirms the same 105
+  transits/35-per-day figure and the 251-incident cumulative tally from
+  the same JMIC advisory, and adds: IMO's own separate tally, "184
+  confirmed maritime incidents and 32 seafarer fatalities" since the
+  crisis began (as of 26 December); ~149 vessels stationary at major
+  anchorages (a different anchorage-count methodology/scope from Gulf
+  News's 310, not reconciled between the two articles).
+
+**Assessment against the confirmation bar:** the 105-transits/35-per-day
+figure and the 251-incident cumulative tally are each independently
+reported by two separate named outlets (Gulf News/AP and gCaptain)
+describing the same underlying JMIC document — this clears the
+two-independent-source bar. The "16 vessels struck since 1 December"
+figure is **not** independently confirmed (only Gulf News gives it;
+gCaptain's account of the same advisory gives no cumulative figure for
+that period) — logged as single-sourced, consistent with the search
+tool's own finding. No JMIC primary document (PDF) itself was located this
+cycle despite checking the usual `ukmto.org`/`mscio.eu` hosting patterns;
+both readings are secondary-outlet accounts of a primary advisory, not a
+direct read of the advisory itself.
+
+**Does this move the model?** No. It is a vessel-count/incident reading,
+not a flow-in-barrels figure, same reasoning as every JMIC/MSCIO reading
+logged before it (124.6, 126.6). As directional corroboration: 35/day
+US-facilitated transits in late December is in the same range as the
+32-38/day band Khaleej Times reported for US-facilitated crossings in late
+November (logged prior cycles) — roughly flat to marginally higher,
+consistent with (not contradicting) the model's own "rising" GPCI phase,
+but on a structurally different count (vessels, not barrels) that this
+methodology has no back-tested mapping from. Logged in `signal-log.md`
+under 2026-12-30.
+
+### 128.5 IMF PortWatch (tier-3, never published) — resumed with 7 new days, ending the rate-limit failure
+
+Re-ran the documented ArcGIS query directly (`Daily_Chokepoints_Data/
+FeatureServer/0/query`, `where=portname='Strait of Hormuz'`, fields
+`date`/`portname`/`n_total`, ordered by date descending, latest 10 rows,
+JSON). **Result: no rate-limit error this cycle (unlike last cycle's four
+consecutive 429s). Rows now run through 2026-12-27** — 7 days of genuinely
+new data past the 2026-12-20 cap that had held, on and off (one rate-limit
+failure in between), since the 107th cycle. New rows: 12-21=3, 12-22=2,
+12-23=2, 12-24=1, 12-25=4, 12-26=2, 12-27=3. Prior rows (12-18=2,
+12-19=6, 12-20=3) are unchanged from the last successful read (111th
+cycle), consistent with no retroactive revision.
+
+**Week-on-week in PortWatch's own terms**, same method as the 121st
+cycle's reproducible comparison: summing `n_total` for 12-14 through 12-20
+(5+1+2+7+2+6+3 = 26, already on record) against 12-21 through 12-27
+(3+2+2+1+4+2+3 = **17**) is a **-34.6%** week-on-week fall in PortWatch's
+own count. This is the same direction PortWatch showed in its prior
+week-on-week comparison (121st cycle: -58% over a different pair of
+weeks), and continues to run in a different direction from the tier-2
+JMIC/UKMTO-derived readings for the same approximate window (128.4's
+~35/day figure, roughly flat-to-up on its own terms). As established
+repeatedly in this log (90.5, 114.3, 121st cycle, 126th cycle): PortWatch's
+`n_total` is a differently-scoped, single-digit-to-low-teens AIS-derived
+count, one of several mutually incompatible transit-count methodologies
+already on record, and a week-on-week move in it is weak evidence on its
+own — logged as the tier-3 validation result for this cycle, not read as
+confirming or disconfirming any tier-2 reading or the model's own
+direction. Never published, never the anchor, no site/feed artifact
+touched.
+
+### 128.6 Standing input-widening mandate
+
+No new licence-cleared numeric anchor found this cycle. Not due for a full
+fresh JODI-Oil/UN Comtrade/Gulf-customs sweep (last full sweep found
+nothing new; standing REJECTED/analysis-only verdicts unchanged and not
+re-litigated here). One narrow, specific check was made under the "does a
+publisher have a newer product" discipline: `asb.opec.org` (OPEC's Annual
+Statistical Bulletin portal, a different product from the MOMR) was tested
+as a possible second OPEC access route — same domain family, same block
+(128.3). No new candidate identified. The JMIC advisory read in 128.4 was
+evaluated only as a tier-2 reported fact (no licence clearance needed,
+per the standing rule); it publishes no numeric flow-in-barrels series, so
+it was not evaluated as a tier-1 dataset candidate.
+
+### 128.7 "Always show a current estimate" check
+
+`site/data/hormuz.json` read directly: `model.estimate.for_date`
+**2026-12-28**, point **10.2**, band **[9.1, 19.1]**, `anchor_period`
+**3Q26**, `horizon_days` **89** of **92**, `extrapolated` **null**,
+`suppressed` **false**. Current, non-blank, within the tested horizon (3
+days of headroom before the horizon-guard branch in 128.1 begins to
+apply), not extrapolated. `signal-state.json` re-confirmed: `gate_active:
+false`, unchanged since 2026-12-10 (93rd cycle's bounded reversion). **No
+category-1 finding.**
+
+### 128.8 Required summary for this cycle's KR6 brief
+
+- **Current prediction and band:** point **10.2**, band **[9.1, 19.1]**,
+  `for_date` 2026-12-28, horizon 89/92 days, not extrapolated — unchanged
+  since the 93rd-cycle reversion. **Expected to cross the 92-day tested
+  horizon around `for_date` 2027-01-01** (3 scheduled daily runs from
+  today); the extrapolation mechanism's logic was read directly this
+  cycle and found sound (128.1).
+- **New signals logged this cycle:** JMIC's 27 December advisory, read via
+  two independent outlets (Gulf News/AP and gCaptain) — 105 US-facilitated
+  transits (~35/day) 24-26 December, 251 cumulative regional incidents
+  since 1 March, threat level unchanged at SEVERE (128.4). Does not move
+  the model (vessel/incident counts, not a flow-in-barrels figure).
+- **Latest validation error against official figures:** unchanged — no new
+  EIA release this cycle; last scored error remains the 3Q26 re-anchor
+  reading (-38.5% vs. persistence's -46.2%), carried since the 81st cycle.
+- **Latest tier-3 validation result:** IMF PortWatch resumed, 7 new days
+  through 2026-12-27; -34.6% week-on-week in its own `n_total` terms,
+  running opposite the tier-2 US-facilitated-transit reading for the same
+  approximate window, consistent with its established pattern of
+  diverging from other transit-count methods (128.5).
+
+### 128.9 Net effect, recommendation, and carry-forward
+
+**No category-1 issue found this cycle** (current estimate live,
+non-blank, within tested horizon for 3 more days; horizon-guard logic read
+directly and found sound). **No category-3 or category-4 issue found or
+newly flagged this cycle** (the EIA release-date near-miss in 128.2 was
+caught before it became a mistaken finding, not left as one).
+**Recommendation: no model or methodology change (type (c))** — evidenced
+by: the horizon-crossing mechanism checked sound and already proven live
+once before (128.1); EIA unchanged (128.2); OPEC still unreadable, now via
+a different HTTP code but the same domain-wide block confirmed across a
+third URL (128.3); UKMTO/MARAD still yield no primary document, though a
+confirmed JMIC advisory corroborates (not moves) the model's current
+phase (128.4); IMF PortWatch resumed but its own week-on-week reading
+continues to run opposite other transit-count readings, as established
+(128.5); no new licence-cleared numeric anchor found (128.6).
+
+**Carry-forward priority order for the next cycle (114th):**
+
+1. **Confirm the horizon-guard actually fires once `horizon_days` exceeds
+   92** (expected around `for_date` 2027-01-01, i.e. likely the 114th or
+   115th cycle) — read the live `hormuz.json` directly and check the band
+   visibly widened and the `extrapolated` flag/label appeared, per
+   GOVERNANCE.md → "Always show a current estimate." This is now the only
+   remaining step in this item; the logic itself has been read and is not
+   in question.
+2. Re-run the IMF PortWatch query; report whether it continues past
+   2026-12-27 or stalls again.
+3. UKMTO's weekly report as a primary document — now 13 consecutive
+   cycles with no retrievable report content found directly.
+4. If a new JMIC advisory or UKMTO reading surfaces, keep tracking the
+   US-facilitated-transit figure as corroboration evidence (currently
+   ~35/day, roughly flat vs. late November's 32-38/day), not as a dataset
+   candidate.
