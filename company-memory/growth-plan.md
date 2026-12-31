@@ -5413,3 +5413,129 @@ it is closed now. The standing owner conversation (more content, a
 posting persona, or accepting the ~15-33/week organic ceiling) remains
 exactly as before — not pre-empted or narrowed by this cycle's findings,
 and still not a decision for this plan or the CEO to make alone.
+
+## 46. 114th cycle (2026-12-31): cumulative 283 (+6 since yesterday's 277);
+week of 2026-12-21 unchanged, closed and final at 20; week of 2026-12-28
+now 25 through 3 closed days + 1 partial (14, 5, 6, 0) — the
+≥180-by-2027-01-04 target stays **provably unreachable** (even wider
+margin than the 113th cycle's bound, since two more real days closed
+below the all-time-record pace); evaluation not yet formally closed (3
+days remain: today's remainder, 01-01, 01-02, 01-03 before 2027-01-04),
+but the arithmetic result is already locked in; no owner reply yet on
+issue #82; no new $0 action found.
+
+**Headline numbers.** Read live via `stats/total` and `stats/hits`
+(`GOATCOUNTER_API_TOKEN`, API base
+`https://oilthroughhormuz.goatcounter.com/api/v0/`), 2026-09-28 through
+2026-12-31 (today, partial — 0 so far, the usual first-reading pattern
+for a day still in progress). **Cumulative total: 283 hits**, up from
+**277** at the 113th cycle's reading (+6). Independently cross-checked
+two ways: `sum(daily)` over the full `stats/total` series = 283 (matches
+`total` exactly, `total_utc` 286); and summing `stats/hits`' exhaustive
+per-path series (`more: false`) also sums to exactly 283.
+
+- **Per-path breakdown (sums to 283):** `/` **234** (up from 232, +2),
+  `/news/2026-12-25-hormuz-war-risk-insurance-premiums-7-percent.html`
+  **26** (up from 22, **+4** — a third surge day on this post, which
+  the 113th cycle had read as "fully settled" at 22; that read is
+  superseded, not wrong at the time — see below), `/sources.html` 8
+  (unchanged), `/history.html` 8 (unchanged), `/news` 2 (unchanged),
+  four individual news posts at 1 hit each (unchanged), `/strait.html` 1
+  (unchanged). The +6 breaks down cleanly: +2 on `/`, +4 on the
+  insurance-premium post.
+
+- **The insurance-premium post's third surge, examined rather than
+  assumed.** Per `stats/hits`' day-by-day breakdown for that one path:
+  2026-12-28 = 12, 2026-12-29 = 0, 2026-12-30 = 4, 2026-12-31 (partial)
+  = 0 — so the +4 landed on **2026-12-30**, not today. This is now the
+  post's fourth distinct day with traffic (26, 27, 28, 30 Dec) out of a
+  36-day-old post, still by a wide margin this site's single
+  most-read piece of content (26 of 283 all-time hits, ~9%). Not
+  investigated further this cycle (no referrer/fingerprint pull) since
+  it changes no G3 conclusion — it is already-published content getting
+  read again, not a repeatable lever.
+
+**The week of 2026-12-21 — reconfirmed, not re-litigated.** Daily series
+(1, 0, 6, 0, 1, 2, 10 = 20), unchanged, closed and final, independently
+re-derived from the fresh `stats/total` pull for that date range (sums
+to 20, `total_utc` 21 — the UTC/local day-boundary difference this plan
+has seen before, not a discrepancy in the underlying count).
+
+**The week of 2026-12-28 — the evaluation-closing week, now 4/7 days
+in.** Daily series so far, read directly via a `stats/total` pull scoped
+to 2026-12-21–2026-12-31: 2026-12-28 = 14, 2026-12-29 = **5** (confirmed
+closed, matching the 113th cycle's reading), 2026-12-30 = **6** (now
+closed — supersedes the 113th cycle's same-day partial read of 0, the
+usual first-reading-of-a-new-day pattern), 2026-12-31 (today, partial)
+= 0. **Running total: 25**, through 3 closed days + 1 partial.
+
+**Days remaining before the 2027-01-04 evaluation date: the rest of
+today plus three full days (01-01, 01-02, 01-03).** The target math is
+unchanged from the 113th cycle: trailing 4-week total at 2027-01-04 =
+23 (week of 12-07) + 16 (12-14) + 20 (12-21) + w(12-28), and reaching
+≥180 needs w(12-28) ≥ 121. **The upper-bound argument tightens further
+this cycle, not just repeats:** only 4 day-periods remain (today's
+remainder + 3 full days), one fewer than the 113th cycle's 5, and this
+site's all-time single-day maximum is still 16 (2026-11-23, never
+matched or exceeded since, including by this week's own best day so
+far, 14). Even granting every one of the 4 remaining day-periods that
+never-repeated record exactly, the ceiling is **25 + 4×16 = 89 — 32
+short of the 121 needed**, a wider shortfall than the 113th cycle's
+22-short reading, because real days have continued closing below the
+record pace while the record itself hasn't moved. **There remains no
+mathematical path to ≥180 by 2027-01-04 under any assumption.** A
+realistic (not upper-bound) projection, based on this week's own pace
+so far (25 over 3.x days, in line with the 15-33/week historical range)
+and the remaining 3-4 day-periods, puts w(12-28) finishing somewhere
+around 30-40, landing the final trailing-4-week figure around **89-99**
+(≈49-55% of the 180 target) — consistent with, and narrowing, the 113th
+cycle's 84-94 estimate.
+
+**Evaluation status: not yet formally closed — three full days remain
+before 2027-01-04 — but the result is already locked in, as it has been
+since the 113th cycle's clean upper-bound argument.** The CEO/owner
+should treat the number as settled now rather than wait for the
+calendar date; nothing between now and 2027-01-04 can change the
+hit/miss verdict, only the exact final tally (most likely 89-99 against
+the 180 target).
+
+**`/sources.html` and `/news` index.** Both unchanged — 8 and 2 hits
+respectively (the `/news` index's +1 tick happened last cycle, not this
+one). No new signal.
+
+**Owner response check.** Re-read GitHub issue #82 (the CEO's 111th-cycle
+escalation of the three standing options — more content, a posting
+persona, or accepting the ~15-33/week organic ceiling) before this
+cycle's work: still **open, 1 comment, no owner reply**. No decision has
+been made; nothing in this cycle changes that status or proposes acting
+on options 2 or 3 without it.
+
+**Is there a genuinely new, $0, in-scope growth action to propose this
+cycle? None found.** The third insurance-premium surge day is the only
+new fact this cycle, and it is read-again traffic on already-published
+content, not a repeatable or shippable lever. The standing
+not-recommended candidates (a repeated "what the range means" callout;
+a parallel `history.html` FAQ pointer) were not re-litigated — nothing
+this cycle bears on them, consistent with the last several cycles'
+identical checks.
+
+**Honesty/governance check:** no copy drafted, no page touched, no
+spend, no outward contact, no monetization work (`decisions-log.md` tail
+re-checked this cycle — no owner-approved Phase 2 decision exists; issue
+#82 re-checked and confirmed still awaiting an owner reply) —
+measurement and a reasoned no-new-action call only, nothing shipped.
+
+**For the CEO's owner-facing report on the G3 target result:** the
+≥180-by-2027-01-04 target remains **provably unreachable**, with the
+margin widening (32 hits short of the ceiling now, vs. 22 last cycle) as
+two more real days closed at normal-range levels rather than
+record-breaking ones. The result is effectively final even though the
+evaluation window has not formally closed (3 days remain). Best current
+projection for the final trailing-4-week figure: **89-99** against the
+180 target (≈49-55%), i.e. a shortfall of roughly 45-51%. This is a MISS,
+not a partial — there is no scenario, including this plan's own
+most-generous upper bound, in which the target is met. The standing
+owner conversation (more content, a posting persona, or accepting the
+~15-33/week organic ceiling), escalated via issue #82 since the 111th
+cycle, is still open with no owner reply — it remains the next step, not
+a decision this plan or the CEO can make alone.

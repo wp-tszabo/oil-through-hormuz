@@ -15840,3 +15840,180 @@ continues to run opposite other transit-count readings, as established
    US-facilitated-transit figure as corroboration evidence (currently
    ~35/day, roughly flat vs. late November's 32-38/day), not as a dataset
    candidate.
+
+## 129. 114th cycle (2026-12-31) — KR6 brief
+
+### 129.1 Horizon-crossing check (top priority) — still not crossed, as expected
+
+Fetched `https://oilthroughhormuz.com/data/hormuz.json` directly (and
+cross-checked against the identical bytes in the repo's own
+`site/data/hormuz.json`, `retrieved_utc` 2026-12-30T12:45:52Z). Current
+state: `for_date` **2026-12-29**, point **10.2**, band **[9.1, 19.1]**,
+`anchor_period` **3Q26**, `horizon_days` **90** of `max_horizon_days`
+**92**, `extrapolated` **null**, `suppressed` **false**. This is exactly
+one day further than the 113th cycle's reading (`for_date` 2026-12-28,
+horizon 89/92) — a single daily refresh has run since last cycle, moving
+the clock forward by one day as expected, no more and no less. **Not yet
+crossed.** At the current one-day-per-day pace, `for_date` would reach
+2026-12-30 (horizon 91) tomorrow and 2026-12-31 (horizon 92) the day
+after; the horizon-guard code (read directly last cycle, section 128.1)
+widens the band only once `horizon_days` exceeds 92, so the first cycle
+that could plausibly observe `extrapolated` flip non-null is whichever
+cycle finds `for_date` at 2027-01-01 or later. **No change to the
+expected crossing date; still on track, still not fired.** This is the
+third consecutive cycle logging "not yet crossed" against the same
+~2-day estimate from the 112th cycle — the gap between for_date and the
+calendar date (one day) means each calendar day only advances
+`horizon_days` by one, so the countdown is accurate, not stuck.
+
+### 129.2 EIA — re-confirmed unchanged by direct fetch
+
+Fetched `https://www.eia.gov/outlooks/steo/report/energysecurity/article.php`
+directly. Release date **16 November 2026**, unchanged. Tables 2-10
+(chokepoints, including Hormuz Table 4) run **2Q25-3Q26**; no 4Q26 column
+anywhere on the page. The page's own header "Next Release Date: January
+12, 2027" is the **parent STEO's** schedule, not a committed date for this
+supplement specifically (same distinction flagged as a near-miss in
+128.2) — noted again here explicitly so it is not mistaken for a
+supplement release date in a future cycle. **No change.**
+
+### 129.3 OPEC MOMR — still unreadable; HTTP code reverted to 403
+
+Fetched `https://www.opec.org/opec_web/en/publications/338.htm` and
+`https://www.opec.org/` directly: both **HTTP 403** this cycle (the
+402 seen last cycle, 128.3, did not recur — reads as noise in whatever
+edge/challenge layer is blocking the domain, not a change in OPEC's
+underlying access policy). **66th consecutive cycle with no readable
+OPEC content.**
+
+### 129.4 UKMTO / Lloyd's List — both still blocked; MSCIO confirmed directly reachable (not blocked)
+
+`https://www.ukmto.org/` — **HTTP 403** (direct fetch and `curl` both
+tested). **14th consecutive cycle with no retrievable UKMTO primary
+document.** `https://www.lloydslist.com/` — **HTTP 403**, still paused,
+no resumption date.
+
+By contrast, `https://mscio.eu/` returned **HTTP 200** on a direct fetch
+this cycle, and its weekly-report document folder
+(`https://mscio.eu/folder/documents/WEEKLY%20THREAT%20ASSESSMENT%202026/`)
+is browsable directly and lists 49 dated files. The newest is still
+`MSCIO_WEEKLY_REPORT_18-25_DEC.pdf` (created 25 Dec 2026, 22:41 UTC) — the
+same report already read and logged last cycle (126.6); no newer one
+exists yet because the following week (25 Dec-1 Jan) has not closed.
+**Finding for the record, not a new signal:** MSCIO's site is a
+genuinely open, directly-browsable primary-document source for the
+Atalanta weekly threat assessment — unlike UKMTO (consistently 403) and
+unlike MARAD, this one publisher's primary documents are reliably
+fetchable without any bot-block workaround. Worth continuing to check
+here first for next week's report rather than only searching for
+secondary citations of it.
+
+### 129.5 IMF PortWatch (tier-3, never published) — no new rows since last cycle
+
+Re-ran the documented ArcGIS query directly (same endpoint/fields/order as
+every prior cycle). Result: **HTTP 200, but the 10 most recent rows are
+identical to last cycle's read** — still ending at **2026-12-27**
+(`n_total` 3), with 12-21 through 12-26 unchanged from the 128.5 reading.
+No new day's data has appeared in 4 calendar days (12-28 through
+12-31 have no row). This differs from last cycle's situation (which was
+a 429 rate-limit failure that then resolved); this cycle's query
+succeeded cleanly but simply found no newer rows, which reads as a
+reporting lag in the feed itself rather than a network/access failure.
+Logged as the tier-3 validation result for this cycle: no new comparison
+possible since no new PortWatch data exists past 2026-12-27. Never
+published, never the anchor, no site/feed artifact touched.
+
+### 129.6 Tier-2 sweep
+
+Two fresh web searches for Hormuz-related news dated 30-31 December 2026
+and late-December flow estimates turned up one specific unattributed
+figure and one claim that did not survive a follow-up check:
+
+- **Enterprise (Egypt business newsletter), 21 Dec 2026** ("Gulf oil
+  exports slip as Iran's attacks reach the routes around Hormuz",
+  [enterpriseam.com](https://enterpriseam.com/infrastructure/2026/12/22/gulf-oil-exports-slip-as-irans-attacks-reach-the-routes-around-hormuz)):
+  states the seven Arab Gulf producers' exports "fell by 2.7 mn bbl/d to
+  14 mn bbl/d between 1 and 16 December," the lowest since August, with
+  Iraq (-1.1 mn bbl/d) and Saudi Arabia (-791k bbl/d) the steepest
+  decliners. Read directly in full: this specific paragraph names **no
+  source or methodology** (the article separately attributes an
+  unrelated, lower-level observation to "Vortexa data cited by Asharq
+  Business," but does not explicitly tie that attribution to this
+  export-decline figure). **Single-sourced** — no second outlet found
+  carrying the same 14 mb/d/Dec 1-16 figure independently. Does not meet
+  the two-independent-source or one-primary-source confirmation bar.
+  Logged as a lead only, not written up as a confirmed signal. If
+  corroborated by a second outlet or a named primary source (Vortexa,
+  Kpler, Argus) in a future cycle, it would be a useful producer-export
+  reading for the same window the model's own 10.2 mb/d point covers.
+- **A "Vortexa ~8.6 mb/d, first week of December, via CNN" figure that a
+  `WebSearch` summary initially surfaced could not be verified on
+  follow-up.** A second, targeted search for the originating CNN/Vortexa
+  piece found no matching article; the closest matches were an archived
+  tracker snapshot (unrelated date/source combination) and an unrelated
+  CNN-attributed figure (US DOE's 8-9 mb/d range, no date). This is
+  logged here as a tooling caution, not a fact: treat
+  search-tool-generated attributions as leads to verify at the source,
+  not citable statements, consistent with the standing caution already
+  on record (113th cycle's "MT Glasgow" entry, source-registry.md
+  2026-12-30). Not written up, not escalated, no model action taken.
+
+No other new confirmed tier-2 fact found this cycle beyond what the
+113th cycle's Newsroom dispatch already logged. Full citations and the
+confirmation-bar assessment for the lead above are in `signal-log.md`
+under 2026-12-31.
+
+### 129.7 Standing input-widening mandate
+
+No new licence-cleared numeric anchor found this cycle. Not due for a
+full fresh JODI-Oil/UN Comtrade/Gulf-customs sweep. No new OPEC access
+route tested this cycle beyond the two already tried (338.htm, asb.opec.org,
+both still blocked). MSCIO's open, directly-browsable document folder
+(129.4) was evaluated only as a tier-2 reported-facts source, consistent
+with the standing rule — it publishes no flow-in-barrels series, so it
+is not a tier-1 dataset candidate.
+
+### 129.8 Required summary for this cycle's KR6 brief
+
+- **Current prediction and band:** point **10.2**, band **[9.1, 19.1]**,
+  `for_date` 2026-12-29, horizon **90/92** days, not extrapolated —
+  unchanged in value since the 93rd-cycle reversion, advancing in step
+  with the calendar as expected (129.1).
+- **New signals logged this cycle:** one unconfirmed, single-sourced lead
+  (Enterprise's 14 mb/d Gulf-producer-export figure for 1-16 December,
+  129.6) — not promoted to a confirmed signal, does not move the model.
+- **Latest validation error against official figures:** unchanged — no
+  new EIA release this cycle; last scored error remains the 3Q26
+  re-anchor reading (-38.5% vs. persistence's -46.2%), carried since the
+  81st cycle.
+- **Latest tier-3 validation result:** IMF PortWatch queried fresh; no
+  new rows past 2026-12-27 (same cap as last cycle), so no new
+  week-on-week comparison is possible this cycle (129.5).
+
+### 129.9 Net effect, recommendation, and carry-forward
+
+**No category-1 issue found this cycle** (current estimate live,
+non-blank, within tested horizon; horizon_days 90/92, still 2 days from
+the point past which the guard would need to fire). **No category-3 or
+category-4 issue found or newly flagged this cycle.** **Recommendation:
+no model or methodology change (type (c))** — evidenced by: the
+horizon-crossing mechanism still not due to fire and advancing exactly on
+schedule (129.1); EIA, OPEC, UKMTO and Lloyd's List all unchanged
+(129.2-129.4); IMF PortWatch queried successfully but with no new data to
+compare (129.5); the one new tier-2 figure found this cycle is
+single-sourced and not promoted (129.6); no new licence-cleared numeric
+anchor found (129.7).
+
+**Carry-forward priority order for the next cycle (115th):**
+
+1. **Confirm the horizon-guard actually fires once `horizon_days` exceeds
+   92** (expected around `for_date` 2026-12-31 or 2027-01-01) — read the
+   live `hormuz.json` directly and check the band visibly widened and the
+   `extrapolated` flag/label appeared. This remains the single most
+   important open check in this item.
+2. Re-run the IMF PortWatch query; report whether rows past 2026-12-27
+   have appeared.
+3. Check MSCIO's weekly-report folder directly for a report covering
+   25 Dec-1 Jan, now that the week will have closed.
+4. Try to corroborate or drop the Enterprise 14 mb/d Gulf-export lead
+   (129.6) with a second outlet or a named primary source.

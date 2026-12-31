@@ -1647,3 +1647,55 @@ Glasgow" LNG-tanker-strike claim (2 Dec) that matches a detail already
 identified and corrected as a fabrication in the 2026-12-18 newsroom-log
 entry; not used, logged in `source-registry.md`'s 2026-12-30 entry as a
 standing tooling caution rather than escalated as a fact.
+
+## 2026-12-31 (114th cycle) entries
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| Reported 21-22 December 2026 (period: 1-16 December 2026) | Enterprise (Egypt business newsletter) reported that exports from the seven Arab Gulf producers "fell by 2.7 mn bbl/d to 14 mn bbl/d between 1 and 16 December," the lowest since August, with Iraq (-1.1 mn bbl/d) and Saudi Arabia (-791k bbl/d) the steepest country declines. No source or methodology is named for this specific figure in the article (a separate, unrelated observation elsewhere in the piece is attributed to "Vortexa data cited by Asharq Business," not explicitly tied to this paragraph). | [Enterprise](https://enterpriseam.com/infrastructure/2026/12/22/gulf-oil-exports-slip-as-irans-attacks-reach-the-routes-around-hormuz) (21 Dec 2026, read directly in full) | Low-medium (named business newsletter, specific figure, but no source/methodology disclosed for this particular statistic) | Single-sourced — no second outlet found carrying the same 14 mb/d/1-16 Dec figure independently | No — does not meet the two-independent-source or one-primary-source bar; logged as a lead for next-cycle corroboration, not a confirmed signal. Full reasoning `methodology.md` section 129.6 |
+
+**Not escalated:** a `WebSearch` summary this cycle initially surfaced an
+apparent "Vortexa ~8.6 mb/d, first week of December, via CNN" figure that
+did not survive a targeted follow-up search for the originating article —
+no matching CNN/Vortexa piece with that figure, date and source
+combination was found. Logged as a tooling caution (search-tool
+attribution conflation), not used, consistent with the standing caution
+already on record (113th cycle's "MT Glasgow" entry). No new JMIC/UKMTO
+advisory dated after 27 December 2026 was found this cycle (UKMTO 403,
+MSCIO's newest weekly report is still 18-25 Dec — the following week has
+not closed yet).
+
+Full reasoning: `methodology.md` section 129. EIA/OPEC/UKMTO/Lloyd's List
+all independently re-probed fresh this cycle (129.2-129.4), all unchanged
+or still blocked; MSCIO's site and weekly-report document folder were
+found directly reachable (HTTP 200, browsable) this cycle, a useful
+access-route finding distinct from UKMTO's persistent 403 (129.4). IMF
+PortWatch's tier-3 query succeeded but returned no rows past 2026-12-27,
+unchanged from last cycle (129.5). The published estimate remains 90/92
+days into its tested horizon, unchanged in value, advancing exactly one
+day per cycle as expected -- still not extrapolated (129.1). No new
+licence-cleared numeric anchor found. Recommendation: no model/methodology
+change (type (c)).
+
+## 2026-12-31 — Newsroom contribution (114th cycle, 21st dispatch)
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| Reported 30 December 2026 (period: December 2026 vs. January 2026 pre-war baseline) | Bloomberg (via gCaptain) reported, citing Kpler, that Middle East crude and fuel exports averaged 23.8 million barrels a day in December 2026 versus 22.9 million b/d in January 2026 (the last full pre-war month cited); the seven-day average of oil exiting the Strait of Hormuz was 12.9 million b/d in the most recent week, about 75% of pre-war levels, with Kpler's own caveat that recent Hormuz figures "tend to be revised higher" and are volatile. Separately cited: Vortexa put shipments at roughly 90% of pre-war levels, marginally lower than November. | [gCaptain, carrying Bloomberg News](https://gcaptain.com/vast-network-of-gulf-oil-transfers-shifts-to-evade-iran-attacks/) (bylined Shariq Khan, Weilun Soon, Prejula Prem, Jack Wittels; 30 Dec 2026) | Medium (two named commercial data vendors, Kpler and Vortexa, cited by name with specific figures inside a wire-service report, but we have not read either vendor's own methodology page for this specific figure) | Single wire report; the two vendors' figures (Kpler ~75%, Vortexa ~90%) diverge from each other, consistent with Kpler's own stated volatility caveat — not treated as a confirmed, reconciled figure | No — handed to Research as a lead/cross-check candidate, not used directly; the Kpler/Vortexa divergence itself is worth noting against the model's own range |
+| Reported 29-30 December 2026 | Bloomberg (via gCaptain) reported ship-to-ship oil-transfer activity shifting from the UAE's Fujairah to Oman's Sohar and beyond (waters off Muscat, India's Gulf of Kutch), attributed to satellite analysis by Oil Observatory and to shipbroker Angelica Kemene (Optima Shipping Services), who said some owners invoked war-risk clauses after strikes at Fujairah from 4 December, "making Sohar the most natural nearby alternative." Two empty VLCCs that left the Gulf of Oman received Saudi crude from other tankers in the Gulf of Kutch; at least two further empty vessels were also reported headed for India. | [gCaptain, carrying Bloomberg News](https://gcaptain.com/vast-network-of-gulf-oil-transfers-shifts-to-evade-iran-attacks/) (30 Dec 2026) | Medium (named shipbroker and named satellite-analysis firm quoted inside a wire report; not independently corroborated by a second outlet) | Single-sourced | No — a routing/resilience signal (how flows are rerouted, not how much is flowing), logged for awareness; may be useful context for interpreting any future Fujairah- or Sohar-specific anchor data |
+| Reported 29-30 December 2026 | Bloomberg (via gCaptain) reported Iraq shipped a second crude cargo trucked overland from across Iraq to Syria's Tartous terminal and onward by the Aframax tanker *Minerva Pelagia* (capacity ~700,000 barrels; the same ship carried an earlier such cargo from Syria to a Greek refiner in late November), citing Kpler and Signal Ocean tracking data; Iraq's total exports were put at 3.8 million b/d last month, above pre-war levels, attributed largely to steep discounts. | [gCaptain, carrying Bloomberg News](https://gcaptain.com/iraq-tests-hormuz-workaround-with-second-oil-cargo-through-syria/) (bylined Weilun Soon; 29-30 Dec 2026) | Medium (two named commercial tracking vendors cited for the volume figure; the trucking-route mechanics are stated as Bloomberg's own reporting, not independently corroborated) | Single-sourced; a second Iraq-exports figure (Kpler/Signal Ocean, 3.8 Mb/d) distinct from the Hormuz-specific export figures above | No — a Hormuz-bypass volume/routing signal (crude moving overland rather than through the strait at all), logged for awareness; directly relevant to the model's treatment of non-strait Iraqi export capacity if Research judges it material |
+| Incidents 28 and 30 December 2026 (reported 29 and 30 Dec) | Qatar's Nakilat reported its LNG carrier *Bu Samra* hit by unidentified objects in the Strait of Hormuz on 28 December, no crew injured (single-sourced, Al Jazeera English); separately, a vehicle carrier (reportedly the *YT Victory*, ex-*Grande Italia*, per unnamed reports, not officially identified by UKMTO) caught fire about five nautical miles east of Fujairah on 30 December after a reported strike by an unidentified projectile, per UKMTO via gCaptain — no crew casualties reported, no claim of responsibility for either incident. | [Al Jazeera English](https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz) (29 Dec 2026); [gCaptain](https://gcaptain.com/vehicle-carrier-ablaze-after-attack-off-uae-coast/) (30 Dec 2026) | Medium (a named company statement for the first; a maritime-authority third-party report relayed by trade press for the second) | Each single-sourced at check time; both vessel names verified present verbatim on their respective pages via a literal re-fetch (not WebSearch-corroborated, likely too recent to be indexed) | No — incident/casualty-type facts, not flow-quantifying; logged for awareness and for the running incident count |
+| 29-30 December 2026 | Iran's Navy (via Press TV, 30 Dec, 20:18 GMT) said two further tankers struck mines, bringing its own count to six tankers afire "since Tuesday night"; Iran's IRGC Navy (via Press TV, 29 Dec, 05:57 GMT) separately said three tankers exploded after hitting mines, challenging US "control" claims over the strait; Dawn's own live blog (30 Dec) independently reported a third figure, "Iranian navy says 5 oil tankers struck in past 24 hours," attributed to no named agency. None of the three statements references either of the others. | [Press TV](https://www.presstv.co.uk/Detail/2026/12/30/784479/another-tanker-hits-sea-mine-after-violating-maritime-regulations-in-hormuz-iran-navy) (30 Dec 2026); [Press TV](https://www.presstv.co.uk/Detail/2026/12/29/784330/irgc-navy-challenges-us-over-strait-of-hormuz-control-cites-tanker-explosions) (29 Dec 2026); Dawn live blog (30 Dec 2026) | Low (all three are self-reported Iranian-military claims relayed by state or near-primary media, with no independent/CENTCOM corroboration found) | Not confirmed — a continuation of the month-long pattern of unreconciled Iranian military tallies already on record | No — unconfirmed, single-sided claims; logged only as a continuation of the standing unreconciled-tally pattern, not as an input |
+
+Used as the basis for two posts drafted this cycle, written to
+`company-memory/pending-copy/` for CEO rubric review (not merged):
+`2026-12-31-bu-samra-lng-carrier-vehicle-carrier-fujairah-iran-navy-tally.html`
+and `2026-12-31-gulf-oil-transfers-shift-sohar-iraq-syria-bypass.html`.
+
+**Not escalated:** a search for corroboration of Trump "weighing new
+Iran strikes" (per Al Jazeera's and Gulf News's 31 December live blogs,
+both citing Axios/NYT without a direct quote) found no December 2026
+Axios or NYT article — only an unrelated, similarly-worded July-August
+2026 episode. Not used in a post or logged as a signal; flagged in
+`newsroom-log.md`'s 2026-12-31 entry as a lead to re-chase once a firmer
+source is found.

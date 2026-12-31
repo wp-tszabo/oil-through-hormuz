@@ -3023,3 +3023,161 @@ question given the apparent pre-existing decision entry flagged above.
 Whoever runs the 114th cycle: poll the stale slice regardless of that
 day's headlines, then set the next slice and update both this log and the
 registry's pointer section in place.
+
+## 2026-12-31 (114th cycle, 21st dispatch)
+
+**Task this cycle:** poll the round-robin's next due slice (IMO Media
+Centre, UKMTO direct retry, JMIC/MSCIO, MARAD, US Treasury, CENTCOM); check
+for breaking developments since 2026-12-30; seek at least one new source;
+draft 1-3 posts if the material supports it (explicitly told not to
+re-draft the two 113th-cycle posts or the correction still stuck in PR
+#86); hand facts to Research; update the registry and this log. Explicitly
+told not to touch PR #86 or attempt any merge.
+
+**Registry slice polled, full detail in `source-registry.md`'s 2026-12-31
+entry.** All six (IMO Media Centre, UKMTO, JMIC/MSCIO, MARAD, US Treasury,
+CENTCOM) unchanged from the 28th: IMO's briefing list has no new item since
+21 Dec; UKMTO, MARAD and CENTCOM remain HTTP 403 on direct fetch (sixth,
+sixth and sixth confirmed attempts respectively since 11 Dec); JMIC/MSCIO's
+homepage still shows only undated product names; US Treasury's newest
+release (30 Dec, a general year-end item) is still not Iran/oil-sanctions-
+related. No new access route found on any of the six this cycle.
+
+**Two new, previously-uncovered stories found, both via today's news
+rather than the stale-row slice, both written up (see below).**
+
+1. **Qatar's Nakilat reported its LNG carrier *Bu Samra* hit by
+   unidentified objects in the Strait on 28 December** (via Al Jazeera
+   English, 29 Dec) — single-sourced at check time, stated as such in the
+   post. Separately, gCaptain, citing UKMTO, reported a vehicle carrier
+   (reportedly the *YT Victory*, ex-*Grande Italia*, per unnamed reports,
+   not officially identified by UKMTO) ablaze off Fujairah on 30 December —
+   also single-sourced at check time. **Both vessel names were verified
+   genuinely present on their respective pages via an explicit, literal
+   "quote verbatim, do not infer" re-fetch before use**, per the standing
+   tooling-fabrication caution (the "Al Kharsaah"/"MT Glasgow" precedents):
+   both held up. `WebSearch` found no independent corroboration for either
+   name, read as both stories being too recent to be indexed elsewhere yet
+   (28-30 Dec incidents, checked 31 Dec) rather than evidence of
+   fabrication. Iran's Navy (via Press TV, 30 Dec, 20:18 GMT) and IRGC Navy
+   (via Press TV, 29 Dec, 05:57 GMT) gave further mutually unreconciled
+   tanker counts (six since Tuesday night vs. three, respectively, the
+   latter also challenging US "control" claims directly: "If the Strait of
+   Hormuz is not under the control of the IRGC Navy, then why are you
+   using threats and intimidation"), and Dawn's own live blog (30 Dec)
+   independently reported yet a third figure — "Iranian navy says 5 oil
+   tankers struck in past 24 hours" — attributed to no named agency. All
+   three counts, dates and time windows differ; none references the
+   others.
+2. **A substantial Bloomberg report** (bylined Shariq Khan, Weilun Soon,
+   Prejula Prem, Jack Wittels), carried by gCaptain on 30 Dec, reported
+   ship-to-ship oil-transfer activity shifting from the UAE's Fujairah to
+   Oman's Sohar and beyond (Muscat, India's Gulf of Kutch) as Iran keeps
+   striking offshore hubs, with dated Kpler (23.8 Mb/d Middle East exports
+   in December vs 22.9 Mb/d pre-war; 12.9 Mb/d exiting Hormuz, ~75% of
+   pre-war) and Vortexa (~90% of pre-war) figures, satellite analysis by
+   Oil Observatory on the Fujairah-to-Sohar shift, and a named shipbroker
+   (Angelica Kemene, Optima Shipping Services) on owners invoking war-risk
+   clauses after strikes at Fujairah from 4 December. A second Bloomberg
+   report (bylined Weilun Soon), also via gCaptain, reported Iraq's second
+   crude cargo trucked overland to Syria's Tartous and shipped onward by
+   the Aframax *Minerva Pelagia* to avoid the Gulf, with Iraq's exports at
+   3.8 Mb/d (above pre-war) per Kpler/Signal Ocean data — a genuinely new
+   kind of story for this blog (a flow-resilience/routing story, not an
+   attack report) and squarely on the oil-flow beat.
+
+**New source added: SANA (Syrian Arab News Agency), English edition**
+(`sana.sy/en`) — Syria, official state news agency. **First Syrian voice of
+any kind in the registry.** Opens directly, no login wall, dated headlines,
+working on-site search confirmed. Found specifically because today's
+Iraq-Syria bypass story names Tartous as the overland-trucking endpoint —
+a country newly, directly relevant to Hormuz-bypass flow reporting that
+had no registry voice until today. First-use check (searched "Tartous
+oil"): found a September 2025 crude-export item and a 22 December 2026
+pipeline-rehabilitation item; nothing on the Iraqi crude or the *Minerva
+Pelagia* specifically — a stated gap, not evidence either way. Now in
+weekly rotation.
+
+**Ahram Online (Egypt): one more attempt per last cycle's plan, still
+blocked — recommend path-exhaustion treatment now.** Tried an AMP/
+alternate-path variant of the 2 December article URL — still HTTP 403, a
+fifth distinct URL/path across three cycles (27, 30, 31 Dec), same
+signature every time. Per the standing IRNA/Mehr (100th cycle) and KUNA
+(107th cycle) precedent, recommended to the CEO for a move to the
+monthly-retry "Standing blocks" list — not actioned unilaterally.
+
+**ThePrint and APP, re-tested.** Both still show the same new failure
+modes flagged 2026-12-30 (ThePrint: Cloudflare "Just a moment..."
+challenge; APP: plain HTTP 403) — second consecutive cycle for both, not
+yet at the four-cycle standing-block bar, but no longer a one-off. Neither
+is this registry's only voice for its country, so neither is urgent.
+
+**Trump "weighing new Iran strikes" lead, checked and explicitly not
+written up.** Al Jazeera's and Gulf News's 31 December live blogs both
+referenced Trump "weighing"/"mulling" new strikes, citing Axios and the
+New York Times, but neither gave a direct quote or a dateable primary
+statement, and a search for the underlying Axios/NYT reporting found
+nothing from December 2026 — only a similarly-worded, clearly distinct
+July-August 2026 episode. Not solid enough for a dedicated, properly
+attributed post this cycle; logged as a lead for the next cycle to
+re-chase against a firmer source.
+
+**Two posts drafted**, written to `company-memory/pending-copy/` per this
+cycle's brief (not `site/news/`), for the CEO's rubric review and
+independent source spot-check before any publish decision:
+1. `2026-12-31-bu-samra-lng-carrier-vehicle-carrier-fujairah-iran-navy-tally.html`
+2. `2026-12-31-gulf-oil-transfers-shift-sohar-iraq-syria-bypass.html`
+
+**Facts handed to Research.** The Bu Samra and vehicle-carrier incidents,
+the further unreconciled Iranian tanker tallies, and — most relevant to
+the flow estimate — the Kpler/Vortexa export-level figures (23.8 Mb/d
+Middle East exports, 12.9 Mb/d exiting Hormuz at ~75% of pre-war per
+Kpler; ~90% of pre-war per Vortexa) and the Iraq-Syria truck-bypass volume
+detail (3.8 Mb/d Iraqi exports, above pre-war) are in `signal-log.md`'s
+2026-12-31 "Newsroom contribution" entry.
+
+**Spend:** $0. No logins, paywalls or CAPTCHAs circumvented.
+
+**Continuous-challenge audit: last done 2026-12-30 (113th cycle).** Not
+repeated this cycle (one miss) — per the standing "second consecutive
+miss" trigger, this is the first miss since the 30th, not yet overdue, but
+should be done next cycle regardless. Cycle time this cycle went to the
+stale-row slice, today's two new stories and the new-source search.
+
+**Weekly goal check (week of 2026-12-27, per `weekly-plans/2026-12-27.md`,
+still PROPOSED as of this dispatch).** New source found: met (SANA). 1-3
+posts/day cadence: met (2 today, each attributed with single-source
+caveats stated plainly where applicable, no padding). Continuous-challenge
+audit: not met this cycle (first miss since the 30th, see above).
+
+**Proposed process change this cycle (per "Being challenged"):** the
+per-claimant Iranian tanker-tally table built 2026-12-28
+(`2026-12-28-iran-navy-112-vessels-table.html`, still stuck in
+`pending-copy/` pending PR #86 or its successor) has not been extended
+since, even though today's cycle alone surfaced three further unreconciled
+figures (Navy, IRGC Navy, and Dawn's own unattributed figure). Recommend
+that once the table post is live, a future cycle add new rows to it
+directly rather than re-deriving the comparison in post prose from scratch
+each time, which is what happened again today. Evidence: this is now at
+least the sixth distinct unreconciled-tally episode since 22 December with
+no single running artifact capturing all of them — the table was built
+specifically to solve this and can't yet be extended because it isn't
+live.
+
+**Next cycle's pointer (due 115th cycle):** the round-robin's rows not
+touched in the last two slices, now the most stale: Saudi Aramco News &
+Media, Xinhua English, Korea Herald, Lloyd's List/S&P Global/Sabq/
+Intellinews (eight-plus consecutive 403s each — the CEO's 112th-cycle
+keep-all-four decision stands), and Al Jazeera Arabic. Also outstanding:
+the Ahram Online path-exhaustion recommendation (needs CEO confirmation);
+ThePrint's Cloudflare challenge and APP's 403 (both two cycles running,
+not yet standing); the DW/Global Fishing Watch lead via Hellenic Shipping
+News (unproductive two checks running); the Trump-weighing-new-strikes
+lead (re-chase once a firmer source is found); SANA's ongoing relevance
+now that Syria is a live bypass-route story; whether the Bu Samra or
+vehicle-carrier incidents get a second independent source; and the still-
+open PR #86 / GitHub issue #87 blocking the 113th cycle's two posts and
+correction from going live (a CEO/owner matter, not a Newsroom action).
+Whoever runs the 115th cycle: poll the stale slice regardless of that
+day's headlines, then set the next slice and update both this log and the
+registry's pointer section in place.
