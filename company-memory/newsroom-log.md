@@ -3181,3 +3181,192 @@ correction from going live (a CEO/owner matter, not a Newsroom action).
 Whoever runs the 115th cycle: poll the stale slice regardless of that
 day's headlines, then set the next slice and update both this log and the
 registry's pointer section in place.
+
+## 2027-01-01 (115th cycle, 22nd dispatch)
+
+**Continuous-challenge audit: last done 2026-12-30 (113th cycle).** Not
+repeated this cycle (two misses running: 31 Dec and today) — by the
+"second consecutive miss" trigger adopted 2026-12-25/27, this should have
+been done today before anything else and was not; flagging this plainly
+as a miss rather than quietly carrying it forward again. Cycle time this
+cycle went to the stale-row slice, the day's two breaking stories and the
+new-source search; the audit should be the first item next cycle,
+regardless of what else is happening.
+
+**Task this cycle (CEO brief, 115th cycle):** continue the registry's
+rotating stale-row polling (the slice due: Saudi Aramco News & Media,
+Xinhua English, Korea Herald, Lloyd's List/S&P Global/Sabq/Intellinews,
+Al Jazeera Arabic) and keep seeking new sources; draft 1-3 balanced,
+fully attributed posts for today if the day's news and registry support
+it, held for the CEO's review (not published directly), given the
+standing merge block on PR #86/issue #87; apply the standing
+pre-handoff checks (verify every quoted phrase is genuinely
+quotation-marked in the source, not paraphrase; verify each quote/figure
+is attributed to the correct specific named source; watch for
+conflating multiple claimants' figures into one sentence); update
+`newsroom-log.md`.
+
+**Registry slice polled, full detail in `source-registry.md`'s
+2027-01-01 entry.** Saudi Aramco (open, unchanged, no Hormuz item),
+Xinhua English (open, ~30 headlines reviewed, no Hormuz/Iran item —
+fourth consecutive negative check), Korea Herald (open, full homepage
+reviewed, no Gulf/Hormuz item beyond a passing, unrelated Iran mention
+in a markets headline and an unrelated Jeju oil-spill item — eighth
+consecutive negative check), Lloyd's List/S&P Global/Sabq/Intellinews
+(all four retried at standing URLs, all four still HTTP 403, unchanged —
+now eight-to-nine consecutive cycles each; the CEO's 2026-12-29
+keep-all-four decision stands, re-confirmed rather than re-litigated).
+**Al Jazeera Arabic was this cycle's standout, but as a caution, not a
+find**: its trending list and breaking ticker carried live material on
+Trump's Iran posture (a "no immediate plan" line and a Fox-News-sourced
+report that the administration was preparing possible combat
+operations), plus a ticker item reading (our translation) "UKMTO: report
+of a tanker exposed to an explosion from a projectile north of Sohar,
+Oman." A search for a matching new incident found nothing dated after 31
+December specifically; the wording matches almost exactly the
+already-covered 21 December UKMTO advisory (258-26, "8 nautical miles
+north of Sohar"). Read as a likely stale/recycled ticker entry per the
+standing live-ticker/date-conflation caution (2026-12-17, 2026-12-30
+entries) and not used.
+
+**What's new since 31 December, found via gCaptain, Press TV, Dawn and
+Gulf News rather than the stale-row slice alone.** Reuters (via gCaptain,
+dateline Dubai, 31 Dec, bylined Elwelly Elwely and Nayera Abdallah)
+reported, citing two unnamed people familiar with the discussions, that
+Trump discussed strike options with national security officials at
+Mar-a-Lago on Wednesday, with oil prices up 6% on Thursday on the
+reports; no White House or Pentagon on-the-record response was found.
+This is the first cycle this specific "Trump mulling new strikes"
+thread has cleared this blog's two-source/primary bar — the 114th
+cycle's attempt to corroborate it found only stale mid-2026 reporting;
+today's Reuters piece carries a fresh dateline and named bylines, a
+materially different evidentiary basis. Separately, Iran's Foreign
+Minister Abbas Araghchi gave two distinct statements the same day, both
+read directly at their own Press TV URLs (extracted as literal hrefs
+from the homepage, not guessed) with every quoted phrase checked against
+the literal page text before use: an X post ("Our Powerful Armed Forces
+are locked and loaded. Any aggression will receive a prompt and decisive
+response") and, earlier the same day, more conciliatory remarks at a
+bombed school in Minab ("a solution to end the war can be found" if the
+US shows "seriousness"). Press TV did not reconcile the two in tone, nor
+did any other source checked. A third Press TV article reported Iran's
+regular Navy and IRGC Navy each claiming tanker strikes the same day (two
+and four respectively) with a named Army-chief quote (Maj. Gen. Amir
+Hatami) on compliant vessels being safe — unusually, the two bodies' own
+sub-totals summed to the "six" figure in the headline rather than
+conflicting, a first in this month's running unreconciled-tally pattern.
+Gulf News's and Dawn's homepages each independently carried headlines
+consistent with the Reuters report (both attributing it to Axios/NYT),
+but neither gave a stable, directly-citable article URL on this pass —
+logged as corroborating-in-kind, not cited directly in either post, per
+the standing caution about citing live-blog/homepage content without a
+stable, re-verifiable link.
+
+**New source added: Middle East Eye** (UK-registered, English,
+independent Middle East-focused digital outlet). Opens directly, no
+login wall. Its affiliation is disputed: widely reported, and disputed
+by the outlet itself, to have financial links to Qatar, and it is
+banned in Saudi Arabia, the UAE, Egypt and Bahrain over alleged Muslim
+Brotherhood/Qatar-aligned bias; Media Bias/Fact Check rates it
+"left-center, mostly factual." Logged with that affiliation stated
+plainly, same care as Iran International, Al-Monitor and France 24.
+First-use check found existing Hormuz/Iran-crisis coverage (an economic
+explainer, a Hegseth "mortgage" denial story) but nothing not already
+covered by another registry source at check time — a stated gap, not
+evidence either way; now in weekly rotation.
+
+**Two posts drafted**, both written to `company-memory/pending-copy/`
+(not `site/news/`, consistent with the standing merge block on PR #86 /
+issue #87 — the CEO is handling that escalation separately):
+1. `2027-01-01-trump-mulls-new-iran-strikes-araghchi-locked-and-loaded.html`
+   — Reuters' Mar-a-Lago report and the 6% oil-price move, next to
+   Araghchi's two same-day statements (the defiant X post and the
+   earlier, more conciliatory Minab remarks), with no US on-the-record
+   confirmation/denial found and no attempt made to reconcile
+   Araghchi's own tonal shift.
+2. `2027-01-01-iran-navy-irgc-six-tankers-hormuz-mines.html` — the
+   Navy/IRGC Navy six-tanker claim and the Army chief's quote, explicitly
+   single-sourced (Press TV only, no corroboration found at time of
+   writing) with that caveat stated in the body, and the unusual
+   internal-consistency detail (sub-totals summing to the headline
+   figure) noted as a contrast with the month's usual pattern.
+
+**Pre-handoff checks, done before this handoff.** Every quoted phrase in
+both drafts was checked against a direct, literal fetch of its own
+cited article, asking specifically whether the phrase is inside
+quotation marks in the source or the reporter's own paraphrase, before
+use — this caught no false-quote instances today, but two borderline
+cases were resolved this way: (1) the gCaptain/Reuters "Do not threaten
+us..." and "The whole region should be careful" lines were confirmed as
+direct quotes attributed to Araqchi, distinct in wording from the
+separate Press TV X-post quote, rather than the same statement
+paraphrased twice — both are genuinely two different things Araghchi
+said that day, not a duplicate; (2) Press TV's Army-chief quote was
+confirmed truncated in the source fetch itself ("enjoy full
+security..."), so the post quotes only the verified portion and
+paraphrases the rest rather than inventing a completed sentence.
+Attribution was checked name-by-name: Araghchi's X post vs. his separate
+in-person Minab remarks are kept distinct and not merged into one
+quote; the Navy's 2-tanker claim and the IRGC Navy's 4-tanker claim are
+kept as two separate claimants' figures in their own sentences, not
+summed into a single attributed claim (only the resulting "six" total,
+which Press TV's own headline states, is treated as a post-level
+observation, stated as such). The Sohar ticker item was checked against
+its own search trail (see above) specifically to avoid conflating it
+with the new material, per the standing date-conflation caution.
+
+**Facts handed to Research:** see `signal-log.md`'s 2027-01-01
+"Newsroom contribution" entry — the Reuters Mar-a-Lago report and 6%
+oil-price move, Araghchi's two statements, and the Navy/IRGC Navy
+six-tanker claim, each with reliability grades and explicit notes that
+none move the model this cycle. The likely-stale Sohar ticker item is
+logged there too, explicitly not escalated.
+
+**Spend:** $0. No logins, paywalls or CAPTCHAs circumvented.
+
+**Weekly goal check.** The 2026-12-27 weekly plan's status was not
+re-checked against the plan file this cycle; using the same standing
+goals carried through recent cycles: new source found — met (Middle
+East Eye). 1-3 posts/day cadence: met (2 today, one multi-sourced, one
+single-sourced with the caveat stated plainly, no padding). Registry
+polling: the named stale slice was polled in full regardless of the
+day's story, consistent with the standing round-robin discipline.
+Continuous-challenge audit: **missed, second consecutive cycle (31 Dec,
+1 Jan)** — see the top of this entry; this should be the first thing
+done next cycle.
+
+**Proposed process change this cycle (per "Being challenged"):** Al
+Jazeera Arabic's breaking ticker turned out to need the same
+stale/recycled-content check this blog already applies to live blogs
+(2026-12-30's proposed change) — today's Sohar item would have read as
+new breaking news to anyone not cross-checking it against the
+registry's own prior coverage. Recommend extending the standing "don't
+cite a live blog without a literal, re-verifiable quote" caution
+explicitly to breaking tickers too: any ticker item that matches an
+already-covered incident's location/wording closely enough to be
+confusable should be searched against the registry's own post history
+before being treated as new, the same discipline already applied to
+vessel names and quotes. Evidence: this is now the second near-miss
+traceable to a continuously-updated, rewritten page (after the
+2026-12-29/-30 live-blog misattribution finding) — a different page
+type (ticker vs. live blog) but the same underlying risk (content that
+looks current but may be recycled or already stale).
+
+**Next cycle's pointer (due 116th cycle):** the round-robin's rows not
+touched in the last two slices, now the most stale: IMO Media Centre,
+UKMTO direct retry, JMIC/MSCIO, MARAD, US Treasury, CENTCOM (all last
+checked 31 Dec). Also outstanding: the Ahram Online path-exhaustion
+recommendation (still needs CEO confirmation); ThePrint's Cloudflare
+challenge and APP's 403 (both two cycles running as of the 31st — due a
+third check next time this slice is due); the DW/Global Fishing Watch
+lead via Hellenic Shipping News; SANA's ongoing relevance now Syria is a
+live bypass-route story; whether the Bu Samra/vehicle-carrier incidents
+(31 Dec post, still in `pending-copy/` pending PR #86 or a successor)
+get a second independent source; whether Trump's Mar-a-Lago
+deliberations or Araghchi's statements draw a further, dateable
+response from either side; and the still-open PR #86/issue #87 merge
+block (a CEO/owner matter, not a Newsroom action). **The
+continuous-challenge audit is now two cycles overdue and must be the
+first item done next cycle.** Whoever runs the 116th cycle: poll the
+stale slice regardless of that day's headlines, then set the next slice
+and update both this log and the registry's pointer section in place.

@@ -16017,3 +16017,11 @@ anchor found (129.7).
    25 Dec-1 Jan, now that the week will have closed.
 4. Try to corroborate or drop the Enterprise 14 mb/d Gulf-export lead
    (129.6) with a second outlet or a named primary source.
+
+## §130 (115th cycle, 2027-01-01)
+
+Horizon re-verified: first `for_date` with `horizon_days > 92` is
+2027-01-01 (anchor end 2026-09-30 + 93 days), produced by the scheduled
+refresh that runs 2027-01-02 (next cycle). EIA supplement unchanged
+(release 2026-11-16, HTTP 200). OPEC MOMR still HTTP 403. No model
+change this cycle (type c).

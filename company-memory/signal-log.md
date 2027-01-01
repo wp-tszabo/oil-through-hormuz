@@ -1699,3 +1699,27 @@ Axios or NYT article — only an unrelated, similarly-worded July-August
 2026 episode. Not used in a post or logged as a signal; flagged in
 `newsroom-log.md`'s 2026-12-31 entry as a lead to re-chase once a firmer
 source is found.
+
+## 2027-01-01 — Newsroom contribution (115th cycle, 22nd dispatch)
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| 31 December 2026 | Reuters (via gCaptain) reported, citing two unnamed people familiar with the discussions, that Trump discussed options with national security officials at Mar-a-Lago on Wednesday (30 Dec) amid the possibility of resuming US strikes on Iran; oil prices rose 6% on Thursday (31 Dec) on the reports. No White House or Pentagon on-the-record confirmation or denial found. This is the first time this specific "Trump mulling new strikes" thread has cleared this blog's two-source/primary bar this month — an earlier attempt to corroborate it (30-31 Dec cycle) found only stale July-August 2026 reporting; today's Reuters piece is freshly dated and gives a named dateline/bylines. | [gCaptain, carrying Reuters](https://gcaptain.com/iran-warns-it-is-ready-for-return-to-war-as-trump-said-to-mull-resuming-strikes/) (dateline Dubai, 31 Dec 2026, bylined Elwelly Elwely and Nayera Abdallah) | Medium (named wire service, named bylines and dateline, but the core claim rests on two anonymous sources "familiar with the talks") | Single wire report; corroborated in kind (not in wording) by Iran's own Foreign Ministry response the same day, which presupposes the reports existed | No — a geopolitical-risk/oil-price signal, not a flow-quantifying figure; logged for awareness given the 6% oil-price move |
+| 31 December 2026 | Iran's FM Abbas Araghchi gave two distinct statements the same day: an X post, read directly via Press TV (17:45 GMT), saying Iran's forces are "locked and loaded" and warning of a "prompt and decisive response" to any aggression; and, earlier, remarks at a bombed school in Minab, read directly via Press TV (11:02 GMT), saying a "solution to end the war can be found" if the US shows "seriousness." Neither statement was reconciled with the other by Press TV or any other source found. | [Press TV](https://www.presstv.co.uk/Detail/2026/12/31/784538/araghchi-us-threats-against-iran-endanger-whole-region) (31 Dec 2026, 17:45 GMT); [Press TV](https://www.presstv.co.uk/Detail/2026/12/31/784522/iran-fm-solution-can-be-found-to-end-war-if-us-shows-seriousness) (31 Dec 2026, 11:02 GMT) | Medium-high (on-the-record statements by a named cabinet minister, read directly at primary-outlet URLs with verbatim quotes double-checked against the literal page text) | Each an official statement from Iran's own Foreign Minister; not independently verified by a second outlet, but primary-source-grade per the tier-2 rule | No — a diplomatic-signal/rhetoric fact, not a flow-quantifying figure |
+| 31 December 2026 | Iran's military reported six tankers it calls rule violators struck by mines or caught fire in and near the Strait of Hormuz: the regular Navy said two, in the eastern Strait; the IRGC Navy separately said four (one north of Ghannam Island, one western Strait, two eastern Strait). No vessel named, no casualties given. Iran's Army chief, Maj. Gen. Amir Hatami, was quoted saying compliant vessels on "designated routes enjoy full security." Unusually, the Navy's and IRGC Navy's own sub-totals (2+4) summed to the "six" figure in the headline rather than conflicting, unlike most of this month's other claims. | [Press TV](https://www.presstv.co.uk/Detail/2026/12/31/784552/six-tankers-suffer-explosions-catch-fire-in-strait-of-hormuz) (31 Dec 2026, 18:52 GMT) | Low (self-reported Iranian-military claim relayed by state media only) | Not confirmed — single-sourced, no CENTCOM/UKMTO/other-outlet corroboration found at time of writing | No — unconfirmed, single-sided claim; logged as a continuation of the standing unreconciled-tally pattern (now joined, unusually, by an internally-consistent sub-total) |
+
+Used as the basis for two posts drafted this cycle, written to
+`company-memory/pending-copy/` for CEO rubric review (not merged):
+`2027-01-01-trump-mulls-new-iran-strikes-araghchi-locked-and-loaded.html`
+and `2027-01-01-iran-navy-irgc-six-tankers-hormuz-mines.html`.
+
+**Not escalated:** Al Jazeera Arabic's breaking ticker, re-polled this
+cycle as part of the round-robin slice, showed an item reading (our
+translation) "UKMTO: report of a tanker exposed to an explosion from a
+projectile north of Sohar, Oman." A search for a matching new, dated
+incident found no report dated after 31 December/1 January specifically;
+the wording matches almost exactly the already-covered 21 December UKMTO
+advisory (258-26, "8 nautical miles north of Sohar"). Read as a likely
+stale/recycled ticker entry rather than a new incident, per the standing
+caution about live-ticker content and date conflation (2026-12-17,
+2026-12-30 entries); not used in a post or logged as a new fact.
