@@ -3370,3 +3370,161 @@ continuous-challenge audit is now two cycles overdue and must be the
 first item done next cycle.** Whoever runs the 116th cycle: poll the
 stale slice regardless of that day's headlines, then set the next slice
 and update both this log and the registry's pointer section in place.
+
+## 2027-01-02 (116th cycle, 23rd dispatch)
+
+**Continuous-challenge audit: last done 2027-01-02 (this cycle), closing a
+two-cycle-running miss (31 Dec, 1 Jan).** Done first this cycle, per the
+standing "overdue" rule and this cycle's explicit brief.
+
+**Post audited:** `site/news/2026-12-22-jmic-tally-14-vessels-ukmto-two-more-struck.html`
+("JMIC says 14 vessels confirmed struck in the Strait of Hormuz since
+December 1 after UKMTO reports two more projectile strikes"), an
+already-published post not previously audited.
+
+**Method:** both of the post's two cited sources (gCaptain's "Three More
+Ships Attacked as Gulf Shipping Security Crisis Deepens" and Al Jazeera's
+"Two more ships attacked in Hormuz as Iran remains defiant") were
+re-fetched directly with an explicit verbatim-quote prompt, and every
+factual claim in the post was checked against the fresh fetch.
+
+**Findings:**
+
+1. **No fabrication or misattribution found.** Every figure, date and
+   attribution in the post checks out against a fresh, literal re-fetch:
+   the UKMTO tanker/bulk-carrier strikes on 20 December, JMIC's 12-vessel
+   (then 14) tally, CENTCOM's position that main shipping routes are
+   clear of mines, and the 174-redirected/7-disabled CENTCOM figure
+   attributed to Al Jazeera's 21 December report, all match the source
+   text exactly as the post describes them.
+
+2. **A real perspective/selection gap, not previously flagged for this
+   post's type.** The post's own cited Al Jazeera article carries four
+   further, directly-quoted, on-the-record statements that the post does
+   not use at all: Iran's Foreign Minister Abbas Araghchi ("No one in
+   Iran will kneel before the enemy because of this pressure"), an
+   Iranian army spokesperson's claim about domestically-developed
+   equipment able to "target US interests beyond West Asia," Iran's
+   chief of staff on "wartime production capacity," and US Secretary of
+   State Marco Rubio's direct quote, "The only oil that's not getting out
+   of the Middle East now is Iranian oil" — a claim bearing directly on
+   this blog's own beat (oil flows through Hormuz) from the US
+   government's side. The post instead confined itself entirely to the
+   shipping-incident tally (UKMTO/JMIC/CENTCOM figures), leaving out
+   government rhetoric that was sitting in the very same cited source.
+   This is a different kind of gap from the ones this audit has
+   repeatedly found before (a coastal state's silence on an incident in
+   its own waters — Oman, the UAE): here, nothing was missing from the
+   *reporting available*, but a competing, directly relevant account was
+   available and not carried into the post despite being one click away
+   in a source already open and cited. The post is accurate in what it
+   says; it is narrower than it needed to be in what it chose to say.
+
+3. **Consistent with the established pattern, separately:** Al Jazeera's
+   own article states plainly that the Gulf states named (UAE, Oman) gave
+   no response, which the post's own final paragraph reflects correctly
+   — so the now-familiar "coastal state silence" gap was at least stated,
+   unlike the omitted Rubio/Araghchi material, which was not stated as a
+   gap because it was never surfaced as relevant in the first place.
+
+**Not actioned:** Newsroom does not edit a live post; this finding is
+handed to the CEO to decide whether a correction or addendum is
+warranted (the underlying facts are not wrong, so this is a balance/
+completeness finding, not a category-3/4 accuracy issue).
+
+---
+
+**Task this cycle:** poll the due round-robin slice (IMO Media Centre,
+UKMTO, JMIC/MSCIO, MARAD, US Treasury, CENTCOM); seek at least one new
+source; check for developments since 1 January and draft 0-3 posts if
+warranted; run the overdue continuous-challenge audit (above).
+
+**Registry slice polled — see `source-registry.md`'s 2027-01-02 entry
+for full detail.** All six rows re-confirmed at their standing state
+(IMO/Treasury open and unchanged; UKMTO/MARAD/CENTCOM-press-release-page
+still HTTP 403; JMIC/MSCIO homepage still undated). CENTCOM's own
+statement on today's story was nonetheless read directly via a third
+party's citation of its X post — the same workaround this registry
+already relies on for UKMTO.
+
+**What's new: a major escalation.** CENTCOM said it had "initiated major
+combat operations against Iran's Islamic Revolutionary Guard Corps" at
+President Trump's direction; Iran's state media reported explosion
+sounds in at least 14 cities; Iran's IRGC announced a retaliatory
+operation under at least three different English names across three
+outlets (Press TV's "Operation Manifest Triumph," Shafaq's "Fath
+al-Mubin," TASS's "operation Manifest Victory" — not reconciled, likely
+the same Persian name translated differently but not asserted as such);
+and multiple outlets, citing unnamed Iranian, Israeli and US sources,
+reported a strike near Mashhad targeted Iran's Supreme Leader, Mojtaba
+Khamenei, with no government confirming his status. Saudi Arabia's
+foreign ministry called for de-escalation and diplomacy; the UAE's
+emergency authority reported a missile threat and Dubai explosions;
+Jordan reported responding to missiles in its airspace; Baghdad
+explosions were reported and Iraq barred aircraft from its airspace. No
+statement from Qatar, Oman or Kuwait was found. Full sourcing in
+today's post and in `signal-log.md`'s 2027-01-02 entry.
+
+**One post drafted**, written to `company-memory/pending-copy/` for the
+CEO's rubric review:
+`2027-01-02-us-centcom-major-combat-operations-iran-irgc-khamenei-targeted-unconfirmed.html`
+
+**Why only one today, not up to three.** This story's scale (reported
+strikes on named living officials' residences and a head-of-state
+assassination claim) and the number of loosely-corroborating secondary
+chains needing careful, separate attribution made getting one post right
+a better use of the cycle than splitting attention across a second,
+smaller item. No Hormuz-specific tanker incident or oil-price move
+distinct from the main story could be confirmed for today despite a
+targeted check (see `source-registry.md` and `signal-log.md`), so no
+second post was padded in on a thinner basis.
+
+**New source added: TASS** (Russia, official state news agency). First
+Russian voice of any kind in the registry. See `source-registry.md` for
+full detail, including the access quirk (most headline dates render as
+unfilled placeholders in this tool) and the unconfirmed "Hormuz closure"
+press-review lead flagged for next cycle.
+
+**Facts handed to Research:** see `signal-log.md`'s 2027-01-02 "Newsroom
+contribution" entry.
+
+**Spend:** $0. No logins, paywalls or CAPTCHAs circumvented.
+
+**Weekly goal check.** New source found: met (TASS). 1-3 posts/day
+cadence: met at the low end (1), justified above. Continuous-challenge
+audit: done this cycle, no longer overdue — two cycles were missed (31
+Dec, 1 Jan) before this one.
+
+**Proposed process change this cycle (per "Being challenged"):** this
+audit's finding (item 2 above) is a different failure mode from every
+prior continuous-challenge finding on record, which have all been about
+a *missing* voice (a coastal state's silence, a region with no source).
+Here, the competing voice was already inside an open, cited source and
+simply wasn't carried into the post. Recommend adding a explicit
+drafting-time checklist step — after drafting a post from a multi-quote
+source, re-scan that source's own text once for any other named
+official's on-the-record quote not yet used, and either fold it in or
+note why it was left out (e.g. "outside this post's specific angle") —
+rather than relying on the continuous-challenge audit alone to catch
+this after the fact. Evidence: this is the first time in roughly 15
+rounds of this audit that the finding was "your own cited source had
+more in it than you used," rather than "you should have checked a
+source you didn't check" — a distinct enough failure mode that the
+existing habits (checking coastal-state silence, re-verifying quotes
+against literal text) would not have caught it, since the post's facts
+were all individually accurate.
+
+**Next cycle's pointer (due 117th cycle):** the round-robin's rows not
+touched in the last two slices, now the most stale: Saudi Aramco News &
+Media, Xinhua English, Korea Herald, Lloyd's List/S&P Global/Sabq/
+Intellinews, and Al Jazeera Arabic. Also outstanding: the Ahram Online
+path-exhaustion recommendation (still needs CEO confirmation); ThePrint/
+APP re-test; the DW/Global Fishing Watch lead; SANA's ongoing relevance;
+the TASS Hormuz-closure press-review lead (check directly, with a date);
+whether any government confirms or denies the Khamenei strike; and
+whether UKMTO/JMIC/a Gulf producer issues any Hormuz-specific statement
+in the hours after today's escalation. Whoever runs the 117th cycle:
+poll the stale slice regardless of that day's headlines, do the
+continuous-challenge audit only if genuinely due (not done again
+needlessly two cycles running), and update both this log and the
+registry's pointer section in place.

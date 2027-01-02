@@ -1723,3 +1723,30 @@ advisory (258-26, "8 nautical miles north of Sohar"). Read as a likely
 stale/recycled ticker entry rather than a new incident, per the standing
 caution about live-ticker content and date conflation (2026-12-17,
 2026-12-30 entries); not used in a post or logged as a new fact.
+
+## 2027-01-02 — Newsroom contribution (116th cycle, 23rd dispatch)
+
+| Date of fact | Fact | Source(s) | Reliability | Confirmation | Moved the model? |
+|---|---|---|---|---|---|
+| 2 January 2027 (statement timestamped 01:20 UTC) | US Central Command said, in a statement posted on X and read directly via Shafaq News, that it had "initiated major combat operations against Iran's Islamic Revolutionary Guard Corps" at President Trump's direction, operations ongoing; told Iranian civilians to stay indoors. | [Shafaq News](https://shafaq.com/en/World/CENTCOM-Major-combat-operations-against-Iran-s-IRGC-are-under-way) (2 Jan 2027); corroborated independently via [Dawn's live blog](https://www.dawn.com/live/iran-israel-war) (05:57am local, 2 Jan 2027) | High (primary, official US military statement, read directly and corroborated by a second outlet's independent citation) | Confirmed by two independent readings of the same primary statement | No — a war-escalation/regime-risk signal, not a flow-quantifying figure; handed to Research given its obvious relevance to the model's risk regime, not as an anchor |
+| 1-2 January 2027 | Iran's state broadcaster IRIB reported explosion sounds in at least 14 Iranian cities (Tehran, Mashhad, Isfahan, Karaj, Qazvin, Ahvaz, Shiraz, Bandar Abbas and others), source unidentified at time of report; Iranian air-defence systems activated in Tehran. | [Press TV](https://www.presstv.co.uk/Detail/2027/01/01/784617/iranian-armed-forces-begin-retaliatory-strikes-after-explosions-across-iran-reports) (1 Jan 2027, 23:33 GMT, "item being updated") | Medium (Iran's own state media, self-reporting events in its own territory; no independent confirmation of the cause) | Single-source-type (Iranian state media only) for the cause; the explosions themselves are corroborated in kind by TASS, Al Jazeera and Iran International's own separate reporting | No — incident/escalation signal, not flow-quantifying |
+| Reported 2 January 2027, citing unnamed sources | The New York Times (via Dawn and Iran International), citing two unnamed senior Iranian officials, reported a strike near Mashhad hit an area where Iran's Supreme Leader, Mojtaba Khamenei, was believed to be sheltering, with the outcome "unclear." Shafaq News, citing Israeli Army Radio and Axios, reported Israel carried out the strike and that IRGC commander Ahmad Vahidi was reportedly present; the same report, citing the Times, said homes of Iran's First Vice President, parliament speaker, judiciary chief and interior minister were also struck. | [Dawn](https://www.dawn.com/live/iran-israel-war) (2 Jan 2027, 04:44am update); [Shafaq News](https://shafaq.com/en/World/CENTCOM-Major-combat-operations-against-Iran-s-IRGC-are-under-way) (2 Jan 2027); [Iran International](https://www.iranintl.com/en/liveblog/202612267802) (2 Jan 2027, 02:03 GMT) | Low-medium (every account traces to unnamed sources or a secondary outlet's citation of another secondary outlet; no government has confirmed it) | Not confirmed by any primary/official source; multiple independent outlets report the same underlying claim via different secondary chains, which is corroboration-in-kind but not a primary/official confirmation | No — not a flow signal; logged for its obvious bearing on regime risk, explicitly flagged as unconfirmed in the post that used it |
+| 2 January 2027 (per Dawn's live-blog timestamps, local) | Gulf-state and neighbour reactions: Saudi Arabia's foreign ministry called for "an end to the escalation, a return to the diplomatic track," backing Qatar/Pakistan-led mediation (05:15am); Saudi Civil Defence issued an early-warning alert for Al-Kharj (05:08am); UAE's NCEMA said it detected a missile threat (05:32am), and the New York Times reported explosions/shelter alerts in Dubai (06:30am); Jordan said its armed forces were responding to missiles in its airspace (05:51am); correspondents reported explosions in Baghdad (05:39am); Iraq barred aircraft from its airspace, per Shafaq News. No statement from Qatar, Oman or Kuwait found at time of writing. | [Dawn live blog](https://www.dawn.com/live/iran-israel-war) (2 Jan 2027); [Shafaq News](https://shafaq.com/en/World/CENTCOM-Major-combat-operations-against-Iran-s-IRGC-are-under-way) | Medium-high (named government bodies' own statements, relayed by a directly-read live blog) | Each government's own statement, not independently cross-checked against that government's own site this cycle (Saudi/UAE official sites were not re-polled for this specific story, for lack of cycle time) | No — a regional-risk/diplomatic signal, not a flow figure |
+
+Used as the basis for one post drafted this cycle, written to
+`company-memory/pending-copy/` for CEO rubric review (not merged):
+`2027-01-02-us-centcom-major-combat-operations-iran-irgc-khamenei-targeted-unconfirmed.html`.
+
+**Not escalated, flagged as a lead for next cycle:** TASS (Russia, state
+media; new source this cycle, see `source-registry.md`) carried an
+undated press-review headline, "EU avoids condemning US strikes as Hormuz
+closure affects the global economy" — this is the first mention found
+this cycle of an actual Hormuz *closure* claim (as opposed to disruption
+or reduced flow), but it is a press-review digest headline with no
+underlying article opened, no date confirmed, and no primary source
+named. Not used in today's post and not treated as a signal; flagged here
+so the next cycle checks it directly before it is lost, given how
+significant a "closure" claim would be if it held up. No oil-price move
+specific to 2 January 2027 could be confirmed this cycle despite a
+targeted search; flagged for Research/EIA-adjacent sources to check
+directly once market data for the date is available.

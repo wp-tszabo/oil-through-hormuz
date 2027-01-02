@@ -16025,3 +16025,177 @@ Horizon re-verified: first `for_date` with `horizon_days > 92` is
 refresh that runs 2027-01-02 (next cycle). EIA supplement unchanged
 (release 2026-11-16, HTTP 200). OPEC MOMR still HTTP 403. No model
 change this cycle (type c).
+
+## §131 (116th cycle, 2027-01-02) — pre-flight code check of the horizon-crossing extrapolation, plus EIA/OPEC/UKMTO/MARAD re-check
+
+**Context.** Today's scheduled refresh (the run this cycle triggers, ~13:00
+UTC 2027-01-02) is the first run expected to produce `for_date` 2027-01-01
+with `horizon_days` 93, i.e. the first run past `MAX_HORIZON_DAYS` (92) since
+the 3Q26 re-anchor. §130 flagged this as the next cycle's top carry-forward
+item. This entry is that check, done two ways: (a) a direct line-by-line
+read of `scripts/refresh_estimate.py`'s horizon-guard code, and (b) a
+standalone arithmetic simulation of the exact horizon computation the live
+script will perform, run with `python3 -I` against no network input, using
+only the anchor end date (`2026-09-30`, from the live `hormuz.json`) and
+today's date.
+
+### 131.1 Code read — extrapolation path, `scripts/refresh_estimate.py`
+
+Read the full module (not a diff) end to end, focusing on `main()`'s horizon
+block (`if horizon > MAX_HORIZON_DAYS:`, roughly lines 1190-1287) and the
+constants `MAX_HORIZON_DAYS = 92` / `EXTRAPOLATION_CAP_DAYS = 2 * 92 = 184`.
+
+**Verdict: the code path is present and looks correct.** Specifically:
+
+- `horizon = (target - anchor_end).days` is computed unconditionally, every
+  run, before the branch — so the branch condition is never skipped or
+  short-circuited by an earlier code path.
+- The guard is a plain `if horizon > MAX_HORIZON_DAYS:` with no additional
+  condition gating it off (no flag, no "only if regime == X", nothing that
+  could suppress it silently). Once `horizon_days` exceeds 92 on any given
+  run, this branch *will* execute.
+- Inside it, `extra = min((horizon - MAX_HORIZON_DAYS) / MAX_HORIZON_DAYS,
+  1.0)` and `k_ext = k ** (1 + extra)` are continuous in `horizon`: at
+  `horizon == 92` (the boundary, handled by the *other* branch) `extra`
+  would be 0 and `k_ext == k`, so there is no discontinuity at the crossing
+  — the band widens smoothly from the already-published disrupted band, not
+  with a jump. `state = "B" if horizon <= EXTRAPOLATION_CAP_DAYS else "C"`
+  correctly reserves the harder freeze (state C, `extra` pinned at 1.0) for
+  more than double the tested horizon (184 days), which is a documented,
+  *disclosed* behaviour (the point keeps moving with GPCI, only the band
+  stops widening, and the copy says so explicitly — "EIA's release is
+  overdue"), not a silent cap. This is a deliberate, labelled design choice,
+  not a bug.
+- `est["extrapolated"]` is explicitly set (`"B"` or `"C"`) inside this
+  branch and explicitly reset to `None` in the normal (`else`) branch
+  (flagged in-code as a CEO pre-merge fix from the 30th cycle, guarding
+  against a stale tag surviving a future re-anchor) — so the flag cannot
+  leak a wrong value either direction.
+- The published band in this branch is never narrower than the disrupted
+  band's usual shape: `lo, hi` are set from `k_ext` (which is `>= k`), then
+  `apply_band_gate()` can only widen further (min/max construction), never
+  narrow. No code path in the branch can produce a band equal to or
+  narrower than the last backtested one.
+- Nothing in this branch, or upstream of it, suppresses or truncates the
+  *point* past the horizon — `point_raw = ratio * g_latest` is computed
+  once, before the horizon check, identically for normal/B/C states, so the
+  point keeps tracking the latest GPCI month regardless of horizon (per
+  design intent, methodology.md §39).
+- The one thing that *can* still stop a publish entirely, at any horizon, is
+  the independent GPCI-staleness guard (`if gpci_age > MAX_GPCI_AGE_DAYS:
+  raise Fail(...)`, 70-day limit), which runs unconditionally before the
+  horizon branch. That is correct per design (39.7: "this guard must run
+  unconditionally... two separate staleness clocks... kept independent on
+  purpose") and is not itself part of the horizon-crossing mechanism, but it
+  is the one way today's run could still fail to publish *anything* (old
+  content stays live, not blank — see §131.1a). Nothing found this cycle
+  suggests GPCI is anywhere near that limit (last known GPCI month's age is
+  well under 70 days based on the currently-published estimator fields).
+
+**131.1a — one residual risk flagged, not a defect in the extrapolation
+logic itself.** If today's run fails for an unrelated reason (EIA fetch
+error, parse error, stale GPCI), the script's documented behaviour is to
+exit non-zero and leave the previous day's content in place (never publish
+a half-built state). That previous content (`for_date` 2026-12-31, horizon
+92/92, not yet extrapolated) is not "blank," but it also would not yet show
+today's extrapolation — i.e., a failed run today would silently *delay*
+the extrapolation announcement by staying one day further behind, not
+produce a blank page. This is consistent with the "never publish a broken
+half-state" design and is not itself a bug, but it means a clean run today
+should be verified after the fact (by reading the live `hormuz.json` for
+`extrapolated: "B"` and `horizon_days: 93`), not assumed from this static
+code read alone. Recommend the CEO/Build confirm this directly once today's
+scheduled refresh has actually run.
+
+**131.1b — standalone arithmetic check (no network, `python3 -I`).** Ran a
+short script importing `scripts/refresh_estimate.py` directly and
+reproducing its own horizon computation using the live anchor end date
+(`2026-09-30`) and today (`2027-01-02`):
+
+```
+target 2027-01-01  horizon 93  MAX 92  fires_extrapolation True
+extra 0.010869565217391304  k_ext 1.885819597036423  state B
+```
+
+This confirms: `horizon_days` will be 93 (matches the brief), the branch
+condition evaluates True, and the widened `k_ext` (1.8858) is only
+marginally above the current backtested `k` (1.873) — exactly the smooth,
+barely-perceptible widening the design intends for the very first day past
+the horizon, not a sudden jump. **No failure-to-fire and no
+silent-cap/truncate behaviour found.**
+
+### 131.2 EIA Global Energy Security Data — re-fetched, unchanged
+
+Fetched `https://www.eia.gov/outlooks/steo/report/energysecurity/article.php`
+directly. Release date shown: "Release Date: November 16, 2026" (the
+supplement's own date, distinct from the parent STEO banner's "December 8,
+2026" — the two are different schedules, per the standing caution in
+`hormuz.json`'s `next_release_note`). Table 4 (Hormuz) and Table 2
+(companion chokepoints) both still run through **3Q26** as the latest
+column. This is byte-identical to what is already recorded in
+`site/data/hormuz.json`'s `source.release_date`/`source.table`. **No new
+quarter; no recalibration trigger.**
+
+### 131.3 OPEC MOMR — still unreachable by direct fetch, 66th+ consecutive cycle
+
+Fetched `https://www.opec.org/opec_web/en/publications/338.htm` directly
+this cycle: **HTTP 402 Payment Required** (the same edge/challenge-layer
+block previously seen oscillate between 402 and 403 across recent cycles,
+per methodology.md §126.2-§129.3 — not a change in OPEC's own publication
+state). Continues the now 60+ cycle streak of OPEC's own site being
+unreadable company-wide. A `WebSearch` for the underlying November-production
+figures (Saudi Arabia secondary-source +308,000 b/d to 9.502 mb/d; Iraq
++90,000 b/d to 4.64 mb/d) surfaced only outlets re-reporting the same
+December 2026 MOMR data already logged in prior cycles (§127-§129) — **not
+a new finding**, and in any case a secondary-source/reported figure via
+news coverage, not a primary fetch of OPEC's own page with its licence
+terms read. OPEC MOMR remains **UNRESOLVED** (not CLEARED, not REJECTED):
+its own terms page has still never been read directly by this company
+because the page itself cannot be reached.
+
+### 131.4 UKMTO / MARAD — re-checked fresh, both still blocked; no new advisory beyond what Newsroom already logged
+
+- `https://www.ukmto.org/indian-ocean/latest-updates` — HTTP 403, same
+  persistent block documented in prior cycles.
+- `https://www.maritime.dot.gov/msci` (MARAD's MSCI advisory index) — HTTP
+  403 this cycle (previously reachable in some earlier cycles; today
+  blocked).
+- `https://mscio.eu/media/documents/` (the alternative mirror route noted
+  reachable in some recent cycles) — HTTP 403 this cycle, unlike the
+  "directly reachable" finding recorded in §129.4. Access to this mirror
+  route appears to vary cycle to cycle rather than being reliably open;
+  worth re-trying rather than treating either the "reachable" or "blocked"
+  reading as permanent.
+- `WebSearch` across several queries (UKMTO/MARAD/Hormuz, January 2027)
+  returned no results dated after 1 January 2027; the apparent newest
+  maritime-advisory-adjacent item found this way (Gulf News, a JMIC advisory
+  dated 27 December 2026: 251 cumulative regional incidents since 1 March
+  2026, 16 vessels struck in the strait since 1 December, the cargo ship
+  *Fei Jing* explosion, and the tanker *Al Tarf* incident off Oman on 24
+  December with IMO-confirmed casualties) was independently re-fetched and
+  read directly this cycle, then cross-checked against `signal-log.md` —
+  **already logged** by Newsroom's 2026-12-31 (114th cycle) and earlier
+  entries (see `signal-log.md` lines recording "Al Tarf" and "16 vessels...
+  since December 1"). **No new tier-2 fact found this cycle beyond what is
+  already on record through Newsroom's 2027-01-01 (115th cycle) dispatch.**
+  No new `signal-log.md` entry added, to avoid duplicating an already-cited
+  fact.
+
+### 131.5 Recommendation
+
+**No model or methodology change this cycle (type (c)).** The
+horizon-crossing extrapolation mechanism has been verified sound by direct
+code read and by a standalone arithmetic reproduction of the exact
+computation today's scheduled run will perform: it fires correctly at
+`horizon_days` 93, widens the band continuously (no discontinuity, no
+silent cap at the crossing point), and keeps the point tracking GPCI
+independent of horizon. EIA is unchanged (still 3Q26, released 2026-11-16).
+OPEC MOMR remains unreadable at the source (still UNRESOLVED on licence,
+since its terms have never been fetched). UKMTO/MARAD yield no new tier-2
+fact beyond what Newsroom has already logged. **Action item carried
+forward, not yet closeable**: after today's scheduled refresh actually
+runs, read the live `site/data/hormuz.json` directly and confirm
+`extrapolated: "B"`, `horizon_days: 93`, and a visibly wider band than
+yesterday's [9.1, 19.1] actually appear on disk and on the page — this
+entry is a pre-flight verification of the *code*, not a post-hoc
+confirmation that today's run actually executed it.
